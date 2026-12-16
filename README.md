@@ -4,7 +4,7 @@
 
 > Demo de portafolio. Los artistas, los eventos y los precios son inventados, y no se vende nada.
 
-**Verlo en vivo:** _(enlace de Vercel)_ · **Las 14 pantallas diseñadas:** `/maquetas`
+**Verlo en vivo:** [tokada.vercel.app](https://tokada.vercel.app) · **Las 14 pantallas diseñadas:** [tokada.vercel.app/maquetas](https://tokada.vercel.app/maquetas) · **La sala 3D:** [a7-la-sala](https://tokada.vercel.app/maquetas/a7-la-sala.html)
 
 ## Qué es
 
