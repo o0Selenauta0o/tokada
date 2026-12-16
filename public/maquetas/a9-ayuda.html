@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokada — A9 Ayuda (maqueta)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#091533;--page:linear-gradient(180deg,#091533 0%,#110f33 24%,#170f33 50%,#120c2c 76%,#0b0820 100%);--ink:#fdf3e4;--ink-2:#c9c6ee;--ink-3:#9a9bd6;--line:rgba(136,152,217,.22);--surface:rgba(98,95,180,.16);--surface-solid:#142055;--surface-line:rgba(136,152,217,.3);--cat-on:#1d2763;--chip:rgba(98,95,180,.28);--accent:#de568c;--accent-ink:#ec86a9;--live-ink:#fad553;--btn-fill:#091533;--btn-ink:#fdf3e4;--btn-glow:rgba(236,134,169,.45);--btn-ring:0 0 0 0 transparent;--btn-hi1:#7764ac;--btn-hi2:#de568c;--nav-bg:rgba(12,11,38,.74);--field:rgba(9,21,51,.55);--hl:linear-gradient(90deg,#fad553,#f97c65 45%,#ec86a9);--hero-glow:radial-gradient(ellipse 75% 34% at 50% 62%,rgba(222,86,140,.4),transparent 72%),radial-gradient(ellipse 40% 20% at 50% 63%,rgba(250,213,83,.3),transparent 72%),radial-gradient(ellipse 62% 32% at 50% 64%,rgba(123,83,158,.34),transparent 76%),radial-gradient(ellipse 55% 30% at 12% 0%,rgba(87,38,92,.45),transparent 70%),radial-gradient(ellipse 45% 26% at 92% 8%,rgba(26,16,51,.9),transparent 70%);--hand-1:#0b2b5e;--hand-2:#2a2468;--hand-3:#1f418b;--band:linear-gradient(180deg,rgba(87,38,92,0),rgba(87,38,92,.38) 30%,rgba(98,95,180,.2));--hex-op:.22;--hex-tile:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48.5' height='84' viewBox='0 0 48.5 84'%3E%3Cpath fill='none' stroke='%23ec86a9' stroke-width='1' d='M0,-28L24.25,-14L24.25,14L0,28L-24.25,14L-24.25,-14ZM48.5,-28L72.75,-14L72.75,14L48.5,28L24.25,14L24.25,-14ZM24.25,14L48.5,28L48.5,56L24.25,70L0,56L0,28ZM0,56L24.25,70L24.25,98L0,112L-24.25,98L-24.25,70ZM48.5,56L72.75,70L72.75,98L48.5,112L24.25,98L24.25,70Z'/%3E%3C/svg%3E");--floor-tile:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48.5' height='84' viewBox='0 0 48.5 84'%3E%3Cpath fill='none' stroke='%238898d9' stroke-opacity='.38' stroke-width='1.2' d='M0,-28L24.25,-14L24.25,14L0,28L-24.25,14L-24.25,-14ZM48.5,-28L72.75,-14L72.75,14L48.5,28L24.25,14L24.25,-14ZM24.25,14L48.5,28L48.5,56L24.25,70L0,56L0,28ZM0,56L24.25,70L24.25,98L0,112L-24.25,98L-24.25,70ZM48.5,56L72.75,70L72.75,98L48.5,112L24.25,98L24.25,70Z'/%3E%3C/svg%3E")}
+:root:has([data-tk="light"]){--bg:#fbe3ea;--page:linear-gradient(180deg,#fae5bc 0%,#fbdde3 20%,#f8d3e0 60%,#efd3ec 100%);--ink:#091533;--ink-2:#2f3a73;--ink-3:#4b4fa1;--line:rgba(9,21,51,.14);--surface:rgba(236,134,169,.16);--surface-solid:#f8d2df;--surface-line:rgba(123,83,158,.32);--cat-on:#fdeaf0;--chip:rgba(123,83,158,.14);--accent:#d73878;--accent-ink:#b02a66;--live-ink:#7c2e3b;--btn-fill:#de568c;--btn-ink:#091533;--btn-glow:rgba(215,56,120,.4);--btn-ring:0 0 0 1.5px #091533;--btn-hi1:#f6b6cd;--btn-hi2:#fad553;--nav-bg:rgba(251,227,234,.8);--field:rgba(253,240,244,.75);--hl:linear-gradient(90deg,#d73878,#7b539e);--hero-glow:radial-gradient(ellipse 75% 34% at 50% 62%,rgba(255,250,232,.85),rgba(255,250,232,0) 72%),radial-gradient(ellipse 55% 26% at 50% 63%,rgba(249,124,101,.2),rgba(249,124,101,0) 72%),radial-gradient(ellipse 50% 30% at 85% 0%,rgba(232,156,215,.45),transparent 70%);--hand-1:#9577b6;--hand-2:#b876b0;--hand-3:#7b5690;--band:linear-gradient(180deg,rgba(236,134,169,0),rgba(236,134,169,.26) 35%,rgba(232,156,215,.22));--hex-op:.3}
+/* Maqueta de Claude (D-029, D-085). Tokens, encabezado, botón y tarjeta encendida copiados de A6. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--page);background-attachment:fixed;color:var(--ink);font-family:'Bricolage Grotesque',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:hover{color:var(--accent-ink)}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.hexside{position:fixed;top:0;bottom:0;width:clamp(40px,9vw,190px);pointer-events:none;z-index:0;background-image:var(--hex-tile);background-size:72.75px 126px;opacity:var(--hex-op)}
+.hexside.l{left:0;-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent)}
+.hexside.r{right:0;-webkit-mask-image:linear-gradient(270deg,#000,transparent);mask-image:linear-gradient(270deg,#000,transparent)}
+main,header,footer{position:relative;z-index:1}
+
+/* Encabezado: una sola línea; en celular se esconden los enlaces (el problema de la v3) */
+header{position:sticky;top:0;z-index:60;background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:22px;height:64px;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:.04em}
+.brand svg{width:26px;height:28px}
+.links{display:flex;gap:20px;font-weight:600;font-size:15px;color:var(--ink-2)}
+.nav .sp{flex:1}
+.icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+@media (max-width:860px){.links{display:none}}
+/* Celular: las ligas van en un menú de hamburguesa (humano, 2026-12-01) */
+.burger{display:none;font-size:18px}
+.links .mz{display:none}
+@media (max-width:860px){.burger{display:grid}
+  .links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px 20px 14px;background:var(--surface-solid);border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.28);font-size:17px}
+  .links.open a{padding:13px 0;color:var(--ink)}.links.open a+a{border-top:1px dashed var(--line)}
+  #tk[data-tk="light"] .links.open{padding-top:20px}
+  .links.open .mz{display:block;padding:10px 0 4px;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--ink-3)}}
+
+
+/* Botón de la v3 (Boton.dc.html), como clase */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:16px;border:2px solid transparent;background:linear-gradient(var(--btn-fill),var(--btn-fill)) padding-box,linear-gradient(120deg,#fad553 0%,#ec86a9 35%,#9577b6 68%,#8898d9 100%) border-box;box-shadow:var(--btn-ring),0 0 18px var(--btn-glow);color:var(--btn-ink);font:700 16px/1 'Bricolage Grotesque',sans-serif;white-space:nowrap;cursor:pointer;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--btn-ring),0 0 32px var(--btn-glow);color:var(--btn-ink)}
+.btn::before{content:"";position:absolute;left:5%;top:8%;width:30%;height:42%;border-radius:45% 60% 55% 40%;background:radial-gradient(ellipse at 30% 30%,var(--btn-hi1),transparent 72%);filter:blur(1px);pointer-events:none}
+.btn::after{content:"";position:absolute;left:9%;right:9%;bottom:7%;height:16%;border-radius:999px;background:linear-gradient(90deg,transparent,var(--btn-hi2) 18%,var(--btn-hi2) 82%,transparent);opacity:.75;filter:blur(1.5px);pointer-events:none}
+.btn span{position:relative}
+.btn.lg{padding:18px 28px;font-size:18px;border-radius:18px}
+.btn.block{display:flex;width:100%}
+.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.ghost{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:14px;border:1.5px solid var(--surface-line);color:var(--ink);font-weight:600;background:transparent;cursor:pointer}
+.ghost:hover{border-color:var(--accent-ink)}
+
+.demo{position:relative;margin:14px auto 0;width:max-content;z-index:5;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px);padding:8px;border-radius:14px;background:rgba(9,21,51,.92);border:1px dashed #8898d9;color:#fdf3e4;font:600 11px/1 'JetBrains Mono',monospace}
+.demo button{font:inherit;padding:7px 9px;border-radius:8px;border:1px solid rgba(136,152,217,.4);background:transparent;color:inherit;cursor:pointer}
+.demo button.on{background:#de568c;border-color:#de568c}
+/* Tarjeta encendida (humano, 2026-11-20): el borde degradado y el brillo del botón, en la tarjeta donde pasa la acción. */
+:root{--card-edge:linear-gradient(130deg,rgba(250,213,83,.8),rgba(236,134,169,.6) 32%,rgba(149,119,182,.45) 62%,rgba(136,152,217,.35));--card-glow:0 20px 60px rgba(0,0,0,.3),0 0 34px rgba(222,86,140,.22),0 0 110px rgba(123,83,158,.34)}
+:root:has([data-tk="light"]){--card-edge:linear-gradient(130deg,#fad553,#ec86a9 32%,#9577b6 62%,#8898d9);--card-glow:0 18px 50px rgba(123,83,158,.2),0 0 40px rgba(255,250,232,.95),0 0 100px rgba(236,134,169,.35)}
+.lit{border:1.5px solid transparent!important;background:linear-gradient(var(--surface-solid),var(--surface-solid)) padding-box,var(--card-edge) border-box!important;box-shadow:var(--card-glow)!important}
+/* A9 Ayuda */
+:root{--arrow:var(--accent-ink)}:root:has([data-tk="light"]){--arrow:var(--ink)}
+.help{max-width:880px;margin:0 auto;padding:26px 0 70px}
+.hero{display:flex;gap:26px;align-items:center;margin-bottom:24px}
+.hero img{flex:none;width:150px;height:auto;image-rendering:pixelated}
+.kicker{font-size:12px;color:var(--accent-ink)}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:8px 0 10px}
+.sub{color:var(--ink-2);font-size:16.5px;line-height:1.5;margin:0;max-width:540px}
+.sub b{color:var(--ink)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.jump a{padding:11px 16px;border-radius:999px;border:1.5px solid var(--surface-line);background:var(--chip);font-weight:700;font-size:14.5px}
+.jump a:hover{border-color:var(--accent-ink)}
+.top3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:36px}
+.quick{padding:20px;border-radius:22px;background:var(--surface-solid);border:1px solid var(--surface-line)}
+.quick .mono{font-size:12px;color:var(--accent-ink)}
+.quick h3{font-size:18px;line-height:1.2;margin:8px 0 6px;letter-spacing:-.01em}
+.quick p{margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.55}
+.quick p b{color:var(--ink)}
+.grp{margin-bottom:30px;scroll-margin-top:84px}
+.grp h2{display:flex;align-items:center;gap:12px;font-size:24px;letter-spacing:-.02em;margin:0 0 12px}
+.hx{flex:none;width:34px;height:38px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--hl);color:var(--bg);font:700 15px 'JetBrains Mono',monospace}
+.q{border-radius:18px;background:var(--surface);border:1px solid var(--surface-line);margin-bottom:8px}
+.q[open]{background:var(--surface-solid);border-color:var(--accent-ink)}
+.q summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:58px;padding:14px 18px;font-weight:700;font-size:16.5px;line-height:1.3}
+.q summary::-webkit-details-marker{display:none}
+.q summary svg{flex:none;width:22px;height:14px;fill:none;stroke:var(--arrow);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.q[open] summary svg{transform:rotate(180deg)}
+.q .a{padding:0 18px 18px;color:var(--ink-2);font-size:15.5px;line-height:1.6}
+.q .a p{margin:0 0 8px}.q .a p:last-child{margin:0}
+.q .a b{color:var(--ink)}
+.q .a a,.quick a,.card a.link{color:var(--accent-ink);font-weight:700}
+/* Lo que todavía no está decidido se marca aquí mismo, a la vista: es de la maqueta, no del diseño final. */
+.tbd{display:inline-block;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--live-ink);border:1px dashed currentColor;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.ends{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:14px;margin-top:8px}
+.card{padding:26px;border-radius:24px;background:var(--surface-solid);border:1px solid var(--surface-line)}
+.card h2{font-size:22px;letter-spacing:-.02em;margin:0 0 6px}
+.card p{margin:0 0 14px;color:var(--ink-2);font-size:15px;line-height:1.55}
+.card ul{margin:0 0 16px;padding-left:20px;color:var(--ink-2);font-size:14.5px;line-height:1.6}
+.card .fine{font-size:13px;color:var(--ink-3);margin:12px 0 0}
+.legal{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin-top:30px;font-size:13.5px;color:var(--ink-3)}
+.legal a{text-decoration:underline;text-underline-offset:3px}
+[hidden]{display:none!important}
+@media (max-width:860px){.top3{grid-template-columns:1fr}.ends{grid-template-columns:1fr}}
+@media (max-width:520px){.wrap{padding:0 16px}.hero{flex-direction:column;align-items:flex-start;gap:12px}.hero img{width:110px}.card{padding:22px}.q summary{font-size:16px;padding:14px 16px}.q .a{padding:0 16px 16px}.grp h2{font-size:22px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Revisión técnica del 2026-12-14 (D-082). Medida en 360, 390, 768, 1024 y 1280 px, en los dos temas y en cada estado. */
+/* Los controles del sistema (calendario, reloj, listas, casillas) siguen el tema: en oscuro, sus íconos casi no se veían. */
+:root{color-scheme:dark}
+:root:has([data-tk="light"]){color-scheme:light}
+/* Un <button> no hereda la letra de la página: los botones secundarios salían con la letra del sistema. */
+button{font-family:inherit}
+/* Quien navega con teclado ve dónde está parado (los campos de texto ya tienen su propio aviso). */
+:focus-visible:not(.in){outline:2px solid var(--live-ink,currentColor);outline-offset:3px}
+/* El encabezado no aplasta sus botones cuando falta espacio. */
+.icon-btn{flex:none}
+/* Celular: el botón grande parte su texto en dos renglones en vez de empujar la tarjeta fuera de la pantalla o recortarse. */
+@media (max-width:520px){.btn.lg{white-space:normal;text-align:center;line-height:1.15;text-wrap:balance}}
+</style>
+</head>
+<body>
+<div id="tk" data-tk="dark">
+<div class="hexside l"></div><div class="hexside r"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><svg viewBox="0 0 26 28"><defs><linearGradient id="tkg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fad553"/><stop offset=".5" stop-color="#ec86a9"/><stop offset="1" stop-color="#8777cf"/></linearGradient></defs><path d="M13 1.8 L24 8 L24 20 L13 26.2 L2 20 L2 8 Z" fill="none" stroke="url(#tkg1)" stroke-width="3" stroke-linejoin="round"/><path d="M13 9.2 L18 12 L18 16.8 L13 19.6 L8 16.8 L8 12 Z" fill="#de568c"/></svg>TOKADA</a>
+    <nav class="links"><a href="#">En vivo</a><a href="#">Próximos eventos</a><a href="#">Cómo funciona</a><a href="#">Para artistas</a></nav>
+    <span class="sp"></span>
+    <button class="icon-btn burger" aria-label="Menú" aria-expanded="false" onclick="const n=this.closest('.nav').querySelector('.links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'));this.textContent=n.classList.contains('open')?'✕':'☰'">☰</button>
+    <button class="icon-btn" id="mode" aria-label="Cambiar a modo claro">☾</button>
+  </div>
+</header>
+<!-- Control de la maqueta (no es parte del diseño) -->
+<div class="demo" role="group" aria-label="Control de la maqueta">
+  <span>MAQUETA ▸</span>
+  <button data-s="cerradas">Preguntas cerradas</button>
+  <button data-s="abiertas">Todas abiertas</button>
+</div>
+
+<!-- A9 Ayuda (D-063, D-085). Una sola página para lo que no es de ninguna pantalla. Cada respuesta sale de una regla ya
+     aprobada (R-002, R-008, R-023, R-027, R-029, R-030; D-040, D-081); lo que no está decidido lleva la etiqueta «por decidir». R-038: el boleto sirve para volver a entrar. -->
+<main class="wrap">
+  <div class="help">
+    <div class="hero">
+      <img src="sprites/espera.png" alt="">
+      <div>
+        <span class="mono kicker">Ayuda</span>
+        <h1>¿En qué te ayudamos?</h1>
+        <p class="sub">Lo que no explica ninguna pantalla, en corto. Y si no está aquí, <b>escríbenos</b>: abajo te decimos cómo.</p>
+      </div>
+    </div>
+
+    <div class="top3">
+      <div class="quick"><span class="mono">Lo más preguntado</span><h3>¿Necesito descargar algo?</h3><p><b>No.</b> Entras desde el navegador de tu computadora o tu celular.</p></div>
+      <div class="quick"><span class="mono">Lo más preguntado</span><h3>¿Y si se corta el show?</h3><p>Si la transmisión no vuelve en 10 minutos, <b>te devolvemos todo</b>.</p></div>
+      <div class="quick"><span class="mono">Lo más preguntado</span><h3>¿Cómo pido un reembolso?</h3><p><b>No hay que pedirlo:</b> sale solo, a la misma tarjeta.</p></div>
+    </div>
+
+    <nav class="jump" aria-label="Temas de ayuda">
+      <a href="#entrar">Para entrar</a>
+      <a href="#falla">Si algo falla</a>
+      <a href="#dinero">Tu dinero</a>
+      <a href="#gente">La gente en la sala</a>
+      <a href="#contacto">Escríbenos</a>
+    </nav>
+
+    <section class="grp" id="entrar">
+      <h2><span class="hx">1</span>Para entrar</h2>
+      <details class="q"><summary><span>¿Necesito descargar algo?</span><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M3 3 L11 11 L19 3"/></svg></summary><div class="a"><p><b>No.</b> Tokada se abre en el navegador de tu computadora o de tu celular. Con tener el navegador al día es suficiente.</p></div></details>
+      <details class="q"><summary><span>¿Necesito cámara o micrófono?</span><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M3 3 L11 11 L19 3"/></svg></summary><div class="a"><p><b>Cámara, no:</b> en la sala nadie te ve a ti, ven a tu avatar.</p><p><b>Micrófono, sólo si quieres platicar.</b> Entras con él apagado y lo prendes cuando quieras. Si vas a hablar, usa audífonos: así los demás no oyen el concierto repetido desde tus bocinas.</p></div></details>
+      <details class="q"><summary><span>¿Tengo que hablar con la gente?</span><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M3 3 L11 11 L19 3"/></svg></summary><div class="a"><p><b>No.</b> Puedes quedarte callado, o entrar en <b>modo Espectador</b>: ves sólo el show, con la gente en silencio y sin que nadie te mande solicitudes para platicar. Tu avatar se queda a un lado del escenario, y regresas a la sala cuando quieras.</p></div></details>
+      <details class="q"><summary><span>¿Por qué es sólo para mayores de 18?</span><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M3 3 L11 11 L19 3"/></svg></summary><div class="a"><p>Porque en la sala se platica por voz entre personas que no se conocen. Por eso Tokada es sólo para adultos.</p></div></details>
+      <details class="q"><summary><span>¿Puedo comprar el boleto si el show ya empezó?</span><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M3 3 L11 11 L19 3"/></svg></summary><div class="a"><p><b>Sí, hasta la mitad del show</b>, y pagas menos porque ya te perdiste una parte. La página de cada evento te dice el precio de ese momento y cómo se calcula.</p></div></details>
+      <details class="q"><summary><span>¿Cuánta gente cabe en una sala?</span><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M3 3 L11 11 L19 3"/></svg></summary><div class="a"><p><b>Por ahora, 50 personas.</b> Todas ven al mismo artista en la misma sala. Cuando se venden todos los lugares, ya no se puede comprar.</p></div></details>
+    </section>
+
+    <section class="grp" id="falla">
+      <h2><span class="hx">2</span>Si algo falla</h2>
+      <details class="q"><summary><span>¿Qué pasa si se me va el internet?</span><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M3 3 L11 11 L19 3"/></svg></summary><div class="a"><p><b>Tu boleto sigue siendo tuyo:</b> vuelve a entrar en cuanto regrese tu conexión, las veces que haga falta, mientras el show siga.</p><p>Si la falla fue de tu lado no hay reembolso, porque el show siguió para los demás.</p></div></details>
+      <details class="q"><summary><span>¿Y si se corta la transmisión del artista?</span><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M3 3 L11 11 L19 3"/></svg></summary><div class="a"><p>Ves un aviso de que estamos reconectando. Si <b>no vuelve en 10 minutos</b>, el show se cancela y <b>te devolvemos todo lo que pagaste</b>, haya sido falla del artista o nuestra.</p></div></details>
+      <details class="q"><summary><span>¿Y si el artista no llega?</span><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M3 3 L11 11 L19 3"/></svg></summary><div class="a"><p>Tiene <b>5 minutos de tolerancia</b> después de la hora anunciada. Si no llega, el show se cancela solo y <b>te devolvemos tu dinero completo</b>.</p></div></details>
+      <details class="q"><summary><span>¿Y si el artista cancela antes del show?</span><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M3 3 L11 11 L19 3"/></svg></summary><div class="a"><p><b>Te devolvemos todo</b> y te avisamos por correo. No tienes que hacer nada.</p></div></details>
+    </section>
+
+    <section class="grp" id="dinero">
+      <h2><span class="hx">3</span>Tu dinero</h2>
+      <details class="q"><summary><span>¿Cómo pido un reembolso?</span><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M3 3 L11 11 L19 3"/></svg></summary><div class="a"><p><b>No tienes que pedirlo.</b> Cuando un show se cancela o su transmisión se corta y no vuelve, el reembolso sale solo, completo y a la misma tarjeta con la que pagaste. Te llega un correo cuando sale; el banco tarda unos días en reflejarlo.</p></div></details>
+      <details class="q"><summary><span>Compré y ya no puedo ir, ¿me devuelven mi dinero?</span><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M3 3 L11 11 L19 3"/></svg></summary><div class="a"><p><span class="tbd">por decidir</span> Esta respuesta la escribimos cuando esté definida la política de cancelación de boletos.</p></div></details>
+      <details class="q"><summary><span>Si me salgo a medio show, ¿hay reembolso?</span><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M3 3 L11 11 L19 3"/></svg></summary><div class="a"><p><b>No.</b> Puedes salir cuando quieras, pero salirte no devuelve el boleto. Antes de salir te lo recordamos.</p></div></details>
+      <details class="q"><summary><span>¿Puedo ver el show después?</span><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M3 3 L11 11 L19 3"/></svg></summary><div class="a"><p><b>No.</b> En Tokada todo pasa en vivo y no se graba: lo que pasó en esa sala sólo lo vio quien estuvo ahí.</p></div></details>
+      <details class="q"><summary><span>¿Tokada guarda los datos de mi tarjeta?</span><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M3 3 L11 11 L19 3"/></svg></summary><div class="a"><p><b>No.</b> El pago lo procesa Stripe, una empresa de pagos. Tokada nunca ve ni guarda tu tarjeta.</p></div></details>
+    </section>
+
+    <section class="grp" id="gente">
+      <h2><span class="hx">4</span>La gente en la sala</h2>
+      <details class="q"><summary><span>Alguien me está molestando, ¿qué hago?</span><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M3 3 L11 11 L19 3"/></svg></summary><div class="a"><p><b>Siléncialo:</b> toca su avatar o su nombre en el chat. Dejas de oírlo y de leerlo, sólo tú; él no se entera, y lo puedes deshacer.</p><p><b>Repórtalo</b> si se pasó de la raya: durante el show desde el mismo menú, o al terminar, en «Repórtalo». Tu reporte es anónimo y lo revisa un moderador.</p></div></details>
+      <details class="q"><summary><span>¿Se graba lo que digo o escribo?</span><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M3 3 L11 11 L19 3"/></svg></summary><div class="a"><p><b>No.</b> No grabamos la voz ni guardamos el chat. Si alguien reporta un mensaje, sólo ese mensaje se adjunta al reporte.</p></div></details>
+    </section>
+
+    <div class="ends">
+      <section class="card lit" id="contacto">
+        <h2>¿No está tu duda? Escríbenos</h2>
+        <p>Cuéntanos qué pasó con tus palabras. Para ayudarte más rápido, dinos:</p>
+        <ul><li>el correo con el que entras a Tokada,</li><li>el nombre del show y su fecha,</li><li>y qué estabas haciendo cuando falló.</li></ul>
+        <!-- Correo provisional (humano, 2026-12-14): el suyo, mientras Tokada no tiene uno propio. Se cambia antes del primer show real. -->
+        <a class="btn lg block" href="mailto:ayuda@example.com" id="mail"><span>Escribir a ayuda</span></a>
+        <p class="fine" style="text-align:center"><b>ayuda@example.com</b></p>
+        <p class="fine">Nunca te vamos a pedir tu código de acceso ni los datos de tu tarjeta.</p>
+      </section>
+      <section class="card">
+        <h2>¿Eres artista?</h2>
+        <p>Cuánto ganas por boleto, cuándo te pagamos y qué pasa si algo falla está explicado, paso a paso, en tu lado del telón.</p>
+        <a class="ghost" href="r0-tras-bambalinas.html">Ir a Tras bambalinas →</a>
+      </section>
+    </div>
+
+    <p class="legal"><a href="#">Aviso de privacidad</a><a href="#">Términos de uso</a><span class="tbd">se escriben con el abogado</span></p>
+  </div>
+</main>
+
+</div>
+
+<script>
+// A9 Ayuda. La maqueta sólo abre y cierra preguntas; el botón de escribir abre el correo.
+const $ = id => document.getElementById(id);
+const setAll = open => document.querySelectorAll('.q').forEach(d => d.open = open);
+document.querySelectorAll('.demo button[data-s]').forEach(b => b.onclick = () => { setAll(b.dataset.s === 'abiertas'); document.querySelectorAll('.demo button').forEach(x => x.classList.toggle('on', x === b)); });
+$('mode').onclick = () => { const t = $('tk'), l = t.dataset.tk === 'dark'; t.dataset.tk = l ? 'light' : 'dark'; $('mode').textContent = l ? '☀' : '☾'; };
+const q = new URLSearchParams(location.search);
+if (q.get('mode') === 'light') { $('tk').dataset.tk = 'light'; $('mode').textContent = '☀'; }
+const first = document.querySelector('.demo button[data-s="' + (q.get('s') || 'cerradas') + '"]'); if (first) first.click();
+</script>
+</body>
+</html>

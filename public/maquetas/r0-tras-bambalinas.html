@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokada — R0 Tras bambalinas (maqueta)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Paleta del público («Noche»): tokens copiados de A2, que los copió de la Landing v3. */
+:root{--bg:#091533;--page:linear-gradient(180deg,#091533 0%,#110f33 24%,#170f33 50%,#120c2c 76%,#0b0820 100%);--ink:#fdf3e4;--ink-2:#c9c6ee;--ink-3:#9a9bd6;--line:rgba(136,152,217,.22);--surface:rgba(98,95,180,.16);--surface-solid:#142055;--surface-line:rgba(136,152,217,.3);--chip:rgba(98,95,180,.28);--accent:#de568c;--accent-ink:#ec86a9;--gold:#fad553;--btn-fill:#091533;--btn-ink:#fdf3e4;--btn-glow:rgba(236,134,169,.45);--btn-ring:0 0 0 0 transparent;--btn-hi1:#7764ac;--btn-hi2:#de568c;--nav-bg:rgba(12,11,38,.74);--field:rgba(9,21,51,.55);--hl:linear-gradient(90deg,#fad553,#f97c65 45%,#ec86a9);--hex-op:.22;--hex-tile:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48.5' height='84' viewBox='0 0 48.5 84'%3E%3Cpath fill='none' stroke='%23ec86a9' stroke-width='1' d='M0,-28L24.25,-14L24.25,14L0,28L-24.25,14L-24.25,-14ZM48.5,-28L72.75,-14L72.75,14L48.5,28L24.25,14L24.25,-14ZM24.25,14L48.5,28L48.5,56L24.25,70L0,56L0,28ZM0,56L24.25,70L24.25,98L0,112L-24.25,98L-24.25,70ZM48.5,56L72.75,70L72.75,98L48.5,112L24.25,98L24.25,70Z'/%3E%3C/svg%3E");
+  --curtain-1:#1d2763;--curtain-2:#0f1640;--curtain-hi:rgba(136,152,217,.35);--spot:radial-gradient(ellipse 38% 70% at 50% 0%,rgba(250,213,83,.22),transparent 70%),radial-gradient(ellipse 70% 60% at 50% 100%,rgba(222,86,140,.28),transparent 70%);--card-edge:linear-gradient(130deg,rgba(250,213,83,.8),rgba(236,134,169,.6) 32%,rgba(149,119,182,.45) 62%,rgba(136,152,217,.35));--card-glow:0 20px 60px rgba(0,0,0,.3),0 0 34px rgba(222,86,140,.22),0 0 110px rgba(123,83,158,.34);--lock:repeating-linear-gradient(135deg,rgba(136,152,217,.25) 0 6px,transparent 6px 12px)}
+:root:has(#tk[data-tk="light"]){--bg:#fbe3ea;--page:linear-gradient(180deg,#fae5bc 0%,#fbdde3 20%,#f8d3e0 60%,#efd3ec 100%);--ink:#091533;--ink-2:#2f3a73;--ink-3:#4b4fa1;--line:rgba(9,21,51,.14);--surface:rgba(236,134,169,.16);--surface-solid:#f8d2df;--surface-line:rgba(123,83,158,.32);--chip:rgba(123,83,158,.14);--accent:#d73878;--accent-ink:#b02a66;--gold:#7c2e3b;--btn-fill:#de568c;--btn-ink:#091533;--btn-glow:rgba(215,56,120,.4);--btn-ring:0 0 0 1.5px #091533;--btn-hi1:#f6b6cd;--btn-hi2:#fad553;--nav-bg:rgba(251,227,234,.8);--field:rgba(253,240,244,.75);--hl:linear-gradient(90deg,#d73878,#7b539e);--hex-op:.3;
+  --curtain-1:#b876b0;--curtain-2:#8c5a9e;--curtain-hi:rgba(255,240,246,.45);--spot:radial-gradient(ellipse 38% 70% at 50% 0%,rgba(255,250,232,.9),rgba(255,250,232,0) 70%),radial-gradient(ellipse 70% 60% at 50% 100%,rgba(236,134,169,.25),rgba(236,134,169,0) 70%);--card-edge:linear-gradient(130deg,#fad553,#ec86a9 32%,#9577b6 62%,#8898d9);--card-glow:0 18px 50px rgba(123,83,158,.2),0 0 40px rgba(255,250,232,.95),0 0 100px rgba(236,134,169,.35);--lock:repeating-linear-gradient(135deg,rgba(123,83,158,.2) 0 6px,transparent 6px 12px)}
+
+/* Paleta «Vino» (humano, 2026-11-20; elegida el 2026-11-21, D-053): el telón de terciopelo y el dorado del teatro,
+   sólo en modo oscuro. En claro, el artista ve la misma paleta que el público. Lo de la marca no cambia. */
+:root:has(#tk[data-pal="vino"][data-tk="dark"]){--bg:#1a0812;--page:linear-gradient(180deg,#1f0915 0%,#280b1c 28%,#2c0c20 55%,#1e0815 80%,#130510 100%);--ink:#fdf1e8;--ink-2:#ecc9d4;--ink-3:#c99aae;--line:rgba(236,160,185,.18);--surface:rgba(160,46,92,.14);--surface-solid:#3a1029;--surface-line:rgba(236,160,185,.28);--chip:rgba(160,46,92,.26);--accent-ink:#f293b5;--btn-fill:#1a0812;--btn-hi1:#8c3f6c;--nav-bg:rgba(26,8,18,.78);--field:rgba(26,8,18,.5);--hex-op:.16;--hex-tile:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48.5' height='84' viewBox='0 0 48.5 84'%3E%3Cpath fill='none' stroke='%23fad553' stroke-width='1' d='M0,-28L24.25,-14L24.25,14L0,28L-24.25,14L-24.25,-14ZM48.5,-28L72.75,-14L72.75,14L48.5,28L24.25,14L24.25,-14ZM24.25,14L48.5,28L48.5,56L24.25,70L0,56L0,28ZM0,56L24.25,70L24.25,98L0,112L-24.25,98L-24.25,70ZM48.5,56L72.75,70L72.75,98L48.5,112L24.25,98L24.25,70Z'/%3E%3C/svg%3E");
+  --curtain-1:#6e1838;--curtain-2:#3d0b1f;--curtain-hi:rgba(242,147,181,.35);--spot:radial-gradient(ellipse 38% 70% at 50% 0%,rgba(250,213,83,.26),transparent 70%),radial-gradient(ellipse 70% 60% at 50% 100%,rgba(222,86,140,.22),transparent 70%);--card-edge:linear-gradient(130deg,rgba(250,213,83,.85),rgba(242,147,181,.55) 40%,rgba(158,31,79,.6));--card-glow:0 20px 60px rgba(0,0,0,.35),0 0 34px rgba(250,213,83,.14),0 0 110px rgba(158,31,79,.38);--lock:repeating-linear-gradient(135deg,rgba(236,160,185,.22) 0 6px,transparent 6px 12px)}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'Bricolage Grotesque',sans-serif;-webkit-font-smoothing:antialiased;background:var(--bg)}
+#tk{min-height:100vh;background:var(--page);background-attachment:fixed}
+a{color:inherit;text-decoration:none}a:hover{color:var(--accent-ink)}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.hexside{position:fixed;top:0;bottom:0;width:clamp(40px,9vw,190px);pointer-events:none;z-index:0;background-image:var(--hex-tile);background-size:72.75px 126px;opacity:var(--hex-op)}
+.hexside.l{left:0;-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent)}
+.hexside.r{right:0;-webkit-mask-image:linear-gradient(270deg,#000,transparent);mask-image:linear-gradient(270deg,#000,transparent)}
+main,header,footer{position:relative;z-index:1}
+
+header{position:sticky;top:0;z-index:60;background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:22px;height:64px;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:.04em}
+.brand svg{width:26px;height:28px}
+.links{display:flex;gap:20px;font-weight:600;font-size:15px;color:var(--ink-2)}
+.links .on{color:var(--ink)}
+.nav .sp{flex:1}
+.icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+@media (max-width:960px){.links{display:none}}
+/* Celular: las ligas van en un menú de hamburguesa (humano, 2026-12-01) */
+.burger{display:none;font-size:18px}
+.links .mz{display:none}
+@media (max-width:960px){.burger{display:grid}
+  .links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px 20px 14px;background:var(--surface-solid);border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.28);font-size:17px}
+  .links.open a{padding:13px 0;color:var(--ink)}.links.open a+a{border-top:1px dashed var(--line)}
+  #tk[data-tk="light"] .links.open{padding-top:20px}
+  .links.open .mz{display:block;padding:10px 0 4px;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--ink-3)}}
+
+
+/* Botón de la v3 (Boton.dc.html), como clase */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:16px;border:2px solid transparent;background:linear-gradient(var(--btn-fill),var(--btn-fill)) padding-box,linear-gradient(120deg,#fad553 0%,#ec86a9 35%,#9577b6 68%,#8898d9 100%) border-box;box-shadow:var(--btn-ring),0 0 18px var(--btn-glow);color:var(--btn-ink);font:700 16px/1 'Bricolage Grotesque',sans-serif;white-space:nowrap;cursor:pointer;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--btn-ring),0 0 32px var(--btn-glow);color:var(--btn-ink)}
+.btn::before{content:"";position:absolute;left:5%;top:8%;width:30%;height:42%;border-radius:45% 60% 55% 40%;background:radial-gradient(ellipse at 30% 30%,var(--btn-hi1),transparent 72%);filter:blur(1px);pointer-events:none}
+.btn::after{content:"";position:absolute;left:9%;right:9%;bottom:7%;height:16%;border-radius:999px;background:linear-gradient(90deg,transparent,var(--btn-hi2) 18%,var(--btn-hi2) 82%,transparent);opacity:.75;filter:blur(1.5px);pointer-events:none}
+.btn span{position:relative}
+.btn.lg{padding:18px 28px;font-size:18px;border-radius:18px}
+.ghost{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:14px 20px;border-radius:16px;border:1.5px solid var(--surface-line);color:var(--ink);font-weight:700;font-size:16px;background:transparent;cursor:pointer}
+.ghost:hover{border-color:var(--accent-ink)}
+.lit{border:1.5px solid transparent;background:linear-gradient(var(--surface-solid),var(--surface-solid)) padding-box,var(--card-edge) border-box;box-shadow:var(--card-glow)}
+
+
+/* 1. El telón: el escenario se abre para el artista */
+.hero{position:relative;margin:18px 0 0;padding:70px 24px 0;min-height:560px;border-radius:28px;overflow:hidden;text-align:center;background:var(--spot);border:1px solid var(--line);isolation:isolate}
+.curtain{position:absolute;top:0;bottom:0;width:clamp(70px,16vw,210px);z-index:-1;background:repeating-linear-gradient(90deg,var(--curtain-2) 0,var(--curtain-1) 14px,var(--curtain-hi) 20px,var(--curtain-1) 26px,var(--curtain-2) 40px);box-shadow:inset 0 -60px 60px -20px rgba(0,0,0,.35)}
+.curtain.l{left:0;border-bottom-right-radius:60% 22%;transform-origin:left;animation:open-l 1.6s cubic-bezier(.2,.7,.2,1) both}
+.curtain.r{right:0;border-bottom-left-radius:60% 22%;transform-origin:right;animation:open-r 1.6s cubic-bezier(.2,.7,.2,1) both}
+.valance{position:absolute;left:0;right:0;top:0;height:34px;z-index:-1;background:radial-gradient(ellipse 30px 22px at 30px 0,var(--curtain-1) 96%,transparent) 0 0/60px 34px repeat-x,linear-gradient(var(--curtain-2),var(--curtain-2)) 0 0/100% 10px no-repeat}
+@keyframes open-l{from{transform:scaleX(3.2)}to{transform:scaleX(1)}}
+@keyframes open-r{from{transform:scaleX(3.2)}to{transform:scaleX(1)}}
+.hero .kicker{font-size:12px;color:var(--gold);margin:0 auto 16px}
+.hero h1{font-size:clamp(38px,6.4vw,76px);line-height:.98;letter-spacing:-.035em;font-weight:800;margin:0 auto 18px;max-width:14ch}
+.hero h1 em{font-style:normal;background:var(--hl);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:52ch;margin:0 auto 26px;color:var(--ink-2);font-size:18px;line-height:1.5}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.free{display:block;margin-top:12px;font-size:13px;color:var(--ink-3)}
+.onstage{position:relative;margin:34px auto 0;width:max-content}
+.onstage img{display:block;width:156px;height:132px;image-rendering:pixelated;position:relative}
+.onstage::before{content:"";position:absolute;left:-60px;right:-60px;bottom:-6px;height:40px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(250,213,83,.3),transparent 70%)}
+.boards{height:26px;margin:0 -24px;background:repeating-linear-gradient(90deg,transparent 0 58px,var(--line) 58px 60px),linear-gradient(var(--surface),var(--surface));border-top:2px solid var(--surface-line)}
+
+section.blk{padding:80px 0 0}
+.blk>h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.03em;line-height:1.02;margin:0 0 10px}
+.blk>.lead{color:var(--ink-2);font-size:17px;line-height:1.5;max-width:60ch;margin:0 0 30px}
+.blk>.mono{display:block;font-size:12px;color:var(--accent-ink);margin:0 0 10px}
+
+/* 2. El camino del show */
+.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.path li{position:relative;padding:22px 22px 20px;border-radius:20px;background:var(--surface);border:1px solid var(--surface-line)}
+.path .n{display:grid;place-items:center;width:42px;height:46px;margin-bottom:12px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--hl);color:#1a0812;font:800 18px/1 'Bricolage Grotesque'}
+.path .when{font-size:12px;color:var(--gold);display:block;margin-bottom:6px}
+.path b{display:block;font-size:20px;letter-spacing:-.01em;margin-bottom:6px}
+.path p{margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.5}
+.path p strong{color:var(--ink)}
+.path li.key{border-color:transparent;background:linear-gradient(var(--surface-solid),var(--surface-solid)) padding-box,var(--card-edge) border-box}
+
+/* 3. La calculadora */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:30px;border-radius:26px}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:15px;margin:0 0 10px}
+.ctl label output{font:800 28px/1 'Bricolage Grotesque';letter-spacing:-.02em;color:var(--ink)}
+.ctl .grp{margin-bottom:26px}
+.bar{position:relative;height:44px}
+.bar .track{position:absolute;left:0;right:0;top:17px;height:10px;border-radius:999px;background:var(--line);overflow:hidden;display:flex}
+.bar .track .ok{flex:0 0 50%;background:var(--hl)}
+.bar .track .locked{flex:1;background:var(--lock)}
+.bar input{position:absolute;left:0;width:50%;top:8px;margin:0;height:28px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+.bar input.full{width:100%}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:28px;border:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--ink);box-shadow:0 0 0 4px var(--accent)}
+input[type=range]::-moz-range-thumb{width:24px;height:26px;border:0;border-radius:6px;background:var(--ink)}
+input[type=range]::-webkit-slider-runnable-track{background:transparent}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3)}
+.scale .lk{display:flex;align-items:center;gap:6px;color:var(--gold)}
+.plain{position:relative;height:10px;border-radius:999px;background:var(--line);margin:17px 0 0}
+.seats{width:100%;margin:6px 0 0;height:28px;-webkit-appearance:none;appearance:none;background:linear-gradient(90deg,var(--accent-ink) var(--p,100%),var(--line) var(--p,100%)) 0 50%/100% 10px no-repeat;border-radius:999px;cursor:pointer}
+.note{font-size:13px;line-height:1.5;color:var(--ink-3);margin:0}
+.note b{color:var(--ink-2)}
+.out{padding:22px;border-radius:20px;background:var(--field);border:1px solid var(--line)}
+.out .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 4px}
+.out .big strong{font-size:clamp(44px,6vw,64px);letter-spacing:-.04em;line-height:1;background:var(--hl);-webkit-background-clip:text;background-clip:text;color:transparent}
+.out .big span{color:var(--ink-2);font-size:15px}
+.out .per{color:var(--ink-2);font-size:14px;margin:0 0 16px}
+.lines{list-style:none;margin:0;padding:0;font-size:14px;color:var(--ink-2)}
+.lines li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px dashed var(--line)}
+.lines li:first-child{border-top:0}
+.lines li span:last-child{font-family:'JetBrains Mono',monospace;font-size:13px;white-space:nowrap}
+.lines li.tot{border-top:1px solid var(--ink-3);color:var(--ink);font-weight:800}
+.lines li.tot span:last-child{font-size:15px}
+.lines li.tbd span:last-child{color:var(--gold)}
+.out .mono{font-size:12px;color:var(--accent-ink)}
+
+/* 4. Si algo falla */
+.fails{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.fail{padding:22px;border-radius:20px;background:var(--surface);border:1px solid var(--surface-line)}
+.fail .mono{font-size:12px;display:inline-block;padding:5px 9px;border-radius:999px;margin-bottom:12px}
+.fail .who-you{background:rgba(222,86,140,.16);color:var(--accent-ink)}
+.fail .who-us{background:rgba(250,213,83,.16);color:var(--gold)}
+.fail b{display:block;font-size:19px;margin-bottom:8px;letter-spacing:-.01em}
+.fail p{margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.55}
+.fail p strong{color:var(--ink)}
+.strikes{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:12.5px;color:var(--ink-3)}
+.strikes i{width:22px;height:24px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--line)}
+.strikes i.x{background:var(--accent)}
+
+/* 5. Las reglas del escenario */
+.rules{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;list-style:none;margin:0;padding:0}
+.rules li{padding:18px 16px;border-radius:18px;border:1px solid var(--line);background:var(--surface);text-align:center}
+.rules b{display:block;font-size:24px;letter-spacing:-.02em;margin-bottom:6px}
+.rules span{color:var(--ink-2);font-size:13.5px;line-height:1.4}
+
+.close{margin:90px 0 0;padding:44px 24px;border-radius:28px;text-align:center}
+.close h2{font-size:clamp(30px,4.4vw,50px);letter-spacing:-.03em;margin:0 0 10px}
+.close p{color:var(--ink-2);margin:0 auto 24px;max-width:46ch;line-height:1.5}
+footer{margin-top:70px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--ink-3);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+[hidden]{display:none!important}
+
+@media (max-width:900px){.path{grid-template-columns:1fr 1fr}.calc{grid-template-columns:1fr}.rules{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.wrap{padding:0 16px}.hero{padding:54px 16px 0;min-height:0}.boards{margin:0 -16px}.curtain{width:38px}.path,.fails{grid-template-columns:1fr}.rules{grid-template-columns:1fr 1fr}.calc{padding:20px}.hero p{font-size:16px}.zone{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* 1b. Espera, te lo puedo explicar (humano, 2026-11-21): lo que menos gusta va primero, para que no sea letra chiquita. */
+.wait{display:grid;grid-template-columns:auto minmax(0,1fr);gap:34px;align-items:center;padding:34px 38px;border-radius:26px}
+.wait img{width:230px;height:228px;image-rendering:pixelated}
+.wait h2{font-size:clamp(28px,3.8vw,44px);letter-spacing:-.03em;line-height:1.04;margin:6px 0 12px}
+.wait h2 em{font-style:normal;background:var(--hl);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wait>div>p{margin:0 0 18px;color:var(--ink-2);font-size:17px;line-height:1.55;max-width:62ch}
+.wait p strong{color:var(--ink)}
+.wait .mono{font-size:12px;color:var(--gold)}
+.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.facts li{padding:14px 16px;border-radius:16px;background:var(--field);border:1px solid var(--line);color:var(--ink-2);font-size:14px;line-height:1.5}
+.facts b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+
+/* Flechitas entre pasos: el orden importa (humano, 2026-11-21) */
+.path li::after{content:"→";position:absolute;right:-17px;top:50%;width:18px;height:20px;margin-top:-10px;display:grid;place-items:center;font:800 16px/1 'Bricolage Grotesque';color:var(--gold);z-index:2}
+.path li:nth-child(3n)::after,.path li:last-child::after{display:none}
+@media (max-width:900px){.path li::after{display:grid!important}.path li:nth-child(2n)::after,.path li:last-child::after{display:none!important}}
+@media (max-width:620px){.path li::after{content:"↓";right:auto;left:50%;top:auto;bottom:-17px;margin:0 0 0 -9px}.path li:nth-child(n)::after{display:grid!important}.path li:last-child::after{display:none!important}}
+
+/* El botón triste: terminar a la mitad si nadie compró boleto (humano, 2026-11-21, D-054) */
+.fail.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.who-ok{background:var(--chip);color:var(--ink-2)}
+.sadbtn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;border:1.5px dashed var(--surface-line);color:var(--ink-2);font-weight:700;font-size:15px;white-space:nowrap}
+.sadbtn i{font-style:normal;font-size:20px}
+@media (max-width:900px){.wait{grid-template-columns:1fr;text-align:center;padding:26px 20px}.wait img{margin:0 auto;width:172px;height:171px}.wait>div>p{margin-left:auto;margin-right:auto}.facts{grid-template-columns:1fr;text-align:left}.fail.wide{grid-template-columns:1fr}}
+/* Zona del artista en modo claro (humano, 2026-11-28, D-060). En oscuro la distingue la paleta vino; en claro, que
+   es la del público, la distinguen detalles del telón de R0: la orilla que cuelga bajo el encabezado, dos franjas
+   de telón a los lados (en lugar de los hexágonos) y la tarjeta con borde morado. Se copia igual a cada pantalla R. */
+.zone{font:600 12px/1 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--zone-ink,#fad553);border:1px solid currentColor;border-radius:999px;padding:5px 9px;margin-left:-8px}
+#tk[data-tk="light"]{--zone-ink:#8c5a9e;--card-edge:linear-gradient(130deg,#fad553,#b876b0 34%,#8c5a9e 66%,#ec86a9)}
+#tk[data-tk="light"] .zone{background:rgba(184,118,176,.14)}
+#tk[data-tk="light"] header::after{content:"";position:absolute;left:0;right:0;top:100%;height:15px;pointer-events:none;
+  background:linear-gradient(#d9a441,#d9a441) 0 0/100% 2px no-repeat,
+    radial-gradient(ellipse 19px 13px at 19px 2px,rgba(255,240,246,.5) 30%,transparent 32%) 0 0/38px 15px repeat-x,
+    radial-gradient(ellipse 19px 13px at 19px 2px,#b876b0 94%,transparent 96%) 0 0/38px 15px repeat-x;
+  filter:drop-shadow(0 3px 3px rgba(123,83,158,.25))}
+#tk[data-tk="light"] .hexside{opacity:1;width:clamp(12px,2.2vw,32px);-webkit-mask-image:none;mask-image:none;
+  background:repeating-linear-gradient(90deg,#8c5a9e 0,#b876b0 9px,rgba(255,240,246,.6) 13px,#b876b0 17px,#8c5a9e 26px);
+  box-shadow:0 0 18px rgba(123,83,158,.3)}
+@media (max-width:620px){#tk[data-tk="light"] .hexside{width:7px}.zone{display:none}}
+/* Revisión técnica del 2026-12-14 (D-082). Medida en 360, 390, 768, 1024 y 1280 px, en los dos temas y en cada estado. */
+/* Los controles del sistema (calendario, reloj, listas, casillas) siguen el tema: en oscuro, sus íconos casi no se veían. */
+:root{color-scheme:dark}
+:root:has([data-tk="light"]){color-scheme:light}
+/* Un <button> no hereda la letra de la página: los botones secundarios salían con la letra del sistema. */
+button{font-family:inherit}
+/* Quien navega con teclado ve dónde está parado (los campos de texto ya tienen su propio aviso). */
+:focus-visible:not(.in){outline:2px solid var(--live-ink,currentColor);outline-offset:3px}
+/* El encabezado no aplasta sus botones cuando falta espacio. */
+.icon-btn{flex:none}
+/* Celular: el botón grande parte su texto en dos renglones en vez de empujar la tarjeta fuera de la pantalla o recortarse. */
+@media (max-width:520px){.btn.lg{white-space:normal;text-align:center;line-height:1.15;text-wrap:balance}}
+/* Con el botón «Entrar» en el encabezado, a 360 px el botón del tema se salía: el hueco entre piezas se encoge con la pantalla. */
+@media (max-width:520px){.nav{gap:clamp(8px,calc((100vw - 328px)/4),22px)}}
+</style>
+</head>
+<body>
+<div id="tk" data-tk="dark" data-pal="vino">
+<div class="hexside l"></div><div class="hexside r"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><svg viewBox="0 0 26 28"><defs><linearGradient id="tkg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fad553"/><stop offset=".5" stop-color="#ec86a9"/><stop offset="1" stop-color="#8777cf"/></linearGradient></defs><path d="M13 1.8 L24 8 L24 20 L13 26.2 L2 20 L2 8 Z" fill="none" stroke="url(#tkg1)" stroke-width="3" stroke-linejoin="round"/><path d="M13 9.2 L18 12 L18 16.8 L13 19.6 L8 16.8 L8 12 Z" fill="#de568c"/></svg>TOKADA</a>
+    <span class="zone">TRAS BAMBALINAS</span>
+    <nav class="links"><span class="mz">TRAS BAMBALINAS</span><a href="#camino">Cómo funciona</a><a href="#ganas">Cuánto ganas</a><a href="#falla">Reglas claras</a><a href="#reglas">Lo básico</a></nav>
+    <span class="sp"></span>
+    <a class="ghost" href="#" style="padding:9px 14px;font-size:14px">Entrar</a>
+    <button class="icon-btn burger" aria-label="Menú" aria-expanded="false" onclick="const n=this.closest('.nav').querySelector('.links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'));this.textContent=n.classList.contains('open')?'✕':'☰'">☰</button>
+    <button class="icon-btn" id="mode" aria-label="Cambiar a modo claro">☾</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 1. El telón -->
+  <section class="hero" aria-labelledby="h">
+    <div class="valance"></div><div class="curtain l"></div><div class="curtain r"></div>
+    <p class="kicker mono">Para artistas · Tras bambalinas</p>
+    <h1 id="h">Tú pones el show. <em>Nosotros, todo lo demás.</em></h1>
+    <p>Cuánto ganas por boleto, cuándo te pagamos y qué pasa si algo falla. Todo a la vista, sin letras chiquitas.</p>
+    <div class="ctas">
+      <a class="btn lg" href="#"><span>Crear mi cuenta de artista</span></a>
+      <a class="ghost" href="#ganas">¿Cuánto gano? ↓</a>
+    </div>
+    <span class="free">Crear tu cuenta es gratis, como la de cualquiera.</span>
+    <div class="onstage"><img src="sprites/artista-1.png" alt="" id="artSprite"></div>
+    <div class="boards"></div>
+  </section>
+
+  <!-- 1b. Los $250 apartados, antes que nada (D-036, D-041, R-009; humano, 2026-11-21) -->
+  <section class="blk" id="apartado">
+    <div class="wait lit">
+      <img src="sprites/espera.png" alt="Alguien con la mano en alto, pidiendo un momento">
+      <div>
+        <span class="mono">Antes que nada, lo que menos gusta</span>
+        <h2>Espera, te lo puedo explicar: <em>apartamos $250</em> antes de cada show</h2>
+        <p>Tres días antes de tu show confirmas que te presentas, y en ese momento apartamos <strong>$250 en tu tarjeta</strong>. <strong>No es un cobro</strong>: es como el depósito de un hotel. El dinero sigue en tu tarjeta, sólo que no lo puedes usar mientras tanto.</p>
+        <ul class="facts">
+          <li><b>Si todo sale bien</b>Se sueltan solos 3 días después del show. Tus ganancias van aparte: se te pagan al juntar $500.</li>
+          <li><b>Sólo se tocan si…</b>cancelas después de confirmar (se toma la comisión de los boletos que se devuelven y el resto se te suelta), no llegas a tu show, o rompes las reglas. Nada más.</li>
+          <li><b>¿Por qué lo pedimos?</b>Tu público paga por adelantado y aparta su noche para verte. Así sabe que quien anuncia un show, se presenta.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. El camino del show (D-026, D-036, D-038, D-041, D-045, D-046, D-056, D-057, R-009, R-016, R-022 a R-025) -->
+  <section class="blk" id="camino">
+    <span class="mono">Cómo funciona</span>
+    <h2>El camino de tu show</h2>
+    <p class="lead">Seis pasos, del día que te registras al día que te llega tu dinero.</p>
+    <ol class="path">
+      <li><span class="n">1</span><span class="when mono">Hoy</span><b>Crea tu cuenta</b><p>Es gratis. Conectas tu cuenta de <strong>Stripe</strong> para que te paguemos; ellos verifican tu identidad, no nosotros. Y armas tu avatar: es como te ve tu público.</p></li>
+      <li><span class="n">2</span><span class="when mono">Hasta 10 días antes</span><b>Publica tu evento</b><p>Título, fecha, hasta <strong>3 horas</strong> de show y tu precio, de <strong>$50 a $100</strong>. Publicar no te cuesta nada. Con buena reputación puedes anunciarte hasta 20 días antes.</p></li>
+      <li class="key"><span class="n">3</span><span class="when mono">3 días antes · obligatorio</span><b>Confirma que te presentas</b><p>Tienes <strong>24 horas</strong> para confirmar con un botón, con un contador a la vista y recordatorios. Ahí se apartan los <strong>$250</strong> que te explicamos arriba. Si no confirmas, el evento se cancela, tu público recupera su dinero y <strong>cuenta como falta</strong>. Si ya sabes que no podrás, cancela desde el contador: así no es falta.</p></li>
+      <li><span class="n">4</span><span class="when mono">20 minutos antes</span><b>Primera llamada</b><p>Te conectas para probar sonido y señal. Tu público no espera: mientras, ve «el artista está probando sonido». <strong>10 minutos antes</strong> ya tienes que estar conectado: se abren las puertas a tu público.</p></li>
+      <li class="key"><span class="n">5</span><span class="when mono">La hora anunciada</span><b>Tercera llamada: ¡a escena!</b><p>Quien llega tarde paga menos, porque se perdió parte del show (nunca menos de $50). <strong>El descuento cuenta desde que empiezas de verdad</strong>, con <strong>5 minutos de tolerancia</strong>: si a los 5 minutos estás conectado pero no has empezado, el reloj arranca de todos modos. A la mitad del show se cierra la venta.</p></li>
+      <li><span class="n">6</span><span class="when mono">Al juntar $500</span><b>Te pagamos, desglosado</b><p>Lo que ganas se va guardando, y ves cuánto llevas y cuánto te falta. Al juntar <strong>$500</strong> te lo pagamos con cada renglón explicado. Los <strong>$250 apartados no esperan</strong>: se sueltan solos 3 días después del show, si todo salió bien.</p></li>
+    </ol>
+  </section>
+
+  <!-- 3. Cuánto ganas (D-007, D-024, D-027; tarifas de Stripe consultadas el 2026-10-20) -->
+  <section class="blk" id="ganas">
+    <span class="mono">Cuánto ganas</span>
+    <h2>Haz tu cuenta antes de subir al escenario</h2>
+    <p class="lead">Mueve tu precio y cuántos boletos vendes. Lo que ves es lo que te llega: primero salen el IVA y la comisión del cobro, y lo que queda se reparte <strong>80 % para ti y 20 % para Tokada</strong>.</p>
+    <div class="calc lit">
+      <div class="ctl">
+        <div class="grp">
+          <label for="price">Tu precio por boleto <output id="priceO">$100</output></label>
+          <div class="bar"><div class="track"><span class="ok"></span><span class="locked"></span></div><input type="range" id="price" min="50" max="100" step="5" value="100" aria-label="Precio por boleto"></div>
+          <div class="scale"><span>$50</span><span>$100</span><span class="lk">🔒 Gana fama y desbloquea más · $150</span></div>
+        </div>
+        <div class="grp">
+          <label for="seats">Boletos vendidos <output id="seatsO">50 de 50</output></label>
+          <input type="range" class="seats" id="seats" min="1" max="50" value="50" aria-label="Boletos vendidos">
+          <div class="scale"><span>1</span><span>Sala llena · 50</span></div>
+        </div>
+        <p class="note"><b>Quien llega tarde paga menos</b>, así que tu ganancia real puede ser un poco menor que esta cuenta, que supone que todos pagaron el precio completo. Las tarifas son las publicadas por Stripe México; si cambian, te lo decimos antes de tu siguiente evento.</p>
+      </div>
+      <div class="out" aria-live="polite">
+        <span class="mono">Te llega por este evento</span>
+        <div class="big"><strong id="tot">$3,142</strong><span>MXN</span></div>
+        <p class="per" id="per">$62.84 por cada boleto de $100</p>
+        <ul class="lines">
+          <li><span>Precio del boleto</span><span id="lP">$100.00</span></li>
+          <li><span>IVA (16 %, ya va dentro del precio)</span><span id="lI">−$13.79</span></li>
+          <li><span>Comisión del cobro (Stripe, con su IVA)</span><span id="lS">−$7.66</span></li>
+          <li><span>Para Tokada (20 %)</span><span id="lT">−$15.71</span></li>
+          <li class="tot"><span>Para ti, por boleto</span><span id="lA">$62.84</span></li>
+          <li class="tbd"><span>Retención de impuestos (ISR)</span><span>la confirma el contador</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Reglas claras (D-038, D-044, D-045, D-046, D-049, D-054, R-009) -->
+  <section class="blk" id="falla">
+    <span class="mono">Reglas claras</span>
+    <h2>Reglas claras, para que nadie se lleve sorpresas</h2>
+    <p class="lead">Si un show no sucede, tu público siempre recupera su dinero. Aquí está, sin rodeos, quién paga qué en cada caso.</p>
+    <div class="fails">
+      <div class="fail"><span class="mono who-you">Si cancelas o no confirmas</span><b>Tu público recupera su dinero, y tú cubres la comisión</b><p>Al devolver el dinero, Stripe se queda con su comisión, y esa parte la cubres tú: si todavía no confirmabas, se descuenta de <strong>tu siguiente pago</strong>; si ya confirmaste, se toma de los <strong>$250 apartados</strong> y el resto se te suelta (si la comisión pasa de $250, lo que falta sale de tu siguiente pago). Cancelar no es falta; <strong>olvidar confirmar, sí</strong>. Con tus números de arriba serían <strong id="cancelCost">~$383</strong>. Antes de cancelar, te decimos la cantidad exacta.</p></div>
+      <div class="fail"><span class="mono who-you">Si no llegas a tu show</span><b>El show se cancela solo, y cuenta como falta</b><p>Si a los 5 minutos de la hora anunciada no estás conectado, le devolvemos su dinero a tu público. A ti se te cobran los <strong>$250 apartados</strong> y la comisión, y baja tu reputación.</p>
+        <div class="strikes"><i class="x"></i><i></i><i></i><span>Con 3 faltas se cierra tu cuenta. Cada falta se borra tras 5 shows seguidos sin faltas.</span></div></div>
+      <div class="fail"><span class="mono who-us">Si falla Tokada</span><b>Lo pagamos nosotros</b><p>Si se cae la página o la transmisión por nuestra culpa, nosotros devolvemos el dinero y cubrimos lo perdido. Revisamos tu señal desde la primera llamada, para saber con datos de quién fue la falla.</p></div>
+      <div class="fail"><span class="mono who-you">Si rompes las reglas</span><b>Pregrabado, ilegal o +18: tu cuenta se cierra</b><p>Se cobran los $250 apartados, y lo que ganaste en ese evento se usa <strong>primero para devolverle su dinero al público</strong>. No puedes volver a abrir una cuenta.</p></div>
+      <div class="fail wide"><div><span class="mono who-ok">Si nadie compró boleto</span><b>A la mitad del show, puedes terminar sin falta</b><p>Si llegas a la mitad y nadie compró boleto, te aparece un botón para terminar. No pasa solo, por si estás tocando ante un público en persona y no puedes ver la pantalla. Un mal día no cuenta en tu contra: tus $250 se sueltan igual, y entre más shows hagas, más gente te encuentra. <strong>Si alguien compró pero no ha llegado, sigue:</strong> ese dinero es tuyo de todos modos, y si llega, se lleva un buen recuerdo de ti. En tu pantalla ves cuántos boletos se vendieron y cuánta gente está conectada.</p></div><span class="sadbtn" aria-hidden="true"><i>🥲</i>Terminar mi show</span></div>
+    </div>
+  </section>
+
+  <!-- 5. Las reglas del escenario -->
+  <section class="blk" id="reglas">
+    <span class="mono">Lo básico</span>
+    <h2>Lo que hace especial a Tokada</h2>
+    <p class="lead">Pocas reglas, y todas protegen lo mismo: que estar ahí valga la pena.</p>
+    <ul class="rules">
+      <li><b>En vivo</b><span>Nada pregrabado ni repeticiones. Pasa una sola vez.</span></li>
+      <li><b>50</b><span>lugares por sala. Una sala por evento.</span></li>
+      <li><b>3 h</b><span>como máximo por show.</span></li>
+      <li><b>18+</b><span>Tu público y tú, mayores de edad.</span></li>
+      <li><b>$0</b><span>por crear tu cuenta o publicar un evento.</span></li>
+    </ul>
+  </section>
+
+  <section class="close lit">
+    <h2>¿Listo para la tercera llamada?</h2>
+    <p>Crea tu cuenta, arma tu avatar y publica tu primera fecha. Tu público te está esperando del otro lado del telón.</p>
+    <a class="btn lg" href="#"><span>Crear mi cuenta de artista</span></a>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Tokada · Tras bambalinas</span><span><a href="#">Cómo funciona para el público</a> · <a href="#">Términos</a> · <a href="#">Privacidad</a></span></div></footer>
+</div>
+
+<script>
+// R0 Tras bambalinas (D-034). Maqueta de Claude; las cuentas usan las tarifas de BLUEPRINT §6 (Stripe México, 2026-10-20).
+const $ = id => document.getElementById(id);
+const money = (v, d = 2) => '$' + v.toLocaleString('es-MX', { minimumFractionDigits: d, maximumFractionDigits: d });
+// Por boleto: el IVA va dentro del precio; Stripe cobra 3.6 % + $3 más su IVA; lo que queda, 80/20 (D-007).
+// El costo de Stripe Connect (cuenta del artista y pagarle) lo absorbe Tokada: propuesta de Claude, por decidir.
+function split(P) {
+  const iva = P - P / 1.16, stripe = (0.036 * P + 3) * 1.16, pool = P - iva - stripe;
+  return { iva, stripe, artist: pool * 0.8, plat: pool * 0.2 };
+}
+function calc() {
+  const P = +$('price').value, n = +$('seats').value, s = split(P);
+  $('priceO').textContent = '$' + P; $('seatsO').textContent = n + ' de 50';
+  $('seats').style.setProperty('--p', ((n - 1) / 49 * 100) + '%');
+  $('tot').textContent = money(s.artist * n, 0); $('per').textContent = money(s.artist) + ' por cada boleto de $' + P;
+  $('lP').textContent = money(P); $('lI').textContent = '−' + money(s.iva); $('lS').textContent = '−' + money(s.stripe);
+  $('lT').textContent = '−' + money(s.plat); $('lA').textContent = money(s.artist);
+  $('cancelCost').textContent = '~' + money(s.stripe * n, 0) + ' (' + n + ' boletos de $' + P + ')';
+}
+['price', 'seats'].forEach(id => $(id).oninput = calc);
+
+$('mode').onclick = () => { const t = $('tk'), l = t.dataset.tk === 'dark'; t.dataset.tk = l ? 'light' : 'dark'; $('mode').textContent = l ? '☀' : '☾'; };
+const q = new URLSearchParams(location.search);
+if (q.get('mode') === 'light') { $('tk').dataset.tk = 'light'; $('mode').textContent = '☀'; }
+calc();
+// El artista toca mientras se abre el telón.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { let f = 0; setInterval(() => { f = (f + 1) % 3; $('artSprite').src = 'sprites/artista-' + (f + 1) + '.png'; }, 260); }
+</script>
+</body>
+</html>

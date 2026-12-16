@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokada — R3 Su panel (maqueta)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#091533;--page:linear-gradient(180deg,#091533 0%,#110f33 24%,#170f33 50%,#120c2c 76%,#0b0820 100%);--ink:#fdf3e4;--ink-2:#c9c6ee;--ink-3:#9a9bd6;--line:rgba(136,152,217,.22);--surface:rgba(98,95,180,.16);--surface-solid:#142055;--surface-line:rgba(136,152,217,.3);--cat-on:#1d2763;--chip:rgba(98,95,180,.28);--accent:#de568c;--accent-ink:#ec86a9;--live-ink:#fad553;--btn-fill:#091533;--btn-ink:#fdf3e4;--btn-glow:rgba(236,134,169,.45);--btn-ring:0 0 0 0 transparent;--btn-hi1:#7764ac;--btn-hi2:#de568c;--nav-bg:rgba(12,11,38,.74);--field:rgba(9,21,51,.55);--hl:linear-gradient(90deg,#fad553,#f97c65 45%,#ec86a9);--hero-glow:radial-gradient(ellipse 75% 34% at 50% 62%,rgba(222,86,140,.4),transparent 72%),radial-gradient(ellipse 40% 20% at 50% 63%,rgba(250,213,83,.3),transparent 72%),radial-gradient(ellipse 62% 32% at 50% 64%,rgba(123,83,158,.34),transparent 76%),radial-gradient(ellipse 55% 30% at 12% 0%,rgba(87,38,92,.45),transparent 70%),radial-gradient(ellipse 45% 26% at 92% 8%,rgba(26,16,51,.9),transparent 70%);--hand-1:#0b2b5e;--hand-2:#2a2468;--hand-3:#1f418b;--band:linear-gradient(180deg,rgba(87,38,92,0),rgba(87,38,92,.38) 30%,rgba(98,95,180,.2));--hex-op:.22;--hex-tile:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48.5' height='84' viewBox='0 0 48.5 84'%3E%3Cpath fill='none' stroke='%23ec86a9' stroke-width='1' d='M0,-28L24.25,-14L24.25,14L0,28L-24.25,14L-24.25,-14ZM48.5,-28L72.75,-14L72.75,14L48.5,28L24.25,14L24.25,-14ZM24.25,14L48.5,28L48.5,56L24.25,70L0,56L0,28ZM0,56L24.25,70L24.25,98L0,112L-24.25,98L-24.25,70ZM48.5,56L72.75,70L72.75,98L48.5,112L24.25,98L24.25,70Z'/%3E%3C/svg%3E");--floor-tile:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48.5' height='84' viewBox='0 0 48.5 84'%3E%3Cpath fill='none' stroke='%238898d9' stroke-opacity='.38' stroke-width='1.2' d='M0,-28L24.25,-14L24.25,14L0,28L-24.25,14L-24.25,-14ZM48.5,-28L72.75,-14L72.75,14L48.5,28L24.25,14L24.25,-14ZM24.25,14L48.5,28L48.5,56L24.25,70L0,56L0,28ZM0,56L24.25,70L24.25,98L0,112L-24.25,98L-24.25,70ZM48.5,56L72.75,70L72.75,98L48.5,112L24.25,98L24.25,70Z'/%3E%3C/svg%3E")}
+:root:has([data-tk="light"]){--bg:#fbe3ea;--page:linear-gradient(180deg,#fae5bc 0%,#fbdde3 20%,#f8d3e0 60%,#efd3ec 100%);--ink:#091533;--ink-2:#2f3a73;--ink-3:#4b4fa1;--line:rgba(9,21,51,.14);--surface:rgba(236,134,169,.16);--surface-solid:#f8d2df;--surface-line:rgba(123,83,158,.32);--cat-on:#fdeaf0;--chip:rgba(123,83,158,.14);--accent:#d73878;--accent-ink:#b02a66;--live-ink:#7c2e3b;--btn-fill:#de568c;--btn-ink:#091533;--btn-glow:rgba(215,56,120,.4);--btn-ring:0 0 0 1.5px #091533;--btn-hi1:#f6b6cd;--btn-hi2:#fad553;--nav-bg:rgba(251,227,234,.8);--field:rgba(253,240,244,.75);--hl:linear-gradient(90deg,#d73878,#7b539e);--hero-glow:radial-gradient(ellipse 75% 34% at 50% 62%,rgba(255,250,232,.85),rgba(255,250,232,0) 72%),radial-gradient(ellipse 55% 26% at 50% 63%,rgba(249,124,101,.2),rgba(249,124,101,0) 72%),radial-gradient(ellipse 50% 30% at 85% 0%,rgba(232,156,215,.45),transparent 70%);--hand-1:#9577b6;--hand-2:#b876b0;--hand-3:#7b5690;--band:linear-gradient(180deg,rgba(236,134,169,0),rgba(236,134,169,.26) 35%,rgba(232,156,215,.22));--hex-op:.3}
+/* Paleta «Vino» (humano, 2026-11-20; elegida el 2026-11-21, D-053): el telón de terciopelo y el dorado del teatro,
+   sólo en modo oscuro. En claro, el artista ve la misma paleta que el público. Lo de la marca no cambia. */
+:root:has(#tk[data-pal="vino"][data-tk="dark"]){--bg:#1a0812;--page:linear-gradient(180deg,#1f0915 0%,#280b1c 28%,#2c0c20 55%,#1e0815 80%,#130510 100%);--ink:#fdf1e8;--ink-2:#ecc9d4;--ink-3:#c99aae;--line:rgba(236,160,185,.18);--surface:rgba(160,46,92,.14);--surface-solid:#3a1029;--surface-line:rgba(236,160,185,.28);--chip:rgba(160,46,92,.26);--accent-ink:#f293b5;--btn-fill:#1a0812;--btn-hi1:#8c3f6c;--nav-bg:rgba(26,8,18,.78);--field:rgba(26,8,18,.5);--hex-op:.16;--hex-tile:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48.5' height='84' viewBox='0 0 48.5 84'%3E%3Cpath fill='none' stroke='%23fad553' stroke-width='1' d='M0,-28L24.25,-14L24.25,14L0,28L-24.25,14L-24.25,-14ZM48.5,-28L72.75,-14L72.75,14L48.5,28L24.25,14L24.25,-14ZM24.25,14L48.5,28L48.5,56L24.25,70L0,56L0,28ZM0,56L24.25,70L24.25,98L0,112L-24.25,98L-24.25,70ZM48.5,56L72.75,70L72.75,98L48.5,112L24.25,98L24.25,70Z'/%3E%3C/svg%3E");
+  --curtain-1:#6e1838;--curtain-2:#3d0b1f;--curtain-hi:rgba(242,147,181,.35);--spot:radial-gradient(ellipse 38% 70% at 50% 0%,rgba(250,213,83,.26),transparent 70%),radial-gradient(ellipse 70% 60% at 50% 100%,rgba(222,86,140,.22),transparent 70%);--card-edge:linear-gradient(130deg,rgba(250,213,83,.85),rgba(242,147,181,.55) 40%,rgba(158,31,79,.6));--card-glow:0 20px 60px rgba(0,0,0,.35),0 0 34px rgba(250,213,83,.14),0 0 110px rgba(158,31,79,.38);--lock:repeating-linear-gradient(135deg,rgba(236,160,185,.22) 0 6px,transparent 6px 12px)}
+/* Maqueta de Claude (D-029). Tokens, encabezado, botón, tarjeta encendida y campos copiados de R1; la paleta vino, de R0 (D-053). */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--page);background-attachment:fixed;color:var(--ink);font-family:'Bricolage Grotesque',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:hover{color:var(--accent-ink)}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.hexside{position:fixed;top:0;bottom:0;width:clamp(40px,9vw,190px);pointer-events:none;z-index:0;background-image:var(--hex-tile);background-size:72.75px 126px;opacity:var(--hex-op)}
+.hexside.l{left:0;-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent)}
+.hexside.r{right:0;-webkit-mask-image:linear-gradient(270deg,#000,transparent);mask-image:linear-gradient(270deg,#000,transparent)}
+main,header,footer{position:relative;z-index:1}
+
+/* Encabezado: una sola línea; en celular se esconden los enlaces (el problema de la v3) */
+header{position:sticky;top:0;z-index:60;background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:22px;height:64px;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:.04em}
+.brand svg{width:26px;height:28px}
+.links{display:flex;gap:20px;font-weight:600;font-size:15px;color:var(--ink-2)}
+.nav .sp{flex:1}
+.icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+@media (max-width:860px){.links{display:none}}
+/* Celular: las ligas van en un menú de hamburguesa (humano, 2026-12-01) */
+.burger{display:none;font-size:18px}
+.links .mz{display:none}
+@media (max-width:860px){.burger{display:grid}
+  .links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px 20px 14px;background:var(--surface-solid);border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.28);font-size:17px}
+  .links.open a{padding:13px 0;color:var(--ink)}.links.open a+a{border-top:1px dashed var(--line)}
+  #tk[data-tk="light"] .links.open{padding-top:20px}
+  .links.open .mz{display:block;padding:10px 0 4px;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--ink-3)}}
+
+
+/* Botón de la v3 (Boton.dc.html), como clase */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:16px;border:2px solid transparent;background:linear-gradient(var(--btn-fill),var(--btn-fill)) padding-box,linear-gradient(120deg,#fad553 0%,#ec86a9 35%,#9577b6 68%,#8898d9 100%) border-box;box-shadow:var(--btn-ring),0 0 18px var(--btn-glow);color:var(--btn-ink);font:700 16px/1 'Bricolage Grotesque',sans-serif;white-space:nowrap;cursor:pointer;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--btn-ring),0 0 32px var(--btn-glow);color:var(--btn-ink)}
+.btn::before{content:"";position:absolute;left:5%;top:8%;width:30%;height:42%;border-radius:45% 60% 55% 40%;background:radial-gradient(ellipse at 30% 30%,var(--btn-hi1),transparent 72%);filter:blur(1px);pointer-events:none}
+.btn::after{content:"";position:absolute;left:9%;right:9%;bottom:7%;height:16%;border-radius:999px;background:linear-gradient(90deg,transparent,var(--btn-hi2) 18%,var(--btn-hi2) 82%,transparent);opacity:.75;filter:blur(1.5px);pointer-events:none}
+.btn span{position:relative}
+.btn.lg{padding:18px 28px;font-size:18px;border-radius:18px}
+.btn.block{display:flex;width:100%}
+.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.ghost{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:14px;border:1.5px solid var(--surface-line);color:var(--ink);font-weight:600;background:transparent;cursor:pointer}
+.ghost:hover{border-color:var(--accent-ink)}
+
+.demo{position:relative;margin:14px auto 0;width:max-content;z-index:5;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px);padding:8px;border-radius:14px;background:rgba(9,21,51,.92);border:1px dashed #8898d9;color:#fdf3e4;font:600 11px/1 'JetBrains Mono',monospace}
+.demo button{font:inherit;padding:7px 9px;border-radius:8px;border:1px solid rgba(136,152,217,.4);background:transparent;color:inherit;cursor:pointer}
+.demo button.on{background:#de568c;border-color:#de568c}
+/* Tarjeta encendida (humano, 2026-11-20): el borde degradado y el brillo del botón, en la tarjeta donde pasa la acción. */
+:root{--card-edge:linear-gradient(130deg,rgba(250,213,83,.8),rgba(236,134,169,.6) 32%,rgba(149,119,182,.45) 62%,rgba(136,152,217,.35));--card-glow:0 20px 60px rgba(0,0,0,.3),0 0 34px rgba(222,86,140,.22),0 0 110px rgba(123,83,158,.34)}
+:root:has([data-tk="light"]){--card-edge:linear-gradient(130deg,#fad553,#ec86a9 32%,#9577b6 62%,#8898d9);--card-glow:0 18px 50px rgba(123,83,158,.2),0 0 40px rgba(255,250,232,.95),0 0 100px rgba(236,134,169,.35)}
+.lit{border:1.5px solid transparent!important;background:linear-gradient(var(--surface-solid),var(--surface-solid)) padding-box,var(--card-edge) border-box!important;box-shadow:var(--card-glow)!important}
+.kicker{font-size:12px;color:var(--accent-ink);margin:0 0 8px;display:block}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:0 0 8px}
+.sub{color:var(--ink-2);font-size:15px;line-height:1.5;margin:0 0 22px}
+.sub b{color:var(--ink)}
+label{display:block;font-size:13px;font-weight:700;margin:0 0 6px}
+.in{width:100%;height:52px;border-radius:14px;border:1.5px solid var(--surface-line);background:var(--field);color:var(--ink);font:500 16px 'Bricolage Grotesque',sans-serif;padding:0 16px;outline:none}
+.in:focus{border-color:var(--accent-ink);box-shadow:0 0 0 3px var(--btn-glow)}
+.hint{font-size:13px;color:var(--ink-3);margin:8px 0 18px;line-height:1.45}
+.link{color:var(--accent-ink);font-weight:600}
+.field{margin-bottom:18px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--ink-2);margin:0 0 12px;cursor:pointer;font-weight:500}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:#de568c;flex:none}
+.check b{color:var(--ink)}
+.rules{list-style:none;margin:0 0 18px;padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--surface-line)}
+.rules li{display:flex;gap:10px;padding:5px 0;font-size:14px;line-height:1.45;color:var(--ink-2)}
+.rules li b{color:var(--ink)}
+/* Lo que no se puede olvidar, subrayado en rojo (humano, 2026-11-27) */
+:root{--must:#ff5c72}:root:has(#tk[data-tk="light"]){--must:#c8102e}
+.must{text-decoration:underline;text-decoration-color:var(--must);text-decoration-thickness:2.5px;text-underline-offset:4px}
+.must-b{color:var(--must)!important}
+.rules li::before{content:"";flex:none;width:10px;height:11px;margin-top:5px;background:var(--hl);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.fine{font-size:12.5px;color:var(--ink-3);margin:14px 0 0;text-align:center;line-height:1.5}
+.stripe{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--surface-line);margin-bottom:12px}
+.stripe .ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--chip);font-size:20px}
+.stripe b{display:block;font-size:15px;margin-bottom:3px}
+.stripe p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.45}
+.status{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;margin:0 0 18px;border:1.5px solid var(--surface-line);background:var(--surface)}
+.status .dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--live-ink);box-shadow:0 0 12px var(--live-ink);animation:pulse 1.6s ease-in-out infinite}
+.status.warn{border-color:var(--accent-ink)}.status.warn .dot{background:var(--accent-ink);box-shadow:0 0 12px var(--accent-ink)}
+.status b{display:block;font-size:15px}.status small b{display:inline;font-size:inherit}.status small{color:var(--ink-2);font-size:13.5px;line-height:1.45}
+@keyframes pulse{50%{opacity:.35}}
+.actions{display:flex;flex-direction:column;gap:10px}
+.actions .ghost{justify-content:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Zona del artista en modo claro (humano, 2026-11-28, D-060). En oscuro la distingue la paleta vino; en claro, que
+   es la del público, la distinguen detalles del telón de R0: la orilla que cuelga bajo el encabezado, dos franjas
+   de telón a los lados (en lugar de los hexágonos) y la tarjeta con borde morado. Se copia igual a cada pantalla R. */
+.zone{font:600 12px/1 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--zone-ink,#fad553);border:1px solid currentColor;border-radius:999px;padding:5px 9px;margin-left:-8px}
+#tk[data-tk="light"]{--zone-ink:#8c5a9e;--card-edge:linear-gradient(130deg,#fad553,#b876b0 34%,#8c5a9e 66%,#ec86a9)}
+#tk[data-tk="light"] .zone{background:rgba(184,118,176,.14)}
+#tk[data-tk="light"] header::after{content:"";position:absolute;left:0;right:0;top:100%;height:15px;pointer-events:none;
+  background:linear-gradient(#d9a441,#d9a441) 0 0/100% 2px no-repeat,
+    radial-gradient(ellipse 19px 13px at 19px 2px,rgba(255,240,246,.5) 30%,transparent 32%) 0 0/38px 15px repeat-x,
+    radial-gradient(ellipse 19px 13px at 19px 2px,#b876b0 94%,transparent 96%) 0 0/38px 15px repeat-x;
+  filter:drop-shadow(0 3px 3px rgba(123,83,158,.25))}
+#tk[data-tk="light"] .hexside{opacity:1;width:clamp(12px,2.2vw,32px);-webkit-mask-image:none;mask-image:none;
+  background:repeating-linear-gradient(90deg,#8c5a9e 0,#b876b0 9px,rgba(255,240,246,.6) 13px,#b876b0 17px,#8c5a9e 26px);
+  box-shadow:0 0 18px rgba(123,83,158,.3)}
+@media (max-width:620px){#tk[data-tk="light"] .hexside{width:7px}.zone{display:none}}
+/* R3 Su panel. Maqueta de Claude (D-029, D-030). Lo de arriba es de R2; lo de aquí, propio. */
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;max-width:1120px;margin:0 auto;padding:30px 0 18px}
+.top h1{margin:0}
+.top .sub{margin:6px 0 0}
+.panel{max-width:1120px;margin:0 auto;padding:0 0 80px}
+.card{padding:24px;border-radius:22px;background:var(--surface-solid);border:1px solid var(--surface-line);box-shadow:0 16px 44px rgba(0,0,0,.2)}
+/* Tres números de un vistazo: el saldo hacia los $500, las faltas y Stripe */
+.stats{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px;margin:0 0 28px}
+.stat{padding:18px 20px;border-radius:20px;background:var(--surface);border:1px solid var(--surface-line)}
+.stat .mono{font-size:12px;color:var(--ink-3)}
+.stat .big{display:flex;align-items:baseline;gap:6px;margin:6px 0 8px}
+.stat .big strong{font-size:30px;letter-spacing:-.03em;line-height:1}
+.stat .big span{color:var(--ink-3);font-size:14px}
+.stat p{margin:0;color:var(--ink-2);font-size:13px;line-height:1.45}
+.stat p b{color:var(--ink)}
+.meter{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin:0 0 8px}
+.meter i{display:block;height:100%;border-radius:999px;background:var(--hl)}
+.strikes{display:flex;gap:6px;margin:8px 0 10px}
+.strikes i{width:24px;height:26px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--line)}
+.strikes i.x{background:var(--must)}
+.ok-ink{color:#3ecf8e}
+#tk[data-tk="light"] .ok-ink{color:#14804a}
+/* Lo urgente: confirmar dentro de las 24 h (R-016, R-024) */
+.urgent{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;margin:0 0 18px;padding:22px 24px;border-radius:22px;background:var(--surface-solid);border:2px solid var(--must);box-shadow:0 0 0 4px color-mix(in srgb,var(--must) 14%,transparent),0 16px 44px rgba(0,0,0,.2)}
+.urgent.done{border-color:var(--surface-line);box-shadow:var(--card-glow)}
+.urgent .clock{text-align:center;padding:10px 16px;border-radius:16px;background:var(--field);border:1px solid var(--line)}
+.urgent .clock small{display:block;font:600 12px 'JetBrains Mono',monospace;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em}
+.urgent .clock b{font:700 28px/1.2 'JetBrains Mono',monospace;color:var(--must)}
+.urgent h2{font-size:20px;letter-spacing:-.02em;margin:0 0 4px}
+.urgent p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.5}
+.urgent p b{color:var(--ink)}
+.urgent .acts{display:flex;flex-direction:column;gap:8px;min-width:290px}
+.urgent .btn.lg{padding:22px 28px;font-size:19px}
+.urgent .ghost{justify-content:center}
+.urgent .bigok{font-size:30px;padding:0 6px}
+/* Sus shows */
+.list-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px}
+.list-h h2{font-size:22px;letter-spacing:-.02em;margin:0}
+.list-h .mono{font-size:12px;color:var(--ink-3)}
+.show{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,220px) auto;gap:18px;align-items:center;padding:18px 20px;margin:0 0 12px}
+.show .day{width:60px;padding:8px 0;border-radius:14px;text-align:center;background:var(--chip)}
+.show .day small{display:block;font:600 12px 'JetBrains Mono',monospace;text-transform:uppercase;color:var(--accent-ink)}
+.show .day b{font-size:24px;line-height:1.1}
+.show .t b{display:block;font-size:17px;margin:4px 0 2px}
+.show .t small{color:var(--ink-3);font-size:13px}
+.chip{display:inline-block;padding:4px 9px;border-radius:999px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;border:1px solid currentColor}
+.chip.sale{color:#7cc8ff;background:rgba(124,200,255,.12)}
+#tk[data-tk="light"] .chip.sale{color:#0b62c4;background:rgba(11,98,196,.1)}
+.chip.wait{color:#fff;background:var(--must);border:2px solid #fad553;box-shadow:0 0 10px rgba(250,213,83,.45);animation:alert 1.6s ease-in-out infinite}
+#tk[data-tk="light"] .chip.wait{border-color:#e0a800}
+@keyframes alert{50%{box-shadow:0 0 2px rgba(250,213,83,.15)}}
+.chip.conf{color:#3ecf8e}
+#tk[data-tk="light"] .chip.conf{color:#14804a}
+.chip.done{color:var(--ink-3)}
+.chip.cancel{color:var(--ink-3);text-decoration:line-through}
+.sold small{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-2);margin-bottom:6px}
+.sold small b{color:var(--ink)}
+.sold .meter{margin:0}
+.sold .earn{font-size:12.5px;color:var(--ink-3);margin-top:6px}
+.sold .earn b{color:var(--ink)}
+.show .acts{display:flex;gap:8px}
+.show .ghost{padding:9px 12px;font-size:13.5px}
+.ghost.danger{color:var(--must);border-color:color-mix(in srgb,var(--must) 40%,transparent)}
+.show.past{opacity:.82}
+.show.gone{opacity:.6}
+.empty{text-align:center;padding:40px 24px}
+.empty img{width:156px;height:132px;image-rendering:pixelated}
+.empty h2{font-size:24px;margin:10px 0 6px;letter-spacing:-.02em}
+.empty p{color:var(--ink-2);margin:0 auto 18px;max-width:46ch;line-height:1.5}
+/* Cancelar: antes de confirmar, ve cuánto le cuesta (R-018, R-024, R-025, D-058) */
+.veil{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:rgba(10,4,10,.62);backdrop-filter:blur(4px)}
+.dlg{width:min(520px,100%);padding:26px;border-radius:24px}
+.dlg h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+.dlg .sub{margin-bottom:16px}
+.dlg .lines{list-style:none;margin:0 0 14px;padding:14px 16px;border-radius:16px;background:var(--field);border:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+.dlg .lines li{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
+.dlg .lines li+li{border-top:1px dashed var(--line)}
+.dlg .lines li.tot{color:var(--ink);font-weight:800;border-top:1px solid var(--ink-3)}
+.dlg .lines li span:last-child{white-space:nowrap;text-align:right}
+.dlg .why{font-size:13.5px;line-height:1.5;color:var(--ink-2);margin:0 0 18px}
+.dlg .why b{color:var(--ink)}
+.btn.danger{background:linear-gradient(var(--must),var(--must)) padding-box,linear-gradient(var(--must),var(--must)) border-box;color:#fff;box-shadow:none}
+.btn.danger::before,.btn.danger::after{display:none}
+@media (max-width:900px){.stats{grid-template-columns:1fr 1fr}.stats .stat:first-child{grid-column:1/-1}.urgent{grid-template-columns:1fr;text-align:left}.urgent .clock{justify-self:start}.show{grid-template-columns:auto minmax(0,1fr)}.show .sold,.show .acts{grid-column:1/-1}}
+@media (max-width:520px){.top{padding-top:20px}.stats{grid-template-columns:1fr}.urgent{padding:18px}.urgent .acts{min-width:0}.dlg{padding:20px}}
+/* Revisión técnica del 2026-12-14 (D-082). Medida en 360, 390, 768, 1024 y 1280 px, en los dos temas y en cada estado. */
+/* Los controles del sistema (calendario, reloj, listas, casillas) siguen el tema: en oscuro, sus íconos casi no se veían. */
+:root{color-scheme:dark}
+:root:has([data-tk="light"]){color-scheme:light}
+/* Un <button> no hereda la letra de la página: los botones secundarios salían con la letra del sistema. */
+button{font-family:inherit}
+/* Quien navega con teclado ve dónde está parado (los campos de texto ya tienen su propio aviso). */
+:focus-visible:not(.in){outline:2px solid var(--live-ink,currentColor);outline-offset:3px}
+/* El encabezado no aplasta sus botones cuando falta espacio. */
+.icon-btn{flex:none}
+/* Celular: el botón grande parte su texto en dos renglones en vez de empujar la tarjeta fuera de la pantalla o recortarse. */
+@media (max-width:520px){.btn.lg{white-space:normal;text-align:center;line-height:1.15;text-wrap:balance}}
+/* Ya confirmado, el aviso no lleva reloj: con tres columnas, el texto empujaba la palomita 164 px fuera de la pantalla. */
+@media (min-width:901px){.urgent.done{grid-template-columns:minmax(0,1fr) auto}.urgent.done .acts{min-width:0}}
+/* Celular: «Confirmo que me presento» cabe en un renglón. */
+@media (max-width:520px){.urgent .btn.lg{padding:22px 14px}}
+</style>
+</head>
+<body>
+<div id="tk" data-tk="dark" data-pal="vino">
+<div class="hexside l"></div><div class="hexside r"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><svg viewBox="0 0 26 28"><defs><linearGradient id="tkg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fad553"/><stop offset=".5" stop-color="#ec86a9"/><stop offset="1" stop-color="#8777cf"/></linearGradient></defs><path d="M13 1.8 L24 8 L24 20 L13 26.2 L2 20 L2 8 Z" fill="none" stroke="url(#tkg1)" stroke-width="3" stroke-linejoin="round"/><path d="M13 9.2 L18 12 L18 16.8 L13 19.6 L8 16.8 L8 12 Z" fill="#de568c"/></svg>TOKADA</a>
+    <span class="zone">TRAS BAMBALINAS</span>
+    <nav class="links"><span class="mz">TRAS BAMBALINAS</span><a href="#">En vivo</a><a href="#">Próximos eventos</a><a href="#">Cómo funciona</a><a href="#">Para artistas</a></nav>
+    <span class="sp"></span>
+    <button class="icon-btn burger" aria-label="Menú" aria-expanded="false" onclick="const n=this.closest('.nav').querySelector('.links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'));this.textContent=n.classList.contains('open')?'✕':'☰'">☰</button>
+    <button class="icon-btn" id="mode" aria-label="Cambiar a modo claro">☾</button>
+  </div>
+</header>
+<!-- Control de la maqueta (no es parte del diseño) -->
+<div class="demo" role="group" aria-label="Control de la maqueta">
+  <span>MAQUETA ▸</span>
+  <button data-s="todo">Mié 9 dic, 05:17 · por confirmar</button>
+  <button data-s="confirmado">Ya confirmó</button>
+  <button data-s="nuevo">Artista nuevo, sin shows</button>
+</div>
+
+<!-- R3 Su panel: sus shows, boletos vendidos y lugares que quedan (BLUEPRINT §1). Y lo que el artista tiene que tener a
+     la mano: confirmar dentro de las 24 h (R-016, R-024), cancelar sabiendo cuánto cuesta (R-018, R-025, D-058), su saldo
+     hacia los $500 (R-022) y sus faltas (R-021). Cada show lleva su estado: en venta → por confirmar → confirmado →
+     terminado, o cancelado (la máquina de estados de CLAUDE.md §3). -->
+<main class="wrap">
+  <div class="top">
+    <div><span class="mono kicker">Tras bambalinas · tu panel</span><h1>Hola, Lunar Drive</h1><p class="sub" id="topSub">Tienes <b>2 shows</b> en cartelera. Uno te necesita hoy.</p></div>
+    <a class="btn" href="r2-crear-evento.html"><span>+ Crear un show</span></a>
+  </div>
+
+  <div class="panel">
+    <!-- Lo urgente -->
+    <div class="urgent" id="urgent">
+      <div class="clock" id="clockBox"><small>Te quedan</small><b id="clock">17:42:10</b></div>
+      <div id="urgTxt">
+        <h2>Confirma «Acústico de medianoche»</h2>
+        <p>Es el <b>sábado 12 a las 23:00</b>. Al confirmar se apartan <b>$250</b> en tu tarjeta, y se sueltan 3 días después del show si no hubo faltas. <span class="must">Si no confirmas a tiempo, se cancela y cuenta como falta.</span></p>
+      </div>
+      <div class="acts" id="urgActs">
+        <a class="btn lg" href="#" id="confirmBtn"><span>Confirmo que me presento</span></a>
+        <button class="ghost danger" data-cancel="0">No podré: cancelar</button>
+      </div>
+    </div>
+
+    <div class="stats" id="stats">
+      <div class="stat"><span class="mono">Tu siguiente pago</span><div class="big"><strong>$352</strong><span>de $500</span></div><div class="meter"><i style="width:70.4%"></i></div><p>Te faltan <b>$148</b>. Al juntar $500 te pagamos, desglosado.</p></div>
+      <div class="stat"><span class="mono">Tus faltas</span><div class="strikes" aria-label="0 de 3 faltas"><i></i><i></i><i></i></div><p><b>0 de 3.</b> Con 3, tu cuenta se cierra. Cada falta se borra tras 5 shows seguidos sin faltas.</p></div>
+      <div class="stat"><span class="mono">Tus cobros</span><div class="big"><strong class="ok-ink">✓</strong><span>Stripe verificado</span></div><p>Puedes publicar, y tus pagos llegan a tu cuenta del banco.</p></div>
+    </div>
+
+    <div class="list-h"><h2>Tus shows</h2><span class="mono" id="listNote">Las horas, en la tuya</span></div>
+    <div id="list"></div>
+
+    <div class="card empty lit" id="empty" hidden>
+      <img src="sprites/artista-1.png" alt="" id="emptyArt">
+      <h2>Tu escenario está listo</h2>
+      <p>Todavía no tienes shows. Arma el primero: en unos minutos sale en cartelera y empieza la venta.</p>
+      <a class="btn lg" href="r2-crear-evento.html"><span>Crear mi primer show →</span></a>
+    </div>
+  </div>
+</main>
+
+<!-- Cancelar -->
+<div class="veil" id="veil" hidden>
+  <div class="dlg card lit" role="dialog" aria-modal="true" aria-labelledby="dlgH">
+    <h2 id="dlgH">¿Cancelar «—»?</h2>
+    <p class="sub" id="dlgSub"></p>
+    <ul class="lines" id="dlgLines"></ul>
+    <p class="why" id="dlgWhy"></p>
+    <div class="actions">
+      <a class="btn lg block danger" href="#" id="dlgYes"><span>Sí, cancelar el show</span></a>
+      <button class="ghost" id="dlgNo">Mejor no, me presento</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+// R3 Su panel. Las cuentas son las de R0 (tarifas de BLUEPRINT §6, Stripe México, 2026-10-20).
+const $ = id => document.getElementById(id);
+const money = (v, d = 2) => '$' + v.toLocaleString('es-MX', { minimumFractionDigits: d, maximumFractionDigits: d });
+// Lo que Stripe no devuelve al reembolsar un boleto: su comisión con IVA (D-044).
+const fee = P => (0.036 * P + 3) * 1.16;
+const artistCut = P => { const pool = P - (P - P / 1.16) - fee(P); return pool * .8; };
+const HOLD = 250;
+// Estados de un show: sale (en venta) → wait (por confirmar, 24 h) → conf (confirmado) → done (terminó); o cancel.
+const CHIP = { sale: ['sale', 'En venta'], wait: ['wait', 'Confirma hoy'], conf: ['conf', 'Confirmado'], done: ['done', 'Terminó'], cancel: ['cancel', 'Cancelado'] };
+let shows;
+function reset(s) {
+  shows = [
+    { dow: 'sáb', d: 12, title: 'Acústico de medianoche', when: 'sáb 12 dic · 23:00 · dura 1 h 30', P: 80, sold: 23, st: s === 'confirmado' ? 'conf' : 'wait' },
+    { dow: 'vie', d: 18, title: 'Covers que nos pidieron', when: 'vie 18 dic · 20:00 · dura 2 h', P: 100, sold: 9, st: 'sale' },
+    { dow: 'sáb', d: 5, title: 'Lados B y rarezas', when: 'sáb 5 dic · 20:00 · duró 2 h 05', P: 100, sold: 6, st: 'done', got: 352 } /* 5 boletos de $100 y 1 de $62 a los 46 min: $352.10 */,
+  ];
+}
+function render() {
+  const live = shows.filter(x => x.st !== 'done' && x.st !== 'cancel');
+  $('list').innerHTML = shows.map((x, i) => {
+    const [cls, txt] = CHIP[x.st], left = 50 - x.sold, past = x.st === 'done', gone = x.st === 'cancel';
+    const sold = past
+      ? `<small><span>${x.sold} boletos</span><span>ganaste <b>${money(x.got, 0)}</b></span></small><div class="meter"><i style="width:${x.sold * 2}%"></i></div><div class="earn">Ya va en tu siguiente pago</div>`
+      : gone ? `<small><span>${x.sold} boletos reembolsados</span></small>`
+      : `<small><span><b>${x.sold}</b> de 50 vendidos</span><span>quedan ${left}</span></small><div class="meter"><i style="width:${x.sold * 2}%"></i></div><div class="earn">Llevas <b>${money(artistCut(x.P) * x.sold, 0)}</b> · boleto de $${x.P}</div>`;
+    const acts = past ? `<a class="ghost" href="#">Ver cuánto ganaste</a>`
+      : gone ? '' : `<a class="ghost" href="a3-el-evento.html">Ver</a><button class="ghost danger" data-cancel="${i}">Cancelar</button>`;
+    return `<div class="card show${past ? ' past' : ''}${gone ? ' gone' : ''}"><span class="day"><small>${x.dow}</small><b>${x.d}</b></span><div class="t"><span class="chip ${cls}">${txt}</span><b>${x.title}</b><small>${x.when}</small></div><div class="sold">${sold}</div><div class="acts">${acts}</div></div>`;
+  }).join('');
+  const w = shows[0];
+  $('urgent').hidden = !(w.st === 'wait' || w.st === 'conf');
+  $('urgent').classList.toggle('done', w.st === 'conf');
+  $('clockBox').hidden = w.st === 'conf';
+  if (w.st === 'conf') {
+    $('urgTxt').innerHTML = '<h2>«Acústico de medianoche» está confirmado</h2><p>Tus <b>$250</b> quedaron apartados y se sueltan 3 días después del show si no hubo faltas. El sábado, <b>a las 22:40</b> te conectas a probar sonido; a las 22:50 se abren las puertas.</p>';
+    $('urgActs').innerHTML = '<span class="bigok ok-ink">✓</span>';
+  }
+  $('topSub').innerHTML = live.length ? `Tienes <b>${live.length} show${live.length > 1 ? 's' : ''}</b> en cartelera.${w.st === 'wait' ? ' Uno te necesita hoy.' : ''}` : 'No tienes shows en cartelera.';
+  document.querySelectorAll('[data-cancel]').forEach(b => b.onclick = () => ask(+b.dataset.cancel));
+}
+// R-018: antes de cancelar, ve cuánto le cuesta. Si no ha confirmado, sale de su siguiente pago (R-017, R-024);
+// si ya confirmó, sale de los $250 y se le suelta el resto (R-025); lo que pase de $250, de su siguiente pago (D-058).
+let target = null;
+function ask(i) {
+  const x = shows[i], cost = fee(x.P) * x.sold, conf = x.st === 'conf';
+  target = i;
+  $('dlgH').textContent = '¿Cancelar «' + x.title + '»?';
+  $('dlgSub').innerHTML = x.sold
+    ? `A tus <b>${x.sold} asistentes</b> les devolvemos su dinero completo. <b>No cuenta como falta</b>: estás avisando a tiempo.`
+    : '<b>No cuenta como falta</b> y no vendiste boletos, así que no te cuesta nada.';
+  let rows = `<li><span>Boletos vendidos</span><span>${x.sold}</span></li><li><span>Comisión que Stripe no devuelve (${money(fee(x.P))} c/u)</span><span>${money(cost)}</span></li>`;
+  if (conf) {
+    const fromHold = Math.min(cost, HOLD), rest = cost - fromHold;
+    rows += `<li><span>Sale de tus $250 apartados</span><span>−${money(fromHold)}</span></li><li><span>Se te suelta</span><span>${money(HOLD - fromHold)}</span></li>`;
+    if (rest > 0) rows += `<li class="tot"><span>De tu siguiente pago</span><span>−${money(rest)}</span></li>`;
+    else rows = rows.replace('<li><span>Se te suelta', '<li class="tot"><span>Se te suelta');
+  } else rows += `<li class="tot"><span>Se descuenta de tu siguiente pago</span><span>−${money(cost)}</span></li>`;
+  $('dlgLines').innerHTML = x.sold ? rows : '';
+  $('dlgLines').hidden = !x.sold;
+  $('dlgWhy').innerHTML = x.sold ? '<b>¿Por qué te lo cobramos?</b> Cobrar cada boleto le costó a Tokada una comisión que Stripe no regresa al reembolsar. Para que no te pase, anuncia sólo las fechas en las que estás seguro.' : '';
+  $('veil').hidden = false;
+}
+$('dlgNo').onclick = () => { $('veil').hidden = true; };
+$('veil').onclick = e => { if (e.target === $('veil')) $('veil').hidden = true; };
+$('dlgYes').onclick = e => { e.preventDefault(); shows[target].st = 'cancel'; $('veil').hidden = true; render(); };
+$('confirmBtn').onclick = e => { e.preventDefault(); shows[0].st = 'conf'; render(); };
+
+function show(s) {
+  document.querySelectorAll('.demo button').forEach(b => b.classList.toggle('on', b.dataset.s === s));
+  const nuevo = s === 'nuevo';
+  reset(s);
+  if (nuevo) shows = [];
+  $('stats').hidden = nuevo; $('list').hidden = nuevo; $('empty').hidden = !nuevo;
+  document.querySelector('.list-h').hidden = nuevo;
+  if (nuevo) { $('urgent').hidden = true; $('topSub').textContent = 'Te damos la bienvenida a tu panel.'; return; }
+  // Al volver a «por confirmar», el bloque urgente vuelve a ser el original.
+  $('urgTxt').innerHTML = '<h2>Confirma «Acústico de medianoche»</h2><p>Es el <b>sábado 12 a las 23:00</b>. Al confirmar se apartan <b>$250</b> en tu tarjeta, y se sueltan 3 días después del show si no hubo faltas. <span class="must">Si no confirmas a tiempo, se cancela y cuenta como falta.</span></p>';
+  $('urgActs').innerHTML = '<a class="btn lg" href="#" id="confirmBtn"><span>Confirmo que me presento</span></a><button class="ghost danger" data-cancel="0">No podré: cancelar</button>';
+  $('confirmBtn').onclick = e => { e.preventDefault(); shows[0].st = 'conf'; render(); };
+  render();
+}
+document.querySelectorAll('.demo button').forEach(b => b.onclick = () => show(b.dataset.s));
+// El reloj de las 24 h corre de verdad en la maqueta.
+let left = 17 * 3600 + 42 * 60 + 10;
+setInterval(() => { left = Math.max(0, left - 1); const h = String(Math.floor(left / 3600)).padStart(2, '0'), m = String(Math.floor(left % 3600 / 60)).padStart(2, '0'), s = String(left % 60).padStart(2, '0'); $('clock').textContent = h + ':' + m + ':' + s; }, 1000);
+
+$('mode').onclick = () => { const t = $('tk'), l = t.dataset.tk === 'dark'; t.dataset.tk = l ? 'light' : 'dark'; $('mode').textContent = l ? '☀' : '☾'; };
+const q = new URLSearchParams(location.search);
+if (q.get('mode') === 'light') { $('tk').dataset.tk = 'light'; $('mode').textContent = '☀'; }
+show(q.get('s') || 'todo');
+if (q.get('c') !== null) ask(+q.get('c'));
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { let a = 0; setInterval(() => { a = (a + 1) % 3; $('emptyArt').src = 'sprites/artista-' + (a + 1) + '.png'; }, 320); }
+</script>
+</body>
+</html>

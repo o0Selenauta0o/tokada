@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokada — A3 El evento (maqueta)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#091533;--page:linear-gradient(180deg,#091533 0%,#110f33 24%,#170f33 50%,#120c2c 76%,#0b0820 100%);--ink:#fdf3e4;--ink-2:#c9c6ee;--ink-3:#9a9bd6;--line:rgba(136,152,217,.22);--surface:rgba(98,95,180,.16);--surface-solid:#142055;--surface-line:rgba(136,152,217,.3);--cat-on:#1d2763;--chip:rgba(98,95,180,.28);--accent:#de568c;--accent-ink:#ec86a9;--live-ink:#fad553;--btn-fill:#091533;--btn-ink:#fdf3e4;--btn-glow:rgba(236,134,169,.45);--btn-ring:0 0 0 0 transparent;--btn-hi1:#7764ac;--btn-hi2:#de568c;--nav-bg:rgba(12,11,38,.74);--field:rgba(9,21,51,.55);--hl:linear-gradient(90deg,#fad553,#f97c65 45%,#ec86a9);--hero-glow:radial-gradient(ellipse 75% 34% at 50% 62%,rgba(222,86,140,.4),transparent 72%),radial-gradient(ellipse 40% 20% at 50% 63%,rgba(250,213,83,.3),transparent 72%),radial-gradient(ellipse 62% 32% at 50% 64%,rgba(123,83,158,.34),transparent 76%),radial-gradient(ellipse 55% 30% at 12% 0%,rgba(87,38,92,.45),transparent 70%),radial-gradient(ellipse 45% 26% at 92% 8%,rgba(26,16,51,.9),transparent 70%);--hand-1:#0b2b5e;--hand-2:#2a2468;--hand-3:#1f418b;--band:linear-gradient(180deg,rgba(87,38,92,0),rgba(87,38,92,.38) 30%,rgba(98,95,180,.2));--hex-op:.22;--hex-tile:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48.5' height='84' viewBox='0 0 48.5 84'%3E%3Cpath fill='none' stroke='%23ec86a9' stroke-width='1' d='M0,-28L24.25,-14L24.25,14L0,28L-24.25,14L-24.25,-14ZM48.5,-28L72.75,-14L72.75,14L48.5,28L24.25,14L24.25,-14ZM24.25,14L48.5,28L48.5,56L24.25,70L0,56L0,28ZM0,56L24.25,70L24.25,98L0,112L-24.25,98L-24.25,70ZM48.5,56L72.75,70L72.75,98L48.5,112L24.25,98L24.25,70Z'/%3E%3C/svg%3E");--floor-tile:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48.5' height='84' viewBox='0 0 48.5 84'%3E%3Cpath fill='none' stroke='%238898d9' stroke-opacity='.38' stroke-width='1.2' d='M0,-28L24.25,-14L24.25,14L0,28L-24.25,14L-24.25,-14ZM48.5,-28L72.75,-14L72.75,14L48.5,28L24.25,14L24.25,-14ZM24.25,14L48.5,28L48.5,56L24.25,70L0,56L0,28ZM0,56L24.25,70L24.25,98L0,112L-24.25,98L-24.25,70ZM48.5,56L72.75,70L72.75,98L48.5,112L24.25,98L24.25,70Z'/%3E%3C/svg%3E")}
+:root:has([data-tk="light"]){--bg:#fbe3ea;--page:linear-gradient(180deg,#fae5bc 0%,#fbdde3 20%,#f8d3e0 60%,#efd3ec 100%);--ink:#091533;--ink-2:#2f3a73;--ink-3:#4b4fa1;--line:rgba(9,21,51,.14);--surface:rgba(236,134,169,.16);--surface-solid:#f8d2df;--surface-line:rgba(123,83,158,.32);--cat-on:#fdeaf0;--chip:rgba(123,83,158,.14);--accent:#d73878;--accent-ink:#b02a66;--live-ink:#7c2e3b;--btn-fill:#de568c;--btn-ink:#091533;--btn-glow:rgba(215,56,120,.4);--btn-ring:0 0 0 1.5px #091533;--btn-hi1:#f6b6cd;--btn-hi2:#fad553;--nav-bg:rgba(251,227,234,.8);--field:rgba(253,240,244,.75);--hl:linear-gradient(90deg,#d73878,#7b539e);--hero-glow:radial-gradient(ellipse 75% 34% at 50% 62%,rgba(255,250,232,.85),rgba(255,250,232,0) 72%),radial-gradient(ellipse 55% 26% at 50% 63%,rgba(249,124,101,.2),rgba(249,124,101,0) 72%),radial-gradient(ellipse 50% 30% at 85% 0%,rgba(232,156,215,.45),transparent 70%);--hand-1:#9577b6;--hand-2:#b876b0;--hand-3:#7b5690;--band:linear-gradient(180deg,rgba(236,134,169,0),rgba(236,134,169,.26) 35%,rgba(232,156,215,.22));--hex-op:.3}
+/* Maqueta de Claude (D-029). Los tokens de arriba son los de la Landing v3, copiados tal cual. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--page);background-attachment:fixed;color:var(--ink);font-family:'Bricolage Grotesque',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:hover{color:var(--accent-ink)}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.hexside{position:fixed;top:0;bottom:0;width:clamp(40px,9vw,190px);pointer-events:none;z-index:0;background-image:var(--hex-tile);background-size:72.75px 126px;opacity:var(--hex-op)}
+.hexside.l{left:0;-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent)}
+.hexside.r{right:0;-webkit-mask-image:linear-gradient(270deg,#000,transparent);mask-image:linear-gradient(270deg,#000,transparent)}
+main,header,footer{position:relative;z-index:1}
+
+/* Encabezado: una sola línea; en celular se esconden los enlaces (el problema de la v3) */
+header{position:sticky;top:0;z-index:60;background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:22px;height:64px;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:.04em}
+.brand svg{width:26px;height:28px}
+.links{display:flex;gap:20px;font-weight:600;font-size:15px;color:var(--ink-2)}
+.nav .sp{flex:1}
+.icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+@media (max-width:860px){.links{display:none}}
+/* Celular: las ligas van en un menú de hamburguesa (humano, 2026-12-01) */
+.burger{display:none;font-size:18px}
+.links .mz{display:none}
+@media (max-width:860px){.burger{display:grid}
+  .links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px 20px 14px;background:var(--surface-solid);border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.28);font-size:17px}
+  .links.open a{padding:13px 0;color:var(--ink)}.links.open a+a{border-top:1px dashed var(--line)}
+  #tk[data-tk="light"] .links.open{padding-top:20px}
+  .links.open .mz{display:block;padding:10px 0 4px;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--ink-3)}}
+
+
+/* Botón de la v3 (Boton.dc.html), como clase */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:16px;border:2px solid transparent;background:linear-gradient(var(--btn-fill),var(--btn-fill)) padding-box,linear-gradient(120deg,#fad553 0%,#ec86a9 35%,#9577b6 68%,#8898d9 100%) border-box;box-shadow:var(--btn-ring),0 0 18px var(--btn-glow);color:var(--btn-ink);font:700 16px/1 'Bricolage Grotesque',sans-serif;white-space:nowrap;cursor:pointer;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--btn-ring),0 0 32px var(--btn-glow);color:var(--btn-ink)}
+.btn::before{content:"";position:absolute;left:5%;top:8%;width:30%;height:42%;border-radius:45% 60% 55% 40%;background:radial-gradient(ellipse at 30% 30%,var(--btn-hi1),transparent 72%);filter:blur(1px);pointer-events:none}
+.btn::after{content:"";position:absolute;left:9%;right:9%;bottom:7%;height:16%;border-radius:999px;background:linear-gradient(90deg,transparent,var(--btn-hi2) 18%,var(--btn-hi2) 82%,transparent);opacity:.75;filter:blur(1.5px);pointer-events:none}
+.btn span{position:relative}
+.btn.lg{padding:18px 28px;font-size:18px;border-radius:18px}
+.btn.block{display:flex;width:100%}
+.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.ghost{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:14px;border:1.5px solid var(--surface-line);color:var(--ink);font-weight:600;background:transparent;cursor:pointer}
+.ghost:hover{border-color:var(--accent-ink)}
+
+.crumbs{padding:22px 0 10px;font-size:12px;color:var(--ink-3)}
+.crumbs a:hover{color:var(--accent-ink)}
+
+/* Cabecera del evento */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto 1fr;grid-template-areas:"top buy" "bot buy";column-gap:36px;row-gap:0;align-items:start;padding:8px 0 40px}
+.hero .top{grid-area:top}.hero .bot{grid-area:bot}.hero .buy{grid-area:buy}
+.sep{height:1px;background:var(--line);margin:22px 0 14px}
+.buy.is-closed [data-pp]{display:none}
+.buy.is-pre [data-live]{display:none}
+.closed{display:none;text-align:center;padding:6px 0 4px}
+.closed img{width:138px;height:150px;image-rendering:pixelated;display:block;margin:0 auto 10px}
+.closed b{display:block;font-size:26px;letter-spacing:-.02em;margin-bottom:6px}
+.closed p{margin:0 auto 18px;max-width:34ch;color:var(--ink-2);line-height:1.45}
+.poster{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;border:1px solid var(--surface-line);background:repeating-linear-gradient(135deg,var(--surface) 0 18px,transparent 18px 36px),var(--surface-solid);display:grid;place-items:center}
+.poster .ph{font-size:12px;color:var(--ink-3)}
+.poster .badge{position:absolute;top:16px;left:16px}
+.poster .seats{position:absolute;top:16px;right:16px;padding:7px 10px;border-radius:8px;background:var(--chip);backdrop-filter:blur(6px);font-size:12px;font-weight:700}
+.tag{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip);color:var(--ink)}
+.tag.live{background:#fad553;color:#091533}
+.tag.live i{width:7px;height:7px;border-radius:50%;background:#091533;animation:tk-pulse 1.6s infinite}
+.kicker{font-size:12px;color:var(--accent-ink);margin:18px 0 8px}
+h1{font-size:clamp(34px,5vw,58px);line-height:.98;letter-spacing:-.035em;font-weight:800;margin:0 0 14px}
+.artist{display:flex;align-items:center;gap:14px;margin:18px 0 22px}
+.artist img{width:78px;height:66px;image-rendering:pixelated}
+.artist b{display:block;font-size:19px}
+.artist small{color:var(--ink-3);font-size:13px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0;padding:0;list-style:none}
+.facts li{padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.facts .mono{display:block;font-size:12px;color:var(--ink-3);margin-bottom:6px}
+.facts b{font-size:16px}
+.facts small{display:block;color:var(--ink-3);font-size:12px;margin-top:4px}
+
+/* La tarjeta del precio: el corazón de A3 (R-001 a R-005, D-024, D-027) */
+.buy{position:sticky;top:84px;padding:26px;border-radius:22px;background:var(--surface-solid);border:1px solid var(--surface-line);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.buy .lbl{font-size:13px;color:var(--ink-2);margin:0 0 4px}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.price strong{font-size:64px;line-height:1;font-weight:800;letter-spacing:-.03em;background:var(--hl);-webkit-background-clip:text;background-clip:text;color:transparent}
+.price s{color:var(--ink-3);font-size:18px}
+.price .off{font-size:12px;font-weight:700;padding:5px 9px;border-radius:8px;background:rgba(250,213,83,.16);color:var(--live-ink)}
+.why{margin:10px 0 18px;font-size:15px;line-height:1.45;color:var(--ink-2)}
+.why b{color:var(--ink)}
+/* La barra: el precio a lo largo del show */
+.track{position:relative;height:74px;margin:6px 0 8px}
+.track svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.track .now{position:absolute;top:0;bottom:16px;width:2px;background:var(--live-ink);transform:translateX(-1px)}
+.track .now::after{content:"";position:absolute;top:-4px;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--live-ink);box-shadow:0 0 12px var(--live-ink)}
+.track-legend{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3)}
+.rules{margin:18px 0;padding:14px 16px;border-radius:14px;background:var(--field);border:1px solid var(--line);font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.rules summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;display:flex;justify-content:space-between}
+.rules summary::-webkit-details-marker{display:none}
+.rules ul{margin:10px 0 0;padding-left:18px}
+.rules li{margin:5px 0}
+.fine{font-size:12px;color:var(--ink-3);margin:12px 0 0;text-align:center}
+.notice{padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.45;margin-bottom:14px;border:1px solid var(--line);background:var(--chip)}
+.notice b{display:block;margin-bottom:2px;color:var(--ink)}
+
+/* Secciones de abajo */
+section.more{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;padding:10px 0 70px}
+h2{font-size:28px;letter-spacing:-.02em;margin:0 0 14px}
+.about p{font-size:16px;line-height:1.6;color:var(--ink-2);margin:0 0 14px}
+.inside{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.inside div{padding:14px;border-radius:14px;border:1px solid var(--line);font-size:14px;color:var(--ink-2);line-height:1.45}
+.inside b{display:block;color:var(--ink);margin-bottom:3px}
+.dates a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.dates b{display:block}
+.dates small{color:var(--ink-3);font-size:12px}
+.dates em{font-style:normal;font-weight:700}
+
+/* Control de la maqueta: no es parte del diseño */
+.demo{position:relative;margin:14px auto 0;width:max-content;z-index:5;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px);padding:8px;border-radius:14px;background:rgba(9,21,51,.92);border:1px dashed #8898d9;color:#fdf3e4;font:600 11px/1 'JetBrains Mono',monospace}
+.demo button{font:inherit;padding:7px 9px;border-radius:8px;border:1px solid rgba(136,152,217,.4);background:transparent;color:inherit;cursor:pointer}
+.demo button.on{background:#de568c;border-color:#de568c}
+.demo input{width:110px}
+
+@keyframes tk-pulse{0%,100%{box-shadow:0 0 0 0 rgba(9,21,51,.6)}50%{box-shadow:0 0 0 5px rgba(9,21,51,0)}}
+.mbar{display:none}
+.mbar[data-hide="true"],.mbar[data-sad="true"]{transform:translateY(110%)}
+@media (max-width:900px){.hero,section.more{grid-template-columns:1fr}.hero{grid-template-rows:auto;grid-template-areas:"top" "buy" "bot";row-gap:22px}.buy{position:static}
+.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;gap:14px;align-items:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);transition:transform .25s}
+.mbar b{font-size:26px;font-weight:800}.mbar small{display:block;font-size:12px;color:var(--ink-3)}.mbar .btn{flex:1}
+body{padding-bottom:84px}}
+@media (max-width:520px){.facts{grid-template-columns:1fr 1fr}.inside{grid-template-columns:1fr}.price strong{font-size:52px}.wrap{padding:0 16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Tarjeta encendida (humano, 2026-11-20): el borde degradado y el brillo del botón, en la tarjeta donde pasa la acción. */
+:root{--card-edge:linear-gradient(130deg,rgba(250,213,83,.8),rgba(236,134,169,.6) 32%,rgba(149,119,182,.45) 62%,rgba(136,152,217,.35));--card-glow:0 20px 60px rgba(0,0,0,.3),0 0 34px rgba(222,86,140,.22),0 0 110px rgba(123,83,158,.34)}
+:root:has([data-tk="light"]){--card-edge:linear-gradient(130deg,#fad553,#ec86a9 32%,#9577b6 62%,#8898d9);--card-glow:0 18px 50px rgba(123,83,158,.2),0 0 40px rgba(255,250,232,.95),0 0 100px rgba(236,134,169,.35)}
+.lit{border:1.5px solid transparent!important;background:linear-gradient(var(--surface-solid),var(--surface-solid)) padding-box,var(--card-edge) border-box!important;box-shadow:var(--card-glow)!important}
+/* Revisión técnica del 2026-12-14 (D-082). Medida en 360, 390, 768, 1024 y 1280 px, en los dos temas y en cada estado. */
+/* Los controles del sistema (calendario, reloj, listas, casillas) siguen el tema: en oscuro, sus íconos casi no se veían. */
+:root{color-scheme:dark}
+:root:has([data-tk="light"]){color-scheme:light}
+/* Un <button> no hereda la letra de la página: los botones secundarios salían con la letra del sistema. */
+button{font-family:inherit}
+/* Quien navega con teclado ve dónde está parado (los campos de texto ya tienen su propio aviso). */
+:focus-visible:not(.in){outline:2px solid var(--live-ink,currentColor);outline-offset:3px}
+/* El encabezado no aplasta sus botones cuando falta espacio. */
+.icon-btn{flex:none}
+/* Celular: el botón grande parte su texto en dos renglones en vez de empujar la tarjeta fuera de la pantalla o recortarse. */
+@media (max-width:520px){.btn.lg{white-space:normal;text-align:center;line-height:1.15;text-wrap:balance}}
+/* Con una liga de más en el encabezado, a 360 px el botón del tema se salía: el hueco entre piezas se encoge con la pantalla. */
+@media (max-width:520px){.nav{gap:clamp(8px,calc((100vw - 328px)/4),22px)}}
+</style>
+</head>
+<body>
+<div id="tk" data-tk="dark">
+<div class="hexside l"></div><div class="hexside r"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><svg viewBox="0 0 26 28"><defs><linearGradient id="tkg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fad553"/><stop offset=".5" stop-color="#ec86a9"/><stop offset="1" stop-color="#8777cf"/></linearGradient></defs><path d="M13 1.8 L24 8 L24 20 L13 26.2 L2 20 L2 8 Z" fill="none" stroke="url(#tkg1)" stroke-width="3" stroke-linejoin="round"/><path d="M13 9.2 L18 12 L18 16.8 L13 19.6 L8 16.8 L8 12 Z" fill="#de568c"/></svg>TOKADA</a>
+    <nav class="links"><a href="#">En vivo</a><a href="#">Próximos eventos</a><a href="#">Cómo funciona</a><a href="#">Para artistas</a></nav>
+    <span class="sp"></span>
+    <a href="#" style="font-weight:700;font-size:15px">Iniciar sesión</a>
+    <button class="icon-btn burger" aria-label="Menú" aria-expanded="false" onclick="const n=this.closest('.nav').querySelector('.links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'));this.textContent=n.classList.contains('open')?'✕':'☰'">☰</button>
+    <button class="icon-btn" id="mode" aria-label="Cambiar a modo claro">☾</button>
+  </div>
+</header>
+
+<!-- Control de la maqueta (no es parte del diseño): para ver la pantalla en cada estado del evento -->
+<div class="demo" role="group" aria-label="Control de la maqueta">
+  <span>MAQUETA ▸</span>
+  <button data-s="programado">Antes</button>
+  <button data-s="envivo">En vivo</button>
+  <button data-s="cerrada">Venta cerrada</button>
+  <button data-s="apartados">Todos apartados</button>
+  <button data-s="llena">Sala llena</button>
+  <button data-s="cancelado">Cancelado</button>
+  <span>min</span><input type="range" id="min" min="0" max="120" value="34">
+  <span>precio</span><select id="base" style="font:inherit;background:transparent;color:inherit;border:1px solid rgba(136,152,217,.4);border-radius:8px;padding:5px">
+    <option value="100">$100</option><option value="70">$70</option><option value="50">$50</option></select>
+</div>
+
+<main class="wrap">
+  <div class="crumbs mono"><a href="#">Inicio</a> / <a href="#">Conciertos</a> / <a href="#">Rock</a> / Lunar Drive</div>
+
+  <div class="hero">
+    <div class="top">
+      <div class="poster">
+        <span class="badge" id="badge"></span>
+        <span class="seats mono" id="seatsTop"></span>
+        <span class="ph mono">[ imagen del evento ]</span>
+      </div>
+      <p class="kicker mono">Concierto · Rock alternativo</p>
+      <h1>Lunar Drive — Disco nuevo en vivo</h1>
+      <div class="artist">
+        <img src="sprites/artista-1.png" alt="" id="artSprite">
+        <div><b>Lunar Drive</b><small>Banda de Guadalajara · 3 eventos en Tokada</small></div>
+        <span class="sp" style="flex:1"></span>
+        <button class="ghost">+ Seguir</button>
+      </div>
+    </div>
+    <div class="bot">
+      <ul class="facts">
+        <li><span class="mono">Cuándo</span><b id="when"></b><small id="tz"></small></li>
+        <li><span class="mono">Dura</span><b>2 h aprox.</b><small>la pone el artista</small></li>
+        <li><span class="mono">Lugares</span><b id="seats"></b><small>una sola sala</small></li>
+      </ul>
+    </div>
+
+    <aside class="buy lit" id="buy" aria-live="polite">
+      <div id="stateNotice"></div>
+      <div class="closed" id="closed"><img src="sprites/agotado-1.png" alt="" id="sadSprite"><b id="closedT"></b><p id="closedP"></p></div>
+      <p data-pp class="lbl" id="priceLbl"></p>
+      <div data-pp class="price"><strong id="price"></strong><s id="full"></s><span class="off" id="off"></span></div>
+      <p data-pp class="why" id="why"></p>
+      <a class="btn lg block" id="cta" href="#"><span id="ctaTxt"></span></a>
+      <p class="fine" id="fine">Sólo mayores de 18 · Sin descargar nada · Sólo en vivo, no hay repeticiones</p>
+      <div data-pp data-live class="sep"></div>
+
+      <div data-pp data-live class="track" id="track" aria-hidden="true">
+        <svg viewBox="0 0 100 58" preserveAspectRatio="none">
+          <line x1="0" y1="50" x2="100" y2="50" stroke="var(--line)" stroke-width=".6"/>
+          <polyline id="curve" fill="none" stroke="url(#gc)" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+          <defs><linearGradient id="gc" x1="0" x2="1"><stop offset="0" stop-color="#fad553"/><stop offset=".5" stop-color="#ec86a9"/><stop offset="1" stop-color="#8898d9"/></linearGradient></defs>
+        </svg>
+        <span class="now" id="now"></span>
+      </div>
+      <div data-pp data-live class="track-legend mono"><span>Empieza</span><span id="cutLbl"></span></div>
+
+      <details data-pp class="rules" id="rules" open>
+        <summary>Cómo se calcula tu precio <span>▾</span></summary>
+        <ul>
+          <li>Antes de empezar pagas el precio completo: <b id="rFull"></b>.</li>
+          <li>Ya empezado, baja en proporción a lo que ya pasó del show, pero <b>nunca menos de $50</b>.</li>
+          <li>Cuenta desde que el artista empieza de verdad: si empieza tarde, no pierdes descuento.</li>
+          <li>A la mitad del show se cierra la venta.</li>
+          <li>El precio que pagas queda en tu boleto y ya no cambia.</li>
+          <li>Precio en pesos enteros, con IVA incluido.</li>
+        </ul>
+      </details>
+    </aside>
+  </div>
+
+  <section class="more">
+    <div class="about">
+      <h2>Sobre el evento</h2>
+      <p>Lunar Drive presenta su disco nuevo completo, de principio a fin, y al final contesta preguntas de la sala. Es la primera vez que lo tocan en vivo.</p>
+      <p>Entras con tu avatar a la sala del artista: ves el show en grande, caminas entre la gente y platicas por voz con quien tengas cerca.</p>
+      <div class="inside">
+        <div><b>Voz por cercanía</b>Oyes más fuerte a quien está a tu lado. Puedes silenciar a quien quieras.</div>
+        <div><b>Sala de 50</b>Todos ven al mismo artista en la misma sala.</div>
+        <div><b>Desde el navegador</b>En tu computadora o tu celular, sin instalar nada.</div>
+        <div><b>Si algo falla</b>Si la transmisión se cae por nuestra culpa, te devolvemos tu boleto.</div>
+      </div>
+    </div>
+    <div class="dates">
+      <h2>Más fechas de Lunar Drive</h2>
+      <a href="#"><span><b>Acústico de madrugada</b><small class="mono" data-utc="2026-11-14T06:00:00Z"></small></span><em>$80</em></a>
+      <a href="#"><span><b>Covers que nos marcaron</b><small class="mono" data-utc="2026-11-21T03:00:00Z"></small></span><em>$60</em></a>
+      <p style="color:var(--ink-3);font-size:13px;margin-top:14px">Sigue a Lunar Drive para enterarte cuando publique otra fecha.</p>
+    </div>
+  </section>
+</main>
+
+<div class="mbar" id="mbar"><div><b id="mPrice"></b><small id="mLbl"></small></div><a class="btn" href="#buy" id="mCta"><span id="mTxt"></span></a></div>
+</div>
+
+<script>
+// Datos de ejemplo. Las horas se guardan en UTC y se pintan en la zona del visitante (R-007).
+const EV = { startUtc: '2026-11-07T02:00:00Z', durMin: 120, cap: 50, sold: 37 };
+const FLOOR = 50, CUTOFF = 0.5;  // D-027 y R-002
+let S = { state: 'envivo', min: 34, base: 100 }, SAD = 'agotado';
+
+// R-001 + D-027 + R-005: baja en proporción, nunca menos de $50, pesos enteros.
+const priceAt = (base, frac) => Math.max(Math.min(base, FLOOR), Math.round(base * (1 - frac)));
+const money = n => '$' + n.toLocaleString('es-MX');
+const fmt = (iso, o) => new Intl.DateTimeFormat('es-MX', o).format(new Date(iso));
+
+function render() {
+  const $ = id => document.getElementById(id);
+  const frac = S.min / EV.durMin, base = S.base;
+  const st = S.state === 'envivo' && frac >= CUTOFF ? 'cerrada' : S.state;
+  const left = st === 'llena' ? 0 : EV.cap - EV.sold;
+  const now = st === 'envivo' || st === 'apartados' ? priceAt(base, frac) : base;
+
+  $('when').textContent = fmt(EV.startUtc, { weekday: 'short', day: 'numeric', month: 'short' }) + ' · ' + fmt(EV.startUtc, { hour: '2-digit', minute: '2-digit' });
+  $('tz').textContent = 'en tu hora local';
+  $('seats').textContent = st === 'apartados' ? left + ' apartados' : left > 0 ? 'Quedan ' + left + ' de ' + EV.cap : 'Sala llena';
+  $('seatsTop').textContent = (EV.cap - left) + '/' + EV.cap;
+  $('rFull').textContent = money(base);
+  document.querySelectorAll('[data-utc]').forEach(e => e.textContent = fmt(e.dataset.utc, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }));
+
+  const live = st === 'envivo' || st === 'cerrada' || st === 'llena' || st === 'apartados';
+  $('badge').innerHTML = st === 'cancelado' ? '<span class="tag">CANCELADO</span>' : live ? '<span class="tag live mono"><i></i>EN VIVO</span>' : '<span class="tag mono">PRÓXIMAMENTE</span>';
+
+  // La curva: precio a lo largo del show; se dibuja hasta la mitad, donde cierra la venta.
+  // Sólo se dibuja la ventana de venta (de que empieza a la mitad): pasada la mitad no hay precio que mostrar.
+  const pts = []; for (let i = 0; i <= 50; i++) { const f = i / 100 * CUTOFF * 2; pts.push(i * 2 + ',' + (50 - 44 * priceAt(base, f) / base).toFixed(1)); }
+  $('curve').setAttribute('points', pts.join(' '));
+  $('now').style.left = Math.min(frac / CUTOFF, 1) * 100 + '%';
+  $('cutLbl').textContent = 'Cierra la venta · min ' + EV.durMin * CUTOFF;
+
+  const off = base - now, pctShow = Math.round(frac * 100);
+  let sad = null, lbl = 'Precio de hoy', why = '', notice = '', cta = 'Comprar boleto · ' + money(now), dis = false, fine = 'Sólo mayores de 18 · Sin descargar nada · Sólo en vivo, no hay repeticiones';
+  if (st === 'programado') {
+    // Antes del show no se anuncia la rebaja (humano, 2026-11-11): que nadie espere y se quede sin lugar.
+    // La regla sigue a la mano en «Cómo se calcula tu precio», cerrado (R-004 pide mostrarla en vivo).
+    lbl = 'Aparta tu lugar por';
+    why = '<b>Quedan ' + left + ' de ' + EV.cap + ' lugares.</b> Compras hoy y tu lugar ya es tuyo, llegues a la hora que llegues.';
+    cta = 'Comprar boleto · ' + money(now);
+  } else if (st === 'envivo') {
+    why = off > 0 ? 'Bajó <b>' + money(off) + '</b> porque ya pasó el <b>' + pctShow + ' %</b> del show (' + S.min + ' de ' + EV.durMin + ' min). Quedan ' + (EV.durMin * CUTOFF - S.min) + ' min para comprar.'
+      : 'Este evento ya está en el mínimo de $50, así que no baja. Quedan ' + (EV.durMin * CUTOFF - S.min) + ' min para comprar.';
+    cta = 'Comprar y entrar · ' + money(now);
+  } else if (st === 'cerrada') {
+    lbl = 'Venta cerrada';
+    sad = ['Ups, este show ya va de salida', 'Cerramos la venta a la mitad para que no pagues por medio show. Sigue a Lunar Drive y te avisamos de su próxima fecha.'];
+    cta = 'Ver otras salas en vivo'; fine = '';
+  } else if (st === 'apartados') {
+    // D-032: los lugares que quedan están apartados por gente pagando; no se ofrece comprar lo que no hay.
+    lbl = 'Precio de hoy';
+    why = '<b>Los ' + left + ' lugares que quedan están apartados</b> por gente que está pagando. Si alguien no termina en 10 minutos, su lugar se libera.';
+    cta = 'Avísame si se libera un lugar'; fine = 'Te avisamos aquí mismo y por correo. Avisamos a todos a la vez: el primero en pagar se lo queda.';
+  } else if (st === 'llena') {
+    lbl = 'Precio de hoy';
+    sad = ['Ups, ya no cabe nadie', 'Se vendieron los ' + EV.cap + ' lugares. Sigue a Lunar Drive y te avisamos de su próxima fecha.'];
+    cta = 'Ver otras salas en vivo'; fine = '';
+  } else if (st === 'cancelado') {
+    lbl = 'Evento cancelado';
+    sad = ['El artista canceló este evento', 'Si compraste boleto, te devolvemos tu dinero completo a tu tarjeta. Sigue a Lunar Drive y te avisamos cuando publique otra fecha.', 'cancelado'];
+    cta = 'Ver otros eventos'; fine = '';
+  }
+  $('stateNotice').innerHTML = notice;
+  $('closed').style.display = sad ? 'block' : 'none'; $('buy').classList.toggle('is-closed', !!sad); $('mbar').dataset.sad = !!sad;
+  if (sad) { $('closedT').textContent = sad[0]; $('closedP').textContent = sad[1]; }
+  // El fantasmita llora en venta cerrada y sala llena; en cancelado, el slime con su micrófono (dibujos del humano).
+  SAD = sad && sad[2] || 'agotado'; const si = $('sadSprite'); si.src = 'sprites/' + SAD + '-1.png'; si.style.width = SAD === 'cancelado' ? '185px' : ''; si.style.height = SAD === 'cancelado' ? '120px' : '';
+  $('buy').classList.toggle('is-pre', st === 'programado');
+  $('rules').open = st !== 'programado';
+  $('priceLbl').textContent = lbl;
+  $('price').textContent = st === 'cancelado' || st === 'cerrada' ? '—' : money(now);
+  $('full').textContent = st === 'envivo' && off > 0 ? money(base) : '';
+  $('off').textContent = st === 'envivo' && off > 0 ? '−' + Math.round(off / base * 100) + ' %' : '';
+  $('off').style.display = $('off').textContent ? '' : 'none';
+  $('why').innerHTML = why;
+  $('ctaTxt').textContent = cta;
+  $('cta').setAttribute('aria-disabled', dis);
+  $('fine').textContent = fine;
+  $('mPrice').textContent = $('price').textContent; $('mLbl').textContent = lbl; $('mTxt').textContent = st === 'envivo' ? 'Comprar y entrar' : st === 'programado' ? 'Comprar boleto' : st === 'apartados' ? 'Avísame' : cta; $('mCta').setAttribute('aria-disabled', dis);
+  document.querySelectorAll('.demo button').forEach(b => b.classList.toggle('on', b.dataset.s === S.state));
+}
+document.querySelectorAll('.demo button').forEach(b => b.onclick = () => { S.state = b.dataset.s; if (S.state === 'cerrada') S.min = 70; if (S.state === 'envivo' && S.min >= 60) S.min = 34; document.getElementById('min').value = S.min; render(); });
+document.getElementById('min').oninput = e => { S.min = +e.target.value; if (S.state === 'programado' || S.state === 'cancelado') S.state = 'envivo'; if (S.state === 'cerrada' && S.min < 60) S.state = 'envivo'; render(); };
+document.getElementById('base').onchange = e => { S.base = +e.target.value; render(); };
+// Comprar lleva a A4 (con sesión iniciada; si no, antes pasa por A2).
+document.getElementById('cta').onclick = e => { e.preventDefault(); const st = S.state === 'envivo' && S.min / EV.durMin >= CUTOFF ? 'cerrada' : S.state; if (st === 'programado' || st === 'envivo') location.href = 'a4-pagar.html?w=' + st; };
+document.getElementById('mode').onclick = () => { const t = document.getElementById('tk'), l = t.dataset.tk === 'dark'; t.dataset.tk = l ? 'light' : 'dark'; document.getElementById('mode').textContent = l ? '☀' : '☾'; };
+// Animación del artista, como en la v3 (se queda quieto con «reducir movimiento»)
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { let f = 0; setInterval(() => { f = (f + 1) % 3; document.getElementById('artSprite').src = 'sprites/artista-' + (f + 1) + '.png'; document.getElementById('sadSprite').src = 'sprites/' + SAD + '-' + (f % 2 + 1) + '.png'; }, 260); }
+const q = new URLSearchParams(location.search); if (q.get('s')) S.state = q.get('s'); if (q.get('min')) S.min = +q.get('min'); if (q.get('mode') === 'light') { document.getElementById('tk').dataset.tk = 'light'; document.getElementById('mode').textContent = '☀'; }
+// La barra fija del celular sólo aparece cuando el botón de la tarjeta ya no se ve.
+new IntersectionObserver(([e]) => document.getElementById('mbar').dataset.hide = e.isIntersecting).observe(document.getElementById('cta'));
+render();
+</script>
+</body>
+</html>

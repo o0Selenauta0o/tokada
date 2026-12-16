@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokada — A6 Espera (maqueta)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#091533;--page:linear-gradient(180deg,#091533 0%,#110f33 24%,#170f33 50%,#120c2c 76%,#0b0820 100%);--ink:#fdf3e4;--ink-2:#c9c6ee;--ink-3:#9a9bd6;--line:rgba(136,152,217,.22);--surface:rgba(98,95,180,.16);--surface-solid:#142055;--surface-line:rgba(136,152,217,.3);--cat-on:#1d2763;--chip:rgba(98,95,180,.28);--accent:#de568c;--accent-ink:#ec86a9;--live-ink:#fad553;--btn-fill:#091533;--btn-ink:#fdf3e4;--btn-glow:rgba(236,134,169,.45);--btn-ring:0 0 0 0 transparent;--btn-hi1:#7764ac;--btn-hi2:#de568c;--nav-bg:rgba(12,11,38,.74);--field:rgba(9,21,51,.55);--hl:linear-gradient(90deg,#fad553,#f97c65 45%,#ec86a9);--hero-glow:radial-gradient(ellipse 75% 34% at 50% 62%,rgba(222,86,140,.4),transparent 72%),radial-gradient(ellipse 40% 20% at 50% 63%,rgba(250,213,83,.3),transparent 72%),radial-gradient(ellipse 62% 32% at 50% 64%,rgba(123,83,158,.34),transparent 76%),radial-gradient(ellipse 55% 30% at 12% 0%,rgba(87,38,92,.45),transparent 70%),radial-gradient(ellipse 45% 26% at 92% 8%,rgba(26,16,51,.9),transparent 70%);--hand-1:#0b2b5e;--hand-2:#2a2468;--hand-3:#1f418b;--band:linear-gradient(180deg,rgba(87,38,92,0),rgba(87,38,92,.38) 30%,rgba(98,95,180,.2));--hex-op:.22;--hex-tile:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48.5' height='84' viewBox='0 0 48.5 84'%3E%3Cpath fill='none' stroke='%23ec86a9' stroke-width='1' d='M0,-28L24.25,-14L24.25,14L0,28L-24.25,14L-24.25,-14ZM48.5,-28L72.75,-14L72.75,14L48.5,28L24.25,14L24.25,-14ZM24.25,14L48.5,28L48.5,56L24.25,70L0,56L0,28ZM0,56L24.25,70L24.25,98L0,112L-24.25,98L-24.25,70ZM48.5,56L72.75,70L72.75,98L48.5,112L24.25,98L24.25,70Z'/%3E%3C/svg%3E");--floor-tile:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48.5' height='84' viewBox='0 0 48.5 84'%3E%3Cpath fill='none' stroke='%238898d9' stroke-opacity='.38' stroke-width='1.2' d='M0,-28L24.25,-14L24.25,14L0,28L-24.25,14L-24.25,-14ZM48.5,-28L72.75,-14L72.75,14L48.5,28L24.25,14L24.25,-14ZM24.25,14L48.5,28L48.5,56L24.25,70L0,56L0,28ZM0,56L24.25,70L24.25,98L0,112L-24.25,98L-24.25,70ZM48.5,56L72.75,70L72.75,98L48.5,112L24.25,98L24.25,70Z'/%3E%3C/svg%3E")}
+:root:has([data-tk="light"]){--bg:#fbe3ea;--page:linear-gradient(180deg,#fae5bc 0%,#fbdde3 20%,#f8d3e0 60%,#efd3ec 100%);--ink:#091533;--ink-2:#2f3a73;--ink-3:#4b4fa1;--line:rgba(9,21,51,.14);--surface:rgba(236,134,169,.16);--surface-solid:#f8d2df;--surface-line:rgba(123,83,158,.32);--cat-on:#fdeaf0;--chip:rgba(123,83,158,.14);--accent:#d73878;--accent-ink:#b02a66;--live-ink:#7c2e3b;--btn-fill:#de568c;--btn-ink:#091533;--btn-glow:rgba(215,56,120,.4);--btn-ring:0 0 0 1.5px #091533;--btn-hi1:#f6b6cd;--btn-hi2:#fad553;--nav-bg:rgba(251,227,234,.8);--field:rgba(253,240,244,.75);--hl:linear-gradient(90deg,#d73878,#7b539e);--hero-glow:radial-gradient(ellipse 75% 34% at 50% 62%,rgba(255,250,232,.85),rgba(255,250,232,0) 72%),radial-gradient(ellipse 55% 26% at 50% 63%,rgba(249,124,101,.2),rgba(249,124,101,0) 72%),radial-gradient(ellipse 50% 30% at 85% 0%,rgba(232,156,215,.45),transparent 70%);--hand-1:#9577b6;--hand-2:#b876b0;--hand-3:#7b5690;--band:linear-gradient(180deg,rgba(236,134,169,0),rgba(236,134,169,.26) 35%,rgba(232,156,215,.22));--hex-op:.3}
+/* Maqueta de Claude (D-029). Tokens, encabezado, botón y tarjeta encendida copiados de A2. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--page);background-attachment:fixed;color:var(--ink);font-family:'Bricolage Grotesque',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:hover{color:var(--accent-ink)}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.hexside{position:fixed;top:0;bottom:0;width:clamp(40px,9vw,190px);pointer-events:none;z-index:0;background-image:var(--hex-tile);background-size:72.75px 126px;opacity:var(--hex-op)}
+.hexside.l{left:0;-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent)}
+.hexside.r{right:0;-webkit-mask-image:linear-gradient(270deg,#000,transparent);mask-image:linear-gradient(270deg,#000,transparent)}
+main,header,footer{position:relative;z-index:1}
+
+/* Encabezado: una sola línea; en celular se esconden los enlaces (el problema de la v3) */
+header{position:sticky;top:0;z-index:60;background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:22px;height:64px;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:.04em}
+.brand svg{width:26px;height:28px}
+.links{display:flex;gap:20px;font-weight:600;font-size:15px;color:var(--ink-2)}
+.nav .sp{flex:1}
+.icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+@media (max-width:860px){.links{display:none}}
+/* Celular: las ligas van en un menú de hamburguesa (humano, 2026-12-01) */
+.burger{display:none;font-size:18px}
+.links .mz{display:none}
+@media (max-width:860px){.burger{display:grid}
+  .links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px 20px 14px;background:var(--surface-solid);border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.28);font-size:17px}
+  .links.open a{padding:13px 0;color:var(--ink)}.links.open a+a{border-top:1px dashed var(--line)}
+  #tk[data-tk="light"] .links.open{padding-top:20px}
+  .links.open .mz{display:block;padding:10px 0 4px;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--ink-3)}}
+
+
+/* Botón de la v3 (Boton.dc.html), como clase */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:16px;border:2px solid transparent;background:linear-gradient(var(--btn-fill),var(--btn-fill)) padding-box,linear-gradient(120deg,#fad553 0%,#ec86a9 35%,#9577b6 68%,#8898d9 100%) border-box;box-shadow:var(--btn-ring),0 0 18px var(--btn-glow);color:var(--btn-ink);font:700 16px/1 'Bricolage Grotesque',sans-serif;white-space:nowrap;cursor:pointer;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--btn-ring),0 0 32px var(--btn-glow);color:var(--btn-ink)}
+.btn::before{content:"";position:absolute;left:5%;top:8%;width:30%;height:42%;border-radius:45% 60% 55% 40%;background:radial-gradient(ellipse at 30% 30%,var(--btn-hi1),transparent 72%);filter:blur(1px);pointer-events:none}
+.btn::after{content:"";position:absolute;left:9%;right:9%;bottom:7%;height:16%;border-radius:999px;background:linear-gradient(90deg,transparent,var(--btn-hi2) 18%,var(--btn-hi2) 82%,transparent);opacity:.75;filter:blur(1.5px);pointer-events:none}
+.btn span{position:relative}
+.btn.lg{padding:18px 28px;font-size:18px;border-radius:18px}
+.btn.block{display:flex;width:100%}
+.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.ghost{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:14px;border:1.5px solid var(--surface-line);color:var(--ink);font-weight:600;background:transparent;cursor:pointer}
+.ghost:hover{border-color:var(--accent-ink)}
+
+.demo{position:relative;margin:14px auto 0;width:max-content;z-index:5;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px);padding:8px;border-radius:14px;background:rgba(9,21,51,.92);border:1px dashed #8898d9;color:#fdf3e4;font:600 11px/1 'JetBrains Mono',monospace}
+.demo button{font:inherit;padding:7px 9px;border-radius:8px;border:1px solid rgba(136,152,217,.4);background:transparent;color:inherit;cursor:pointer}
+.demo button.on{background:#de568c;border-color:#de568c}
+/* Tarjeta encendida (humano, 2026-11-20): el borde degradado y el brillo del botón, en la tarjeta donde pasa la acción. */
+:root{--card-edge:linear-gradient(130deg,rgba(250,213,83,.8),rgba(236,134,169,.6) 32%,rgba(149,119,182,.45) 62%,rgba(136,152,217,.35));--card-glow:0 20px 60px rgba(0,0,0,.3),0 0 34px rgba(222,86,140,.22),0 0 110px rgba(123,83,158,.34)}
+:root:has([data-tk="light"]){--card-edge:linear-gradient(130deg,#fad553,#ec86a9 32%,#9577b6 62%,#8898d9);--card-glow:0 18px 50px rgba(123,83,158,.2),0 0 40px rgba(255,250,232,.95),0 0 100px rgba(236,134,169,.35)}
+.lit{border:1.5px solid transparent!important;background:linear-gradient(var(--surface-solid),var(--surface-solid)) padding-box,var(--card-edge) border-box!important;box-shadow:var(--card-glow)!important}
+.lobby{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start;padding:24px 0 70px;max-width:1080px;margin:0 auto}
+.card{padding:28px;border-radius:24px;background:var(--surface-solid);border:1px solid var(--surface-line);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.ticket{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--surface-line);margin-bottom:6px}
+.ticket .mono{font-size:12px;color:var(--accent-ink)}
+.ticket b{display:block;font-size:15px}
+.ticket small{color:var(--ink-3);font-size:13px}
+.ticket .tk{flex:none;font-size:22px}
+.lobby.solo{grid-template-columns:minmax(0,600px);justify-content:center}
+.scene{position:relative;height:230px;display:grid;place-items:end center;isolation:isolate}
+.scene::before{content:"";position:absolute;left:12%;right:12%;bottom:0;height:70px;border-radius:50%;background:var(--floor-tile),radial-gradient(ellipse at center,rgba(236,134,169,.28),transparent 70%);background-size:48.5px 84px,auto;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 72%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 72%)}
+.scene::after{content:"";position:absolute;left:-10%;right:-10%;top:0;bottom:-20px;background:radial-gradient(ellipse 50% 48% at 50% 72%,rgba(222,86,140,.3),transparent 70%);z-index:-1}
+.scene img{position:relative;image-rendering:pixelated;margin-bottom:22px}
+.state{text-align:center}
+h1{font-size:clamp(26px,3.6vw,38px);line-height:1.04;letter-spacing:-.03em;font-weight:800;margin:6px 0 8px}
+.sub{color:var(--ink-2);font-size:15px;line-height:1.5;margin:0 auto 18px;max-width:460px}
+.sub b{color:var(--ink)}
+.clock{display:inline-flex;flex-direction:column;align-items:center;gap:4px;margin:0 0 20px;padding:12px 26px;border-radius:18px;background:var(--surface);border:1px solid var(--surface-line)}
+.clock .mono{font-size:12px;color:var(--ink-3)}
+.clock b{font:700 clamp(34px,5vw,46px)/1 'JetBrains Mono',monospace;letter-spacing:.02em;background:var(--hl);-webkit-background-clip:text;background-clip:text;color:transparent}
+.clock.late b{background:none;color:var(--live-ink)}
+.timeline{display:flex;justify-content:space-between;gap:6px;margin:4px 0 22px;padding:0;list-style:none}
+.timeline li{flex:1;text-align:center;font-size:12px;color:var(--ink-3);line-height:1.35;position:relative;padding-top:16px}
+.timeline li::before{content:"";position:absolute;top:0;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;border:2px solid var(--surface-line);background:var(--surface-solid)}
+.timeline li::after{content:"";position:absolute;top:5px;left:calc(50% + 8px);right:calc(-50% + 8px);height:2px;background:var(--line)}
+.timeline li:last-child::after{display:none}
+.timeline li b{display:block;font:700 12px 'JetBrains Mono',monospace;color:var(--ink-2)}
+.timeline li.ok::before{background:var(--accent-ink);border-color:var(--accent-ink)}
+.timeline li.now{color:var(--ink)}.timeline li.now::before{background:var(--live-ink);border-color:var(--live-ink);box-shadow:0 0 10px var(--live-ink)}
+.actions{display:flex;flex-direction:column;gap:10px}
+.actions .ghost{justify-content:center}
+.fine{font-size:12.5px;color:var(--ink-3);margin:12px 0 0;text-align:center;line-height:1.5}
+/* El lado derecho: el micrófono, el permiso de no hablar y tu avatar */
+.side{display:flex;flex-direction:column;gap:14px}
+.box{padding:20px;border-radius:20px;background:var(--surface);border:1px solid var(--surface-line)}
+.box h2{font-size:18px;letter-spacing:-.01em;margin:0 0 6px}
+.box p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.5}
+.box p b{color:var(--ink)}
+.mic{display:flex;gap:12px;align-items:center;margin-top:14px}
+.meter{flex:1;display:flex;gap:3px;align-items:flex-end;height:30px}
+.meter i{flex:1;height:18%;border-radius:3px;background:var(--line);transition:height .08s}
+.meter.on i{background:var(--hl)}
+.mic .ghost{padding:10px 14px;font-size:14px}
+.heard{margin-top:10px;font-size:13.5px;font-weight:700;color:var(--live-ink)}
+.quiet{display:flex;gap:14px;align-items:center}
+.quiet img{flex:none;width:126px;height:75px;image-rendering:pixelated}
+.me{display:flex;gap:14px;align-items:center}
+.me img{flex:none;width:38px;height:48px;image-rendering:pixelated}
+.me .link{color:var(--accent-ink);font-weight:700;font-size:14px;white-space:nowrap}
+.me div{flex:1}
+[hidden]{display:none!important}
+@media (max-width:860px){.lobby{grid-template-columns:1fr;padding-top:10px}.scene{height:170px}}
+@media (max-width:520px){.wrap{padding:0 16px}.card{padding:22px}.quiet img{width:84px;height:50px}.timeline li{font-size:12px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Revisión técnica del 2026-12-14 (D-082). Medida en 360, 390, 768, 1024 y 1280 px, en los dos temas y en cada estado. */
+/* Los controles del sistema (calendario, reloj, listas, casillas) siguen el tema: en oscuro, sus íconos casi no se veían. */
+:root{color-scheme:dark}
+:root:has([data-tk="light"]){color-scheme:light}
+/* Un <button> no hereda la letra de la página: los botones secundarios salían con la letra del sistema. */
+button{font-family:inherit}
+/* Quien navega con teclado ve dónde está parado (los campos de texto ya tienen su propio aviso). */
+:focus-visible:not(.in){outline:2px solid var(--live-ink,currentColor);outline-offset:3px}
+/* El encabezado no aplasta sus botones cuando falta espacio. */
+.icon-btn{flex:none}
+/* Celular: el botón grande parte su texto en dos renglones en vez de empujar la tarjeta fuera de la pantalla o recortarse. */
+@media (max-width:520px){.btn.lg{white-space:normal;text-align:center;line-height:1.15;text-wrap:balance}}
+/* El brillo de la escena se salía de la pantalla en celular y tableta (se recorta donde ya es transparente). */
+.scene{overflow-x:clip}
+</style>
+</head>
+<body>
+<div id="tk" data-tk="dark">
+<div class="hexside l"></div><div class="hexside r"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><svg viewBox="0 0 26 28"><defs><linearGradient id="tkg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fad553"/><stop offset=".5" stop-color="#ec86a9"/><stop offset="1" stop-color="#8777cf"/></linearGradient></defs><path d="M13 1.8 L24 8 L24 20 L13 26.2 L2 20 L2 8 Z" fill="none" stroke="url(#tkg1)" stroke-width="3" stroke-linejoin="round"/><path d="M13 9.2 L18 12 L18 16.8 L13 19.6 L8 16.8 L8 12 Z" fill="#de568c"/></svg>TOKADA</a>
+    <nav class="links"><a href="#">En vivo</a><a href="#">Próximos eventos</a><a href="#">Cómo funciona</a><a href="#">Para artistas</a></nav>
+    <span class="sp"></span>
+    <button class="icon-btn burger" aria-label="Menú" aria-expanded="false" onclick="const n=this.closest('.nav').querySelector('.links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'));this.textContent=n.classList.contains('open')?'✕':'☰'">☰</button>
+    <button class="icon-btn" id="mode" aria-label="Cambiar a modo claro">☾</button>
+  </div>
+</header>
+<!-- Control de la maqueta (no es parte del diseño) -->
+<div class="demo" role="group" aria-label="Control de la maqueta">
+  <span>MAQUETA ▸</span>
+  <button data-s="temprano">19:12 · temprano</button>
+  <button data-s="sonido">19:44 · probando sonido</button>
+  <button data-s="puertas">19:53 · puertas</button>
+  <button data-s="tarde">20:02 · viene tarde</button>
+  <button data-s="cancelado">20:05 · cancelado</button>
+  <button id="noAv">Sin avatar</button>
+</div>
+
+<!-- A6 Espera (lobby): D-031, D-040, D-045, D-057; R-023 (las llamadas). Un show anunciado a las 20:00. -->
+<main class="wrap">
+  <div class="lobby">
+    <section class="card lit state" aria-live="polite">
+      <div class="ticket"><span class="tk">🎟️</span><div style="text-align:left"><span class="mono">Tu boleto</span><b>Lunar Drive — Disco nuevo en vivo</b><small>Hoy a las 20:00 · dura unas 2 h</small></div></div>
+      <div class="scene"><img src="sprites/todavia-1.png" alt="" id="hero"></div>
+      <h1 id="h"></h1>
+      <p class="sub" id="sub"></p>
+      <div class="clock" id="clock"><span class="mono" id="clockL"></span><b id="clockN">00:00</b></div>
+      <ol class="timeline" id="tl">
+        <li><b>19:40</b>prueba de sonido</li>
+        <li><b>19:50</b>se abren las puertas</li>
+        <li><b>20:00</b>empieza el show</li>
+      </ol>
+      <div class="actions">
+        <a class="btn lg block" href="#" id="go"><span id="goTxt"></span></a>
+        <a class="ghost" href="#" id="alt" hidden></a>
+      </div>
+      <p class="fine" id="fine"></p>
+    </section>
+
+    <aside class="side" id="side">
+      <div class="box">
+        <h2>Prueba tu micrófono</h2>
+        <p>Así llegas con todo listo. En la sala <b>entras con el micrófono apagado</b> y lo prendes cuando quieras.</p>
+        <div class="mic"><div class="meter" id="meter"></div><button class="ghost" id="micBtn">🎙️ Probar</button></div>
+        <p class="heard" id="heard" hidden>¡Te escuchamos bien! Ya lo puedes apagar.</p>
+      </div>
+      <!-- Pedido del humano (2026-11-17), para la gente menos social o más grande, invitando a animarse (2026-11-27); dibujo del humano -->
+      <div class="box quiet">
+        <img src="sprites/callado-1.png" alt="Alguien sentado tranquilo junto a un estanque" id="quiet">
+        <div><h2>¿Hablar? Tú decides</h2><p>Si sólo quieres sentarte a disfrutar del show, está perfecto. Pero si te animas a saludar a alguien… aquí todos vinieron por lo mismo que tú. 🙂</p></div>
+      </div>
+      <div class="box me" id="meBox">
+        <img src="sprites/avatar-muestra.png" alt="Tu avatar">
+        <div><h2 style="font-size:16px;margin:0">Así entras a la sala</h2><p id="meTxt">Con el avatar que armaste.</p></div>
+        <a class="link" href="a5-tu-avatar.html?s=perfil" id="meLink">Cambiar</a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+</div>
+
+<script>
+// A6 la espera. La línea de tiempo es R-023: 19:40 el artista prueba sonido, 19:50 se abren las puertas,
+// 20:00 empieza, y hasta las 20:05 de tolerancia; si no llega, se cancela solo y se devuelve el dinero.
+const $ = id => document.getElementById(id);
+const SCALE = 5;
+// Cada estado: el dibujo (del humano), los textos, el reloj y en qué punto de la línea de tiempo va.
+const ST = {
+  temprano: { spr: 'todavia', n: 5, ms: 340, h: 'El artista todavía no empieza', sub: 'Faltan unos minutos. Mientras, prueba tu micrófono: en la sala entras con él apagado.', cl: 'El show empieza en', sec: 48 * 60, tl: 0, go: 'Las puertas se abren a las 19:50', on: false, fine: 'Puedes cerrar esta página: te avisamos cuando se abran las puertas.' },
+  sonido: { spr: 'probando', n: 2, ms: 450, h: 'El artista está probando sonido', sub: 'Ya llegó y está afinando. En unos minutos se abren las puertas.', cl: 'El show empieza en', sec: 16 * 60, tl: 1, go: 'Las puertas se abren a las 19:50', on: false, fine: 'Te avisamos cuando se abran las puertas.' },
+  puertas: { spr: 'bailando', n: 4, ms: 170, h: '¡Ya abrieron las puertas!', sub: 'Entra, busca tu lugar y saluda a quien quieras, o no: tú decides.', cl: 'El show empieza en', sec: 7 * 60, tl: 2, go: 'Entrar a la sala →', on: true, fine: '' },
+  tarde: { spr: 'tranquilo', n: 2, ms: 500, h: 'El artista viene un poquito tarde', sub: '<b>No desesperes:</b> tiene 5 minutos de tolerancia. Si no llega, el show se cancela solo y <b>te devolvemos tu dinero completo</b>.', cl: 'Tolerancia', sec: 3 * 60, tl: 3, go: 'Esperar dentro de la sala →', on: true, fine: 'Mientras, la sala ya está abierta.', late: true },
+  cancelado: { spr: 'cancelado', n: 2, ms: 500, h: 'El show se canceló', sub: 'El artista no llegó. <b>Te devolvemos tu dinero completo</b> a la misma tarjeta y te avisamos por correo. Lo sentimos mucho.', cl: '', sec: 0, tl: 4, go: 'Ver otros shows →', on: true, fine: '', alt: 'Seguir a Lunar Drive' }
+};
+let S = 'temprano', left = 0, frame = 0, noAvatar = false;
+for (let i = 0; i < 18; i++) $('meter').append(document.createElement('i'));
+
+function setSprite(src) { const img = $('hero'); img.onload = () => { img.style.width = img.naturalWidth * SCALE + 'px'; img.style.height = img.naturalHeight * SCALE + 'px'; }; img.src = src; }
+const mmss = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+function render() {
+  const t = ST[S]; left = t.sec; frame = 0;
+  setSprite('sprites/' + t.spr + '-1.png');
+  $('h').textContent = t.h; $('sub').innerHTML = t.sub;
+  $('clock').hidden = !t.cl; $('clockL').textContent = t.cl; $('clockN').textContent = mmss(left); $('clock').classList.toggle('late', !!t.late);
+  $('tl').hidden = S === 'cancelado';
+  [...$('tl').children].forEach((li, i) => li.className = i < t.tl - 1 || (t.tl === 3 && i < 3) ? 'ok' : i === t.tl - 1 ? 'now' : '');
+  $('goTxt').textContent = t.go; $('go').setAttribute('aria-disabled', !t.on);
+  $('alt').hidden = !t.alt; $('alt').textContent = t.alt || '';
+  $('fine').textContent = t.fine; $('fine').hidden = !t.fine;
+  $('side').hidden = S === 'cancelado'; document.querySelector('.lobby').classList.toggle('solo', S === 'cancelado');
+  // D-031: si nunca armó su avatar, antes de entrar se le ofrece una vez, y se puede saltar.
+  $('meTxt').textContent = noAvatar ? 'Todavía no armas tu avatar: entras con uno al azar. Armarlo toma un minuto.' : 'Con el avatar que armaste.';
+  $('meLink').textContent = noAvatar ? 'Armarlo' : 'Cambiar'; $('meLink').href = noAvatar ? 'a5-tu-avatar.html' : 'a5-tu-avatar.html?s=perfil';
+  $('noAv').classList.toggle('on', noAvatar);
+  document.querySelectorAll('.demo button[data-s]').forEach(b => b.classList.toggle('on', b.dataset.s === S));
+}
+document.querySelectorAll('.demo button[data-s]').forEach(b => b.onclick = () => { S = b.dataset.s; render(); });
+$('noAv').onclick = () => { noAvatar = !noAvatar; render(); };
+$('go').onclick = e => { e.preventDefault(); };
+// La prueba del micrófono, de mentiras en la maqueta: en la app real, el nivel lo da el navegador.
+let micT = null;
+$('micBtn').onclick = () => {
+  const m = $('meter'); if (micT) { clearInterval(micT); micT = null; m.classList.remove('on'); [...m.children].forEach(i => i.style.height = '18%'); $('micBtn').textContent = '🎙️ Probar'; return; }
+  m.classList.add('on'); $('micBtn').textContent = 'Apagar'; let k = 0;
+  micT = setInterval(() => { k++; [...m.children].forEach((i, j) => i.style.height = (18 + Math.abs(Math.sin(k * .35 + j * .7)) * 70 * Math.random() + 10) + '%'); if (k === 14) $('heard').hidden = false; }, 90);
+};
+$('mode').onclick = () => { const t = $('tk'), l = t.dataset.tk === 'dark'; t.dataset.tk = l ? 'light' : 'dark'; $('mode').textContent = l ? '☀' : '☾'; };
+const q = new URLSearchParams(location.search); if (q.get('s')) S = q.get('s'); if (q.get('sinavatar')) noAvatar = true; if (q.get('mode') === 'light') { $('tk').dataset.tk = 'light'; $('mode').textContent = '☀'; }
+render();
+// El reloj baja de verdad; los dibujos se mueven cuadro a cuadro.
+setInterval(() => { if (left > 0) { left--; $('clockN').textContent = mmss(left); } }, 1000);
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let last = 0, q2 = 0;
+  const loop = ts => { const t = ST[S]; if (ts - last > t.ms) { last = ts; frame = (frame + 1) % t.n; $('hero').src = 'sprites/' + t.spr + '-' + (frame + 1) + '.png'; } requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+  setInterval(() => { q2 = (q2 + 1) % 4; $('quiet').src = 'sprites/callado-' + (q2 + 1) + '.png'; }, 450);
+}
+
+</script>
+</body>
+</html>

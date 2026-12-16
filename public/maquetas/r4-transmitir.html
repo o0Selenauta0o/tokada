@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokada — R4 Transmitir (maqueta)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#091533;--page:linear-gradient(180deg,#091533 0%,#110f33 24%,#170f33 50%,#120c2c 76%,#0b0820 100%);--ink:#fdf3e4;--ink-2:#c9c6ee;--ink-3:#9a9bd6;--line:rgba(136,152,217,.22);--surface:rgba(98,95,180,.16);--surface-solid:#142055;--surface-line:rgba(136,152,217,.3);--cat-on:#1d2763;--chip:rgba(98,95,180,.28);--accent:#de568c;--accent-ink:#ec86a9;--live-ink:#fad553;--btn-fill:#091533;--btn-ink:#fdf3e4;--btn-glow:rgba(236,134,169,.45);--btn-ring:0 0 0 0 transparent;--btn-hi1:#7764ac;--btn-hi2:#de568c;--nav-bg:rgba(12,11,38,.74);--field:rgba(9,21,51,.55);--hl:linear-gradient(90deg,#fad553,#f97c65 45%,#ec86a9);--hero-glow:radial-gradient(ellipse 75% 34% at 50% 62%,rgba(222,86,140,.4),transparent 72%),radial-gradient(ellipse 40% 20% at 50% 63%,rgba(250,213,83,.3),transparent 72%),radial-gradient(ellipse 62% 32% at 50% 64%,rgba(123,83,158,.34),transparent 76%),radial-gradient(ellipse 55% 30% at 12% 0%,rgba(87,38,92,.45),transparent 70%),radial-gradient(ellipse 45% 26% at 92% 8%,rgba(26,16,51,.9),transparent 70%);--hand-1:#0b2b5e;--hand-2:#2a2468;--hand-3:#1f418b;--band:linear-gradient(180deg,rgba(87,38,92,0),rgba(87,38,92,.38) 30%,rgba(98,95,180,.2));--hex-op:.22;--hex-tile:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48.5' height='84' viewBox='0 0 48.5 84'%3E%3Cpath fill='none' stroke='%23ec86a9' stroke-width='1' d='M0,-28L24.25,-14L24.25,14L0,28L-24.25,14L-24.25,-14ZM48.5,-28L72.75,-14L72.75,14L48.5,28L24.25,14L24.25,-14ZM24.25,14L48.5,28L48.5,56L24.25,70L0,56L0,28ZM0,56L24.25,70L24.25,98L0,112L-24.25,98L-24.25,70ZM48.5,56L72.75,70L72.75,98L48.5,112L24.25,98L24.25,70Z'/%3E%3C/svg%3E");--floor-tile:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48.5' height='84' viewBox='0 0 48.5 84'%3E%3Cpath fill='none' stroke='%238898d9' stroke-opacity='.38' stroke-width='1.2' d='M0,-28L24.25,-14L24.25,14L0,28L-24.25,14L-24.25,-14ZM48.5,-28L72.75,-14L72.75,14L48.5,28L24.25,14L24.25,-14ZM24.25,14L48.5,28L48.5,56L24.25,70L0,56L0,28ZM0,56L24.25,70L24.25,98L0,112L-24.25,98L-24.25,70ZM48.5,56L72.75,70L72.75,98L48.5,112L24.25,98L24.25,70Z'/%3E%3C/svg%3E")}
+:root:has([data-tk="light"]){--bg:#fbe3ea;--page:linear-gradient(180deg,#fae5bc 0%,#fbdde3 20%,#f8d3e0 60%,#efd3ec 100%);--ink:#091533;--ink-2:#2f3a73;--ink-3:#4b4fa1;--line:rgba(9,21,51,.14);--surface:rgba(236,134,169,.16);--surface-solid:#f8d2df;--surface-line:rgba(123,83,158,.32);--cat-on:#fdeaf0;--chip:rgba(123,83,158,.14);--accent:#d73878;--accent-ink:#b02a66;--live-ink:#7c2e3b;--btn-fill:#de568c;--btn-ink:#091533;--btn-glow:rgba(215,56,120,.4);--btn-ring:0 0 0 1.5px #091533;--btn-hi1:#f6b6cd;--btn-hi2:#fad553;--nav-bg:rgba(251,227,234,.8);--field:rgba(253,240,244,.75);--hl:linear-gradient(90deg,#d73878,#7b539e);--hero-glow:radial-gradient(ellipse 75% 34% at 50% 62%,rgba(255,250,232,.85),rgba(255,250,232,0) 72%),radial-gradient(ellipse 55% 26% at 50% 63%,rgba(249,124,101,.2),rgba(249,124,101,0) 72%),radial-gradient(ellipse 50% 30% at 85% 0%,rgba(232,156,215,.45),transparent 70%);--hand-1:#9577b6;--hand-2:#b876b0;--hand-3:#7b5690;--band:linear-gradient(180deg,rgba(236,134,169,0),rgba(236,134,169,.26) 35%,rgba(232,156,215,.22));--hex-op:.3}
+/* Paleta «Vino» (humano, 2026-11-20; elegida el 2026-11-21, D-053): el telón de terciopelo y el dorado del teatro,
+   sólo en modo oscuro. En claro, el artista ve la misma paleta que el público. Lo de la marca no cambia. */
+:root:has(#tk[data-pal="vino"][data-tk="dark"]){--bg:#1a0812;--page:linear-gradient(180deg,#1f0915 0%,#280b1c 28%,#2c0c20 55%,#1e0815 80%,#130510 100%);--ink:#fdf1e8;--ink-2:#ecc9d4;--ink-3:#c99aae;--line:rgba(236,160,185,.18);--surface:rgba(160,46,92,.14);--surface-solid:#3a1029;--surface-line:rgba(236,160,185,.28);--chip:rgba(160,46,92,.26);--accent-ink:#f293b5;--btn-fill:#1a0812;--btn-hi1:#8c3f6c;--nav-bg:rgba(26,8,18,.78);--field:rgba(26,8,18,.5);--hex-op:.16;--hex-tile:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48.5' height='84' viewBox='0 0 48.5 84'%3E%3Cpath fill='none' stroke='%23fad553' stroke-width='1' d='M0,-28L24.25,-14L24.25,14L0,28L-24.25,14L-24.25,-14ZM48.5,-28L72.75,-14L72.75,14L48.5,28L24.25,14L24.25,-14ZM24.25,14L48.5,28L48.5,56L24.25,70L0,56L0,28ZM0,56L24.25,70L24.25,98L0,112L-24.25,98L-24.25,70ZM48.5,56L72.75,70L72.75,98L48.5,112L24.25,98L24.25,70Z'/%3E%3C/svg%3E");
+  --curtain-1:#6e1838;--curtain-2:#3d0b1f;--curtain-hi:rgba(242,147,181,.35);--spot:radial-gradient(ellipse 38% 70% at 50% 0%,rgba(250,213,83,.26),transparent 70%),radial-gradient(ellipse 70% 60% at 50% 100%,rgba(222,86,140,.22),transparent 70%);--card-edge:linear-gradient(130deg,rgba(250,213,83,.85),rgba(242,147,181,.55) 40%,rgba(158,31,79,.6));--card-glow:0 20px 60px rgba(0,0,0,.35),0 0 34px rgba(250,213,83,.14),0 0 110px rgba(158,31,79,.38);--lock:repeating-linear-gradient(135deg,rgba(236,160,185,.22) 0 6px,transparent 6px 12px)}
+/* Maqueta de Claude (D-029). Tokens, encabezado, botón, tarjeta encendida y campos copiados de R3 (que los tomó de R1); la paleta vino, de R0 (D-053). */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--page);background-attachment:fixed;color:var(--ink);font-family:'Bricolage Grotesque',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:hover{color:var(--accent-ink)}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.hexside{position:fixed;top:0;bottom:0;width:clamp(40px,9vw,190px);pointer-events:none;z-index:0;background-image:var(--hex-tile);background-size:72.75px 126px;opacity:var(--hex-op)}
+.hexside.l{left:0;-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent)}
+.hexside.r{right:0;-webkit-mask-image:linear-gradient(270deg,#000,transparent);mask-image:linear-gradient(270deg,#000,transparent)}
+main,header,footer{position:relative;z-index:1}
+
+/* Encabezado: una sola línea; en celular se esconden los enlaces (el problema de la v3) */
+header{position:sticky;top:0;z-index:60;background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:22px;height:64px;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:.04em}
+.brand svg{width:26px;height:28px}
+.links{display:flex;gap:20px;font-weight:600;font-size:15px;color:var(--ink-2)}
+.nav .sp{flex:1}
+.icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+@media (max-width:860px){.links{display:none}}
+/* Celular: las ligas van en un menú de hamburguesa (humano, 2026-12-01) */
+.burger{display:none;font-size:18px}
+.links .mz{display:none}
+@media (max-width:860px){.burger{display:grid}
+  .links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px 20px 14px;background:var(--surface-solid);border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.28);font-size:17px}
+  .links.open a{padding:13px 0;color:var(--ink)}.links.open a+a{border-top:1px dashed var(--line)}
+  #tk[data-tk="light"] .links.open{padding-top:20px}
+  .links.open .mz{display:block;padding:10px 0 4px;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--ink-3)}}
+
+
+/* Botón de la v3 (Boton.dc.html), como clase */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:16px;border:2px solid transparent;background:linear-gradient(var(--btn-fill),var(--btn-fill)) padding-box,linear-gradient(120deg,#fad553 0%,#ec86a9 35%,#9577b6 68%,#8898d9 100%) border-box;box-shadow:var(--btn-ring),0 0 18px var(--btn-glow);color:var(--btn-ink);font:700 16px/1 'Bricolage Grotesque',sans-serif;white-space:nowrap;cursor:pointer;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--btn-ring),0 0 32px var(--btn-glow);color:var(--btn-ink)}
+.btn::before{content:"";position:absolute;left:5%;top:8%;width:30%;height:42%;border-radius:45% 60% 55% 40%;background:radial-gradient(ellipse at 30% 30%,var(--btn-hi1),transparent 72%);filter:blur(1px);pointer-events:none}
+.btn::after{content:"";position:absolute;left:9%;right:9%;bottom:7%;height:16%;border-radius:999px;background:linear-gradient(90deg,transparent,var(--btn-hi2) 18%,var(--btn-hi2) 82%,transparent);opacity:.75;filter:blur(1.5px);pointer-events:none}
+.btn span{position:relative}
+.btn.lg{padding:18px 28px;font-size:18px;border-radius:18px}
+.btn.block{display:flex;width:100%}
+.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.ghost{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:14px;border:1.5px solid var(--surface-line);color:var(--ink);font-weight:600;background:transparent;cursor:pointer}
+.ghost:hover{border-color:var(--accent-ink)}
+
+.demo{position:relative;margin:14px auto 0;width:max-content;z-index:5;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px);padding:8px;border-radius:14px;background:rgba(9,21,51,.92);border:1px dashed #8898d9;color:#fdf3e4;font:600 11px/1 'JetBrains Mono',monospace}
+.demo button{font:inherit;padding:7px 9px;border-radius:8px;border:1px solid rgba(136,152,217,.4);background:transparent;color:inherit;cursor:pointer}
+.demo button.on{background:#de568c;border-color:#de568c}
+/* Tarjeta encendida (humano, 2026-11-20): el borde degradado y el brillo del botón, en la tarjeta donde pasa la acción. */
+:root{--card-edge:linear-gradient(130deg,rgba(250,213,83,.8),rgba(236,134,169,.6) 32%,rgba(149,119,182,.45) 62%,rgba(136,152,217,.35));--card-glow:0 20px 60px rgba(0,0,0,.3),0 0 34px rgba(222,86,140,.22),0 0 110px rgba(123,83,158,.34)}
+:root:has([data-tk="light"]){--card-edge:linear-gradient(130deg,#fad553,#ec86a9 32%,#9577b6 62%,#8898d9);--card-glow:0 18px 50px rgba(123,83,158,.2),0 0 40px rgba(255,250,232,.95),0 0 100px rgba(236,134,169,.35)}
+.lit{border:1.5px solid transparent!important;background:linear-gradient(var(--surface-solid),var(--surface-solid)) padding-box,var(--card-edge) border-box!important;box-shadow:var(--card-glow)!important}
+.kicker{font-size:12px;color:var(--accent-ink);margin:0 0 8px;display:block}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:0 0 8px}
+.sub{color:var(--ink-2);font-size:15px;line-height:1.5;margin:0 0 22px}
+.sub b{color:var(--ink)}
+label{display:block;font-size:13px;font-weight:700;margin:0 0 6px}
+.in{width:100%;height:52px;border-radius:14px;border:1.5px solid var(--surface-line);background:var(--field);color:var(--ink);font:500 16px 'Bricolage Grotesque',sans-serif;padding:0 16px;outline:none}
+.in:focus{border-color:var(--accent-ink);box-shadow:0 0 0 3px var(--btn-glow)}
+.hint{font-size:13px;color:var(--ink-3);margin:8px 0 18px;line-height:1.45}
+.link{color:var(--accent-ink);font-weight:600}
+.field{margin-bottom:18px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--ink-2);margin:0 0 12px;cursor:pointer;font-weight:500}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:#de568c;flex:none}
+.check b{color:var(--ink)}
+.rules{list-style:none;margin:0 0 18px;padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--surface-line)}
+.rules li{display:flex;gap:10px;padding:5px 0;font-size:14px;line-height:1.45;color:var(--ink-2)}
+.rules li b{color:var(--ink)}
+/* Lo que no se puede olvidar, subrayado en rojo (humano, 2026-11-27) */
+:root{--must:#ff5c72}:root:has(#tk[data-tk="light"]){--must:#c8102e}
+.must{text-decoration:underline;text-decoration-color:var(--must);text-decoration-thickness:2.5px;text-underline-offset:4px}
+.must-b{color:var(--must)!important}
+.rules li::before{content:"";flex:none;width:10px;height:11px;margin-top:5px;background:var(--hl);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.fine{font-size:12.5px;color:var(--ink-3);margin:14px 0 0;text-align:center;line-height:1.5}
+.stripe{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--surface-line);margin-bottom:12px}
+.stripe .ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--chip);font-size:20px}
+.stripe b{display:block;font-size:15px;margin-bottom:3px}
+.stripe p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.45}
+.status{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;margin:0 0 18px;border:1.5px solid var(--surface-line);background:var(--surface)}
+.status .dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--live-ink);box-shadow:0 0 12px var(--live-ink);animation:pulse 1.6s ease-in-out infinite}
+.status.warn{border-color:var(--accent-ink)}.status.warn .dot{background:var(--accent-ink);box-shadow:0 0 12px var(--accent-ink)}
+.status b{display:block;font-size:15px}.status small b{display:inline;font-size:inherit}.status small{color:var(--ink-2);font-size:13.5px;line-height:1.45}
+@keyframes pulse{50%{opacity:.35}}
+.actions{display:flex;flex-direction:column;gap:10px}
+.actions .ghost{justify-content:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Zona del artista en modo claro (humano, 2026-11-28, D-060). En oscuro la distingue la paleta vino; en claro, que
+   es la del público, la distinguen detalles del telón de R0: la orilla que cuelga bajo el encabezado, dos franjas
+   de telón a los lados (en lugar de los hexágonos) y la tarjeta con borde morado. Se copia igual a cada pantalla R. */
+.zone{font:600 12px/1 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--zone-ink,#fad553);border:1px solid currentColor;border-radius:999px;padding:5px 9px;margin-left:-8px}
+#tk[data-tk="light"]{--zone-ink:#8c5a9e;--card-edge:linear-gradient(130deg,#fad553,#b876b0 34%,#8c5a9e 66%,#ec86a9)}
+#tk[data-tk="light"] .zone{background:rgba(184,118,176,.14)}
+#tk[data-tk="light"] header::after{content:"";position:absolute;left:0;right:0;top:100%;height:15px;pointer-events:none;
+  background:linear-gradient(#d9a441,#d9a441) 0 0/100% 2px no-repeat,
+    radial-gradient(ellipse 19px 13px at 19px 2px,rgba(255,240,246,.5) 30%,transparent 32%) 0 0/38px 15px repeat-x,
+    radial-gradient(ellipse 19px 13px at 19px 2px,#b876b0 94%,transparent 96%) 0 0/38px 15px repeat-x;
+  filter:drop-shadow(0 3px 3px rgba(123,83,158,.25))}
+#tk[data-tk="light"] .hexside{opacity:1;width:clamp(12px,2.2vw,32px);-webkit-mask-image:none;mask-image:none;
+  background:repeating-linear-gradient(90deg,#8c5a9e 0,#b876b0 9px,rgba(255,240,246,.6) 13px,#b876b0 17px,#8c5a9e 26px);
+  box-shadow:0 0 18px rgba(123,83,158,.3)}
+@media (max-width:620px){#tk[data-tk="light"] .hexside{width:7px}.zone{display:none}}
+/* R4 Transmitir. Maqueta de Claude (D-029, D-030). Lo de arriba es de R3; lo de aquí, propio. */
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;max-width:1120px;margin:0 auto;padding:26px 0 14px}
+.top h1{margin:0}
+.top .sub{margin:6px 0 0}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid currentColor}
+.chip i{width:9px;height:9px;border-radius:50%;background:currentColor;animation:pulse 1.4s ease-in-out infinite}
+.chip.test{color:#7cc8ff}.chip.doors{color:#fad553}.chip.late{color:#fad553}.chip.live{color:#fff;background:#e0344f;border-color:#e0344f}.chip.cut{color:var(--must)}.chip.sad{color:var(--ink-3)}
+#tk[data-tk="light"] .chip.test{color:#0b62c4}#tk[data-tk="light"] .chip.doors,#tk[data-tk="light"] .chip.late{color:#9a6b00}
+/* Las llamadas de R-023, como una línea de tiempo */
+.calls{max-width:1120px;margin:0 auto 18px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.calls li{list-style:none;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);color:var(--ink-3);font-size:12.5px;line-height:1.35}
+.calls li b{display:block;font:700 13px 'JetBrains Mono',monospace;color:var(--ink-2)}
+.calls li.past{opacity:.55}
+.calls li.now{background:var(--surface-solid);border:1.5px solid var(--accent-ink);color:var(--ink);box-shadow:0 0 18px var(--btn-glow)}
+.calls li.now b{color:var(--accent-ink)}
+.calls{padding:0}
+.grid{max-width:1120px;margin:0 auto;padding:0 0 80px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}
+.card{padding:22px;border-radius:22px;background:var(--surface-solid);border:1px solid var(--surface-line);box-shadow:0 16px 44px rgba(0,0,0,.2)}
+.card h2{font-size:21px;letter-spacing:-.02em;margin:0 0 6px}
+.card p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.5}
+.card p b{color:var(--ink)}
+.col{display:flex;flex-direction:column;gap:14px}
+/* Lo que el artista está mandando: su cámara. En la maqueta, el dibujo del humano sobre un escenario. */
+.screen{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:1.5px solid var(--surface-line);
+  background:radial-gradient(ellipse 40% 75% at 50% 0%,rgba(250,213,83,.28),transparent 70%),radial-gradient(ellipse 70% 50% at 50% 100%,rgba(222,86,140,.3),transparent 70%),repeating-linear-gradient(90deg,#5a1430 0 22px,#3d0b1f 22px 44px);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.screen::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(transparent,rgba(10,3,8,.75))}
+.screen img{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);image-rendering:pixelated;z-index:1;width:auto;height:62%}
+/* Apagado, con un foco naranja atrás del dibujo: el cable roto es oscuro y en el negro no se veía (humano, 2026-12-01) */
+.screen.off{background:radial-gradient(ellipse 34% 40% at 50% 53%,rgba(249,124,101,.62),rgba(222,86,90,.3) 55%,transparent 100%),repeating-linear-gradient(0deg,#1a1a1f 0 2px,#101014 2px 4px)}
+.screen.off img{filter:grayscale(.2)}
+.screen img.small{height:34%;bottom:30%}
+.screen.off.tk{background:radial-gradient(ellipse 34% 40% at 50% 53%,rgba(160,190,225,.55),rgba(110,135,170,.28) 55%,transparent 100%),repeating-linear-gradient(0deg,#1a1a1f 0 2px,#101014 2px 4px)}
+.ov{position:absolute;z-index:2;display:flex;gap:8px;align-items:center}
+.ov.tl{left:14px;top:14px}.ov.tr{right:14px;top:14px}.ov.bl{left:14px;bottom:14px;right:14px;justify-content:space-between}
+.pill{padding:6px 10px;border-radius:10px;background:rgba(10,4,10,.72);color:#fdf3e4;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.04em;backdrop-filter:blur(4px)}
+.pill.red{background:#e0344f}
+.pill .bars{display:inline-flex;gap:2px;align-items:flex-end;margin-right:6px;vertical-align:-1px}
+.pill .bars i{width:3px;background:#3ecf8e;border-radius:1px}
+.pill .bars.bad i{background:#ff5c72}
+.pill .bars i.no{background:rgba(255,255,255,.25)}
+.seen{font:600 12.5px 'Bricolage Grotesque',sans-serif;color:#fdf3e4;opacity:.92}
+/* Cámara y audio, con el medidor que se mueve */
+.dev{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.dev label{font-size:12px;color:var(--ink-3);margin-bottom:5px}
+.sel{width:100%;height:46px;border-radius:13px;border:1.5px solid var(--surface-line);background:var(--field);color:var(--ink);font:500 14.5px 'Bricolage Grotesque',sans-serif;padding:0 12px}
+.vu{display:flex;gap:3px;height:12px;margin-top:8px}
+.vu i{flex:1;border-radius:2px;background:var(--line)}
+.vu i.on{background:#3ecf8e}.vu i.on.y{background:#fad553}.vu i.on.r{background:#ff5c72}
+.dev .hint{margin:6px 0 0;font-size:12.5px}
+/* La acción del momento: una sola, grande */
+.act .clock{display:inline-block;padding:8px 14px;border-radius:14px;background:var(--field);border:1px solid var(--line);margin:0 0 12px}
+.act .clock small{display:block;font:600 12px 'JetBrains Mono',monospace;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em}
+.act .clock b{font:700 26px/1.2 'JetBrains Mono',monospace;color:var(--ink)}
+.act .clock.hot b{color:var(--must)}
+.act .btn.lg{padding:22px 26px;font-size:19px;margin-top:16px}
+.act .ghost{justify-content:center;margin-top:10px;width:100%}
+/* Inicio automático (R-037): apagado es un botón más; armado, el mismo botón es el contador, legible de lejos */
+.act .auto{gap:10px}.act .auto i{font-style:normal;width:34px;height:20px;border-radius:999px;background:var(--line);position:relative}
+.act .auto i::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--ink-3)}
+.act .autoOn{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin-top:14px;padding:18px 14px 14px;border-radius:20px;cursor:pointer;
+  border:2px solid #3ecf8e;background:color-mix(in srgb,#3ecf8e 12%,var(--surface-solid));color:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,#3ecf8e 14%,transparent)}
+.act .autoOn small{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#1f9e66}
+.act .autoOn b{font:700 64px/1.05 'JetBrains Mono',monospace;letter-spacing:-.02em}
+.act .autoOn span{font-size:12.5px;color:var(--ink-3)}
+.act ul.check{display:block;margin:12px 0 0;padding:0;list-style:none;font-size:13.5px;line-height:1.45}
+.act ul.check li{display:block;padding:5px 0 5px 24px;position:relative;color:var(--ink-2)}
+.act ul.check li::before{content:"✓";position:absolute;left:2px;color:#1f9e66;font-weight:800}
+.act ul.check b{color:var(--ink)}
+.act .auto small,.act .autoOn small em{font-weight:500;font-size:max(12px,.78em);opacity:.75;font-style:normal}
+.act ul.check li.you{color:var(--ink);font-weight:600}
+.act ul.check li.you::before{content:"→";color:var(--must)}
+.act .weDo{margin:10px 0 0;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.act .lock{display:block;text-align:center;font-size:12.5px;color:var(--ink-3);margin-top:8px}
+.act.alarm{border:2px solid var(--must)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--must) 14%,transparent),0 16px 44px rgba(0,0,0,.2)!important;background:var(--surface-solid)!important}
+.act .sadart{display:block;margin:0 auto 10px;width:148px;image-rendering:pixelated}
+.act .note{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--field);border:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--ink-2)}
+.act .note b{color:var(--ink)}
+.prog{margin:14px 0 4px;height:12px;border-radius:999px;background:var(--line);position:relative;overflow:visible}
+.prog i{display:block;height:100%;border-radius:999px;background:var(--hl)}
+.prog em{position:absolute;left:50%;top:-5px;bottom:-5px;width:2px;background:var(--ink-3)}
+.prog-l{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3)}
+.prog-l b{color:var(--ink)}
+/* Salud de la transmisión (propuesta 7): en palabras, y se guarda para saber de quién fue la falla */
+.health h3,.nums h3,.room h3{font:600 12px 'JetBrains Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin:0 0 10px}
+.hrow{display:flex;gap:10px;align-items:center;padding:9px 0;font-size:14px}
+.hrow+.hrow{border-top:1px dashed var(--line)}
+.hrow .d{flex:none;width:11px;height:11px;border-radius:50%;background:#3ecf8e;box-shadow:0 0 10px #3ecf8e}
+.hrow .d.y{background:#fad553;box-shadow:0 0 10px #fad553}.hrow .d.r{background:#ff5c72;box-shadow:0 0 10px #ff5c72;animation:pulse 1s infinite}.hrow .d.n{background:var(--line);box-shadow:none}
+.hrow b{flex:1;font-weight:600}
+.hrow span{color:var(--ink-2);font-size:13px;text-align:right}
+.health .fine{text-align:left;margin-top:10px}
+.nums .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nums .n{padding:12px 14px;border-radius:16px;background:var(--surface);border:1px solid var(--surface-line)}
+.nums .n strong{display:block;font-size:30px;letter-spacing:-.03em;line-height:1.1}
+.nums .n small{color:var(--ink-3);font-size:12.5px}
+.nums p{margin-top:10px;font-size:13px}
+.room svg{width:100%;height:auto;display:block;border-radius:14px;background:var(--field);border:1px solid var(--line)}
+.chat{list-style:none;margin:10px 0 0;padding:0;font-size:13.5px;color:var(--ink-2)}
+.chat li{padding:4px 0}.chat li b{color:var(--ink)}
+.room .mods{margin-top:8px;font-size:12.5px;color:var(--ink-3)}
+.ok-ink{color:#3ecf8e}#tk[data-tk="light"] .ok-ink{color:#14804a}
+/* Terminar el show: se confirma, para no apretarlo por error */
+.veil{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:rgba(10,4,10,.62);backdrop-filter:blur(4px)}
+.dlg{width:min(500px,100%);padding:26px;border-radius:24px}
+.dlg .lines{list-style:none;margin:14px 0;padding:14px 16px;border-radius:16px;background:var(--field);border:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+.dlg .lines li{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
+.dlg .lines li+li{border-top:1px dashed var(--line)}
+.dlg .lines b{color:var(--ink)}
+.actions{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.actions .ghost{justify-content:center}
+.btn.danger{background:linear-gradient(var(--must),var(--must)) padding-box,linear-gradient(var(--must),var(--must)) border-box;color:#fff;box-shadow:none}
+.btn.danger::before,.btn.danger::after{display:none}
+.ghost.danger{color:var(--must);border-color:color-mix(in srgb,var(--must) 40%,transparent)}
+/* Cancelar: grande y de fondo rojo (humano, 2026-12-14): un artista con un problema lo busca con prisa, y con el fondo de la página no se veía.
+   Antes era punteado para no apretarlo por error (2026-12-01); de eso se encarga la ventana que sale después, con su candado de 3 segundos. */
+:root{--must-fill:#d42a45}:root:has(#tk[data-tk="light"]){--must-fill:var(--must)}
+.act .em{margin-top:18px;width:100%;justify-content:center;padding:16px 18px;border-radius:16px;border:2px solid var(--must-fill);background:var(--must-fill);color:#fff;font-size:16px;font-weight:700;box-shadow:0 0 18px color-mix(in srgb,var(--must) 40%,transparent)}
+.act .em:hover{border-color:#fff}
+.dlg .why{font-size:13.5px;line-height:1.5;color:var(--ink-2);margin:0 0 16px}
+.dlg .why b{color:var(--ink)}
+/* El candado: mantener presionado 3 segundos. Bajo prisa o nervios, una suma se equivoca; sostener, no. */
+.hold{position:relative;overflow:hidden;width:100%;padding:18px;border-radius:16px;border:2px solid var(--must);background:color-mix(in srgb,var(--must) 12%,transparent);color:var(--must);font:700 16px 'Bricolage Grotesque',sans-serif;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--must)}
+.hold span{position:relative}
+.hold.full{color:#fff}
+.act .sadart{width:219px;border-radius:14px}
+@media (max-width:960px){.grid{display:flex;flex-direction:column}.col{display:contents}.o1{order:1}.act{order:2}.health{order:3}.nums{order:4}.room{order:5}.grid>.col>*{width:100%}.calls{grid-template-columns:repeat(5,minmax(120px,1fr));overflow-x:auto;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:var(--accent-ink) transparent}}
+@media (max-width:560px){.top{padding-top:18px}.dev{grid-template-columns:1fr}.card{padding:18px}.calls li{font-size:12px;padding:8px 10px}.ov.tr .pill:first-child,#micPill{display:none!important}}
+/* Revisión técnica del 2026-12-14 (D-082). Medida en 360, 390, 768, 1024 y 1280 px, en los dos temas y en cada estado. */
+/* Los controles del sistema (calendario, reloj, listas, casillas) siguen el tema: en oscuro, sus íconos casi no se veían. */
+:root{color-scheme:dark}
+:root:has([data-tk="light"]){color-scheme:light}
+/* Un <button> no hereda la letra de la página: los botones secundarios salían con la letra del sistema. */
+button{font-family:inherit}
+/* Quien navega con teclado ve dónde está parado (los campos de texto ya tienen su propio aviso). */
+:focus-visible:not(.in){outline:2px solid var(--live-ink,currentColor);outline-offset:3px}
+/* El encabezado no aplasta sus botones cuando falta espacio. */
+.icon-btn{flex:none}
+/* Celular: el botón grande parte su texto en dos renglones en vez de empujar la tarjeta fuera de la pantalla o recortarse. */
+@media (max-width:520px){.btn.lg{white-space:normal;text-align:center;line-height:1.15;text-wrap:balance}}
+</style>
+</head>
+<body>
+<div id="tk" data-tk="dark" data-pal="vino">
+<div class="hexside l"></div><div class="hexside r"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><svg viewBox="0 0 26 28"><defs><linearGradient id="tkg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fad553"/><stop offset=".5" stop-color="#ec86a9"/><stop offset="1" stop-color="#8777cf"/></linearGradient></defs><path d="M13 1.8 L24 8 L24 20 L13 26.2 L2 20 L2 8 Z" fill="none" stroke="url(#tkg1)" stroke-width="3" stroke-linejoin="round"/><path d="M13 9.2 L18 12 L18 16.8 L13 19.6 L8 16.8 L8 12 Z" fill="#de568c"/></svg>TOKADA</a>
+    <span class="zone">TRAS BAMBALINAS</span>
+    <nav class="links"><span class="mz">TRAS BAMBALINAS</span><a href="r3-su-panel.html">Tu panel</a><a href="#">Ayuda</a></nav>
+    <span class="sp"></span>
+    <button class="icon-btn burger" aria-label="Menú" aria-expanded="false" onclick="const n=this.closest('.nav').querySelector('.links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'));this.textContent=n.classList.contains('open')?'✕':'☰'">☰</button>
+    <button class="icon-btn" id="mode" aria-label="Cambiar a modo claro">☾</button>
+  </div>
+</header>
+<!-- Control de la maqueta (no es parte del diseño) -->
+<div class="demo" role="group" aria-label="Control de la maqueta">
+  <span>MAQUETA ▸</span>
+  <button data-s="prueba">19:43 Prueba de sonido</button>
+  <button data-s="armado">19:45 Inicio automático</button>
+  <button data-s="puertas">19:54 Puertas abiertas</button>
+  <button data-s="tarde">20:02 Tarde</button>
+  <button data-s="vivo">20:47 En vivo, antes de la mitad</button>
+  <button data-s="antes">21:20 Pasada la mitad</button>
+  <button data-s="final">22:03 El pilón</button>
+  <button data-s="triste">21:00 Nadie compró</button>
+  <button data-s="corte">Se cortó: el artista</button>
+  <button data-s="corteT">Se cortó: Tokada</button>
+</div>
+
+<!-- R4 Transmitir: empezar y terminar el show, ver que la transmisión está sana, ver la sala (BLUEPRINT §1).
+     Sigue las llamadas de R-023 (prueba 19:40, puertas 19:50, empezar 20:00 con 5 min de tolerancia), el botón triste de
+     R-020 (a la mitad, con 0 boletos vendidos) y el corte de R-027 (10 min para volver), el inicio automático (R-037: entra desde 1 h antes, lo arma y se va al escenario), terminar antes (R-033), el pilón (R-034) y cancelar por emergencia (R-032). Muestra las dos cifras de D-054:
+     boletos vendidos y gente en la sala. La salud de la transmisión se guarda: decide quién falló (CLAUDE.md §3, propuesta 7).
+     El artista transmite desde el navegador, con su cámara y la entrada de audio que elija (D-068). -->
+<main class="wrap">
+  <div class="top">
+    <div><span class="mono kicker">Tras bambalinas · transmitir</span><h1>Covers que nos pidieron</h1><p class="sub" id="topSub"></p></div>
+    <span class="chip" id="chip"><i></i><span id="chipTxt"></span></span>
+  </div>
+
+  <ol class="calls" id="calls">
+    <li data-k="0"><b>19:40</b>Prueba de sonido · puedes entrar desde las 19:00</li>
+    <li data-k="1"><b>19:50</b>Se abren las puertas</li>
+    <li data-k="2"><b>20:00</b>Empiezas · 5 min de tolerancia</li>
+    <li data-k="3"><b>21:00</b>La mitad: se cierra la venta</li>
+    <li data-k="4"><b>22:00</b>Fin anunciado · 15 min de pilón</li>
+  </ol>
+
+  <div class="grid">
+    <div class="col">
+      <div class="o1">
+        <div class="screen" id="screen">
+          <img id="art" src="sprites/probando-1.png" alt="">
+          <div class="ov tl" id="ovTl"></div>
+          <div class="ov tr"><span class="pill" id="res">720p · 30 fps</span><span class="pill" id="sig"></span></div>
+          <div class="ov bl"><span class="seen" id="seen"></span><span class="pill" id="micPill">🎙 entrada: consola</span></div>
+        </div>
+        <div class="dev">
+          <div><label>Cámara</label><select class="sel"><option>Cámara USB (Logitech C920)</option><option>Cámara de la laptop</option></select></div>
+          <div><label>Audio</label><select class="sel"><option>Entrada de línea · consola del bar</option><option>Micrófono de la laptop</option></select>
+            <div class="vu" id="vu"></div><p class="hint" id="vuHint">Si la barra no se mueve cuando tocas, el público no te oye.</p></div>
+        </div>
+      </div>
+      <div class="card room">
+        <h3>Tu sala</h3>
+        <svg viewBox="0 0 400 150" id="roomSvg" aria-label="La sala vista desde arriba"></svg>
+        <ul class="chat" id="chat"></ul>
+        <div class="mods">2 moderadores tuyos conectados: <b>mariel</b> y <b>toño_bajo</b></div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card act lit" id="act"></div>
+      <div class="card health">
+        <h3>Salud de la transmisión</h3>
+        <div id="health"></div>
+        <p class="fine">La guardamos minuto a minuto: si algo falla, dice de quién fue. <b>Si fue de Tokada, tú no pierdes nada.</b></p>
+      </div>
+      <div class="card nums">
+        <h3>Tu público</h3>
+        <div class="two"><div class="n"><strong id="nSold">23</strong><small>boletos vendidos</small></div><div class="n"><strong id="nIn">19</strong><small>en la sala ahora</small></div></div>
+        <p id="nEarn"></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="veil" id="veil" hidden>
+  <div class="dlg card lit" role="dialog" aria-modal="true" aria-labelledby="dlgH">
+    <h2 id="dlgH">¿Terminar el show?</h2>
+    <p class="sub" id="dlgSub"></p>
+    <ul class="lines" id="dlgLines"></ul>
+    <p class="why" id="dlgWhy"></p>
+    <div class="actions">
+      <a class="btn lg block" href="#" id="dlgYes"><span>Sí, terminar el show</span></a>
+      <button class="hold" id="hold"><i id="holdFill"></i><span id="holdTxt">Mantén presionado 3 segundos</span></button>
+      <button class="ghost" id="dlgNo">Todavía no, sigo tocando</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+// R4 Transmitir. Las cuentas son las de R0 y R3 (tarifas de BLUEPRINT §6, Stripe México, 2026-10-20).
+const $ = id => document.getElementById(id);
+const money = (v, d = 0) => '$' + v.toLocaleString('es-MX', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fee = P => (0.036 * P + 3) * 1.16;
+const artistCut = P => (P - (P - P / 1.16) - fee(P)) * .8;
+const P = 100;
+// Los boletos del show, iguales a los de R5: 18 antes de empezar a $100; ya empezado, 3 a $88 (min 15) y 2 a $67 (min 40), por R-001.
+const tickets = n => n > 18 ? [[18, P], [3, 88], [2, 67]] : n ? [[n, P]] : [];
+const sumOf = (n, f) => tickets(n).reduce((a, [k, p]) => a + k * f(p), 0);
+const bars = (n, bad) => `<span class="bars${bad ? ' bad' : ''}">${[4, 7, 10, 13].map((h, i) => `<i style="height:${h}px" class="${i < n ? '' : 'no'}"></i>`).join('')}</span>`;
+const hms = t => [Math.floor(t / 3600), Math.floor(t / 60) % 60, t % 60].map(v => String(v).padStart(2, '0')).join(':');
+const EM = '<button class="ghost danger em" data-dlg="em">Cancelar por emergencia</button>';
+const OK = [['', 'Tu audio', 'llega claro'], ['', 'Tokada', 'funcionando']];
+// Cada estado de la maqueta: dónde va en las llamadas, qué se ve en la pantalla, la acción del momento y la salud.
+// El show se anunció a las 20:00 y dura 2 h; empezó a las 20:03. La mitad es a las 21:00 (cierra la venta, R-002) y, con
+// el margen de 30 min (R-033), desde las 21:33 terminar ya no tiene consecuencias. El pilón da 15 min más (R-034).
+const S = {
+  prueba: { step: 0, chip: ['test', 'Prueba de sonido'], sub: 'Faltan 17 minutos. <b>Sólo tú te ves y te oyes.</b>', art: 'probando', tl: '<span class="pill">PRUEBA · SÓLO TÚ</span>', sig: 4, seen: 'Nadie más te ve todavía', sold: 18, inRoom: 0, clock: ['Se abren las puertas en', 7 * 60 + 12],
+    act: `<h2>Revisa que todo suene</h2><p>Toca algo: el medidor de audio se tiene que mover, y en la pantalla te tienes que ver como quieres que te vea el público. <b>A las 19:50 se abren las puertas</b> y empieza a entrar la gente.</p><a class="btn lg block" aria-disabled="true"><span>Empezar el show</span></a><span class="lock">Se activa a las 20:00</span><button class="ghost auto" data-go="armado"><i></i>Que empiece solo <small>(Inicio automático)</small></button><span class="lock">¿Tienes que irte al escenario? Actívalo y el show empieza solo a las 20:00. Sólo se puede con todo en verde.</span>` + EM,
+    health: [['', 'Tu internet', 'sube 4.2 Mbps · buena'], ...OK, ['n', 'El público', 'todavía no entra']] },
+  // Inicio automático (R-037): el mismo botón se vuelve el contador. La pantalla se mantiene despierta mientras esté armado.
+  armado: { step: 0, chip: ['test', 'Inicio automático'], sub: 'Todo listo. <b>Empiezas solo a las 20:00</b>, aunque no estés frente a la compu.', art: 'probando', tl: '<span class="pill">PRUEBA · SÓLO TÚ</span>', sig: 4, seen: 'Nadie más te ve todavía', sold: 18, inRoom: 0, clock: ['', 15 * 60], inBtn: true,
+    act: `<h2>Antes de irte</h2><ul class="check"><li class="you"><span class="must">Conecta el cargador y no cierres la tapa</span>: si la compu se duerme, se corta.</li><li class="you"><span class="must">Deja esta pestaña al frente</span>, sin minimizarla.</li></ul><button class="autoOn" data-go="prueba"><small>Empiezas solo en</small><b id="clock"></b><span>Toca para desactivarlo</span></button><p class="weDo">Lo que hacemos nosotros</p><ul class="check"><li>Mantenemos <b>tu pantalla encendida</b> mientras esté activado.</li><li>10 segundos antes <b>suena un aviso</b>, por si estás lejos.</li></ul><a class="btn lg block" aria-disabled="true"><span>Empezar el show</span></a><span class="lock">También puedes empezar tú, desde las 20:00</span>` + EM,
+    health: [['', 'Tu internet', 'sube 4.2 Mbps · buena'], ...OK, ['', 'Tu compu', 'con cargador · pantalla despierta']] },
+  puertas: { step: 1, chip: ['doors', 'Puertas abiertas'], sub: 'La gente va entrando. <b>Todavía no te ven ni te oyen</b>: eso empieza cuando pulses «Empezar».', art: 'tranquilo', tl: '<span class="pill">PUERTAS ABIERTAS</span>', sig: 4, seen: '14 en la sala · aún no te ven', sold: 18, inRoom: 14, clock: ['Empiezas en', 5 * 60 + 48],
+    act: `<h2>Las puertas están abiertas</h2><p>Ya hay <b>14 personas</b> en la sala, platicando entre ellas. Respira: a las 20:00 se activa el botón.</p><a class="btn lg block" aria-disabled="true"><span>Empezar el show</span></a><span class="lock">Se activa a las 20:00</span><button class="ghost auto" data-go="armado"><i></i>Que empiece solo <small>(Inicio automático)</small></button><span class="lock">¿Te vas al escenario? Actívalo y empieza solo a las 20:00.</span>` + EM,
+    health: [['', 'Tu internet', 'sube 4.1 Mbps · buena'], ...OK, ['n', 'El público', 'te ve al empezar']] },
+  tarde: { step: 2, chip: ['late', 'Ya es hora'], sub: 'Son las 20:02. <b>El público ya ve un aviso</b> de que vienes un poquito tarde.', art: 'tranquilo', tl: '<span class="pill">PUERTAS ABIERTAS</span>', sig: 4, seen: '16 en la sala · esperándote', sold: 18, inRoom: 16, clock: ['Tolerancia', 2 * 60 + 41], hot: true,
+    act: `<h2>Ya es hora: empieza</h2><p>Tienes hasta las <b>20:05</b>. <span class="must">A las 20:05 arranca el reloj del descuento aunque no hayas empezado.</span></p><a class="btn lg block" href="#" data-go="vivo"><span>Empezar el show</span></a><div class="note">Llegar tarde <b>no es falta</b>, pero baja un poco tu reputación. Lo que no puede pasar es desconectarte: sin conexión a las 20:05, el show se cancela solo. <b>Si a las 20:05 sigues conectado y no has pulsado, empezamos por ti</b>, con una cuenta de 10 segundos en tu pantalla.</div>` + EM,
+    health: [['', 'Tu internet', 'sube 4.3 Mbps · buena'], ...OK, ['n', 'El público', 'te ve al empezar']] },
+  // Antes de la mitad no hay «Terminar»: sólo «Cancelar el show», y se dice que es cancelar (humano, 2026-12-01).
+  vivo: { step: 2, chip: ['live', 'En vivo'], sub: 'Empezaste a las 20:03. <b>La venta sigue abierta</b> hasta la mitad, con el precio bajando.', art: 'artista', tl: '<span class="pill red">● EN VIVO</span><span class="pill" id="elapsed"></span>', t0: 44 * 60, sig: 3, seen: '19 te están viendo', sold: 23, inRoom: 19,
+    act: `<h2>Estás en vivo</h2><p>Disfrútalo. Aquí abajo ves cuánto llevas y cuándo se cierra la venta.</p><div class="prog"><i style="width:37%"></i><em></em></div><div class="prog-l"><span><b>44 min</b> de 2 h</span><span>la venta cierra a las 21:00</span></div><button class="ghost danger em" data-dlg="cancel">Cancelar el show</button><span class="lock">Antes de la mitad, terminar es cancelar.</span>`,
+    health: [['y', 'Tu internet', 'sube 2.1 Mbps · aguanta'], ...OK, ['', 'El público', '18 de 19 te ven sin cortes']] },
+  // Pasada la mitad y fuera del margen: se puede terminar, con llamada de atención (R-033).
+  antes: { step: 3, chip: ['live', 'En vivo'], sub: 'La venta ya se cerró. Te faltan <b>43 minutos</b> de lo anunciado.', art: 'artista', tl: '<span class="pill red">● EN VIVO</span><span class="pill" id="elapsed"></span>', t0: 77 * 60, sig: 4, seen: '21 te están viendo', sold: 23, inRoom: 21,
+    act: `<h2>Estás en vivo</h2><p>Ya pasaste la mitad. <b>Desde las 21:33</b> puedes terminar cuando quieras, sin consecuencias.</p><div class="prog"><i style="width:64%"></i><em></em></div><div class="prog-l"><span><b>1 h 17</b> de 2 h</span><span>terminar sin problema: 21:33</span></div><button class="ghost" data-dlg="early">Terminar antes de tiempo</button>`,
+    health: [['', 'Tu internet', 'sube 3.9 Mbps · buena'], ...OK, ['', 'El público', '21 de 21 te ven sin cortes']] },
+  // Pasada la hora anunciada: el pilón, con el telón que se cierra solo por si no puede tocar la compu (R-034).
+  final: { step: 4, chip: ['live', 'El pilón'], sub: 'Ya cumpliste lo anunciado. <b>¡Gracias por tu show!</b>', art: 'artista', tl: '<span class="pill red">● EN VIVO</span><span class="pill" id="elapsed"></span>', t0: 120 * 60, sig: 4, seen: '21 te están viendo', sold: 23, inRoom: 21, clock: ['El telón se cierra solo en', 15 * 60], live: true,
+    act: `<h2>Tiempo de pilón</h2><p>Tienes hasta <b>15 minutos más</b> para la de pilón. <b>Empieza a despedirte</b>: si no puedes tocar la compu, no pasa nada, a las 22:18 el telón se cierra solo.</p><a class="btn lg block" href="#" data-dlg="end"><span>Terminar el show</span></a>`,
+    health: [['', 'Tu internet', 'sube 4.0 Mbps · buena'], ...OK, ['', 'El público', '21 de 21 te ven sin cortes']] },
+  triste: { step: 3, chip: ['sad', 'Mitad del show'], sub: 'Son las 21:00 y la venta se cerró.', art: 'artista', tl: '<span class="pill red">● EN VIVO</span><span class="pill" id="elapsed"></span>', t0: 57 * 60, sig: 4, seen: 'Nadie en la sala', sold: 0, inRoom: 0,
+    act: `<img class="sadart" src="sprites/atardecer-luz.png" alt="El artista se va caminando al atardecer"><h2>Esta vez nadie compró boleto</h2><p>Llegaste a la mitad y la venta ya se cerró, así que ya no va a llegar nadie. <b>Puedes terminar aquí: no es falta</b> y tus $250 se sueltan igual.</p><a class="btn lg block" href="#" data-go="fin"><span>Terminar sin falta</span></a><button class="ghost" data-go="vivo">Sigo tocando, por gusto</button><div class="note">Gracias por intentarlo. A muchos artistas el primer show les toca así; el siguiente puede ser distinto. Compártelo antes con tu gente.</div>`,
+    health: [['', 'Tu internet', 'sube 4.0 Mbps · buena'], ...OK, ['n', 'El público', 'nadie conectado']] },
+  // El corte (R-027), con los dos dibujos del humano: el cable roto del artista y la nube rota de Tokada.
+  corte: { step: 2, chip: ['cut', 'Se cortó'], sub: 'Tu transmisión dejó de llegar a las 20:47.', art: 'corte-artista', small: true, tl: '<span class="pill red">SIN SEÑAL</span>', sig: 0, seen: 'El público ve «reconectando…»', sold: 23, inRoom: 19, off: true, clock: ['Para volver te quedan', 9 * 60 + 12], hot: true, alarm: true,
+    act: `<h2>Se cortó tu transmisión</h2><p>El público ve que estamos reconectando. <span class="must">Si en 10 minutos no vuelve, el show se cancela y a cada asistente se le devuelve todo.</span></p><a class="btn lg block" href="#" data-go="vivo"><span>Reconectar</span></a><div class="note"><b>Lo que vemos:</b> tu internet dejó de subir video a las 20:47; Tokada está funcionando. ¿Tu wifi falla? Prueba con los datos de tu celular.<br><br>Si no vuelve, la falla fue de tu lado: cuenta como falta y las comisiones salen de tus $250.</div>`,
+    health: [['r', 'Tu internet', 'no llega nada desde 20:47'], ['n', 'Tu audio', '—'], ['', 'Tokada', 'funcionando'], ['r', 'El público', 'esperando que vuelvas']] },
+  corteT: { step: 2, chip: ['cut', 'Se cortó'], sub: 'Falló Tokada a las 20:47. <b>No es tu culpa.</b>', art: 'corte-tokada', small: true, tl: '<span class="pill red">FALLA DE TOKADA</span>', sig: 4, seen: 'El público ve «falló Tokada, ya vuelve»', sold: 23, inRoom: 19, off: true, clock: ['Para volver nos quedan', 9 * 60 + 12], hot: true, alarm: true,
+    act: `<h2>Falló Tokada, no tú</h2><p>Tu señal está bien; lo que se cayó es nuestro servidor de video. <b>Quédate conectado</b>: en cuanto vuelva, sigues donde ibas.</p><div class="note">Si en 10 minutos no vuelve, el show se cancela y al público se le devuelve todo. <b>Tú no pierdes nada: ni falta ni comisiones</b>, y tus $250 se sueltan.</div>`,
+    health: [['', 'Tu internet', 'sube 4.1 Mbps · buena'], ['', 'Tu audio', 'llega claro'], ['r', 'Tokada', 'falla en el video desde 20:47'], ['r', 'El público', 'esperando que volvamos']] },
+};
+let cur, timer;
+function room(n) {
+  // La sala vista desde arriba: el escenario y la gente en semicírculo (D-025). Cada punto es alguien.
+  let g = '<rect x="140" y="8" width="120" height="16" rx="6" fill="#de568c" opacity=".8"/><text x="200" y="20" text-anchor="middle" font-size="12" font-family="JetBrains Mono" fill="#fff">ESCENARIO</text>';
+  const cols = ['#ec86a9', '#fad553', '#7cc8ff', '#3ecf8e', '#b876b0', '#f97c65'];
+  for (let i = 0; i < 50; i++) {
+    const row = Math.floor(i / 10), k = i % 10, a = Math.PI * (0.15 + 0.7 * (k / 9)), r = 40 + row * 20;
+    const x = 200 + Math.cos(a) * r * 1.6, y = 22 + Math.sin(a) * r;
+    g += i < n ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${cols[(i * 7) % 6]}"/>` : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="none" stroke="currentColor" opacity=".18"/>`;
+  }
+  $('roomSvg').innerHTML = g;
+  $('roomSvg').style.color = 'var(--ink-3)';
+}
+function show(s) {
+  cur = s; const x = S[s];
+  document.querySelectorAll('.demo button').forEach(b => b.classList.toggle('on', b.dataset.s === s));
+  $('chip').className = 'chip ' + x.chip[0]; $('chipTxt').textContent = x.chip[1];
+  $('topSub').innerHTML = x.sub;
+  document.querySelectorAll('#calls li').forEach(li => { const k = +li.dataset.k; li.className = k < x.step ? 'past' : k === x.step ? 'now' : ''; });
+  // En pantallas angostas la línea se desplaza de lado: que la llamada del momento quede a la vista sin tener que buscarla.
+  const cs = $('calls'), nowLi = cs.querySelector('.now'); if (nowLi) cs.scrollLeft = nowLi.offsetLeft - cs.offsetLeft - (cs.clientWidth - nowLi.clientWidth) / 2;
+  $('screen').classList.toggle('off', !!x.off); $('screen').classList.toggle('tk', s === 'corteT');
+  $('art').classList.toggle('small', !!x.small);
+  $('ovTl').innerHTML = x.tl;
+  $('sig').innerHTML = bars(x.sig, x.sig < 2) + (x.sig ? (x.sig > 3 ? 'señal buena' : 'señal regular') : 'sin señal');
+  $('seen').textContent = x.seen;
+  $('nSold').textContent = x.sold; $('nIn').textContent = x.inRoom;
+  $('nEarn').innerHTML = x.sold ? `Llevas <b>${money(sumOf(x.sold, artistCut))}</b> ganados con ${x.sold} boletos${x.sold > 18 ? ': 18 de $' + P + ' y 5 comprados ya empezado, más baratos' : ' de $' + P}. Quien compró y no llegó también cuenta.` : 'Sin boletos vendidos no hay nada que reembolsar.';
+  const act = $('act');
+  act.classList.toggle('alarm', !!x.alarm);
+  act.innerHTML = (x.clock && !x.inBtn ? `<div class="clock${x.hot ? ' hot' : ''}"><small>${x.clock[0]}</small><b id="clock"></b></div>` : '') + x.act;
+  $('health').innerHTML = x.health.map(([c, a, b]) => `<div class="hrow"><i class="d ${c}"></i><b>${a}</b><span>${b}</span></div>`).join('');
+  room(x.inRoom);
+  $('chat').innerHTML = !x.inRoom ? '<li style="color:var(--ink-3)">El chat de la sala aparece aquí.</li>'
+    : x.off ? '<li><b>ana.lu:</b> se trabó?</li><li><b>beto:</b> ya vuelve, dice que está reconectando</li>'
+    : x.t0 !== undefined ? '<li><b>ana.lu:</b> ¡la de Soda, porfa!</li><li><b>beto:</b> se oye increíble desde aquí</li><li><b>caro_m:</b> saludos desde Monterrey</li>'
+    : '<li><b>ana.lu:</b> ya llegué, ¿alguien más de Puebla?</li><li><b>beto:</b> yo de Toluca</li>';
+  $('micPill').style.display = x.off ? 'none' : '';
+  let left = x.clock ? x.clock[1] : 0, run = 0;
+  clearInterval(timer);
+  const tick = () => { const c = $('clock'); if (c) c.textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0'); const e = $('elapsed'); if (e) e.textContent = hms(x.t0 + 12 + run); left = Math.max(0, left - 1); run++; };
+  tick(); timer = setInterval(tick, 1000);
+  act.querySelectorAll('[data-go]').forEach(b => b.onclick = e => { e.preventDefault(); if (b.dataset.go !== 'fin') show(b.dataset.go); });
+  act.querySelectorAll('[data-dlg]').forEach(b => b.onclick = e => { e.preventDefault(); ask(b.dataset.dlg); });
+}
+// Los diálogos. Cancelar (por emergencia, o terminar antes de la mitad) se confirma manteniendo presionado (R-032);
+// terminar antes de tiempo o en el pilón, con un botón normal (R-033, R-034).
+function ask(kind) {
+  const x = S[cur], cost = sumOf(x.sold, fee), earn = money(sumOf(x.sold, artistCut)), cancel = kind === 'em' || kind === 'cancel';
+  const T = {
+    em: ['¿Cancelar por emergencia?', cur === 'vivo' ? `Estás en vivo con <b>${x.inRoom} personas</b> en la sala.` : `Todavía no empiezas, pero ya vendiste <b>${x.sold} boletos</b>.`],
+    cancel: ['¿Cancelar el show?', 'Llevas <b>44 min</b> de 2 h: todavía no llegas a la mitad, así que terminar ahora <b>es cancelar el show, no terminarlo</b>.'],
+    early: ['¿Terminar antes de tiempo?', 'Anunciaste <b>2 h</b> y llevas <b>1 h 17</b>. El público pagó por más show.'],
+    end: ['¿Terminar el show?', '¡Lo lograste! Al terminar, el telón se cierra para todos y te llevamos a ver cuánto ganaste.'],
+  }[kind];
+  $('dlgH').textContent = T[0]; $('dlgSub').innerHTML = T[1];
+  $('dlgLines').innerHTML = cancel
+    ? `<li><span>A tus ${x.sold} asistentes</span><b>se les devuelve todo</b></li><li><span>Cuenta como falta</span><b>tendrías 1 de 3</b></li><li><span>Comisión que Stripe no devuelve</span><b>${money(cost, 2)}, de tus $250</b></li>`
+    : kind === 'early'
+    ? `<li><span>Lo que ganaste</span><b>${earn}, se queda</b></li><li><span>Llamada de atención</span><b>baja un poco tu reputación</b></li><li><span>Sin consecuencias</span><b>desde las 21:33</b></li>`
+    : `<li><span>Boletos vendidos</span><b>${x.sold}</b></li><li><span>Lo que ganaste</span><b>${earn}</b></li><li><span>Tus $250 apartados</span><b>se sueltan en 3 días</b></li>`;
+  $('dlgWhy').innerHTML = cancel ? '<b>¿Fue una emergencia de verdad?</b> (tu salud, un accidente). Escríbenos en las siguientes 48 h y lo revisamos: si lo fue, te quitamos la falta. Lo que salió de tus $250 no se regresa: ya se le pagó a Stripe.'
+    : kind === 'early' ? 'Anuncia la duración que de verdad vas a tocar: hasta 30 minutos menos no pasa nada, y el pilón te da 15 más.' : '';
+  $('dlgWhy').hidden = !$('dlgWhy').innerHTML;
+  $('hold').hidden = !cancel; $('dlgYes').hidden = cancel;
+  $('dlgYes').querySelector('span').textContent = kind === 'early' ? 'Sí, terminar antes' : 'Sí, terminar el show';
+  $('dlgYes').classList.toggle('danger', kind === 'early');
+  $('holdTxt').textContent = 'Mantén presionado 3 segundos para cancelar';
+  $('dlgNo').textContent = kind === 'em' ? 'No, sigo con mi show' : 'Todavía no, sigo tocando';
+  resetHold();
+  $('veil').hidden = false;
+}
+let hp = 0, ht;
+const resetHold = () => { clearInterval(ht); hp = 0; $('holdFill').style.width = '0'; $('hold').classList.remove('full'); };
+const startHold = e => { e.preventDefault(); clearInterval(ht); ht = setInterval(() => { hp = Math.min(100, hp + 100 / 30); $('holdFill').style.width = hp + '%'; $('hold').classList.toggle('full', hp > 55); if (hp >= 100) { clearInterval(ht); $('holdTxt').textContent = 'Show cancelado · le avisamos al público'; } }, 100); };
+const stopHold = () => { if (hp < 100) resetHold(); };
+$('hold').addEventListener('pointerdown', startHold);
+['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => $('hold').addEventListener(ev, stopHold));
+const close = () => { $('veil').hidden = true; resetHold(); };
+$('dlgNo').onclick = close;
+$('dlgYes').onclick = e => { e.preventDefault(); close(); };
+$('veil').onclick = e => { if (e.target === $('veil')) close(); };
+// El medidor de audio se mueve como si alguien tocara; en el corte, se queda quieto.
+$('vu').innerHTML = '<i></i>'.repeat(18);
+setInterval(() => { const x = S[cur]; const lvl = x.off ? 0 : 7 + Math.random() * 9; [...$('vu').children].forEach((b, i) => { b.className = i < lvl ? 'on' + (i > 14 ? ' r' : i > 11 ? ' y' : '') : ''; }); }, 140);
+// Los dibujos del humano, animados como en las otras pantallas.
+const FR = { probando: 2, artista: 3, tranquilo: 2, 'corte-artista': 1, 'corte-tokada': 1 };
+let f = 0;
+const paint = () => { const x = S[cur]; $('art').src = 'sprites/' + x.art + '-' + (f % FR[x.art] + 1) + '.png'; };
+document.querySelectorAll('.demo button').forEach(b => b.onclick = () => { show(b.dataset.s); paint(); });
+$('mode').onclick = () => { const t = $('tk'), l = t.dataset.tk === 'dark'; t.dataset.tk = l ? 'light' : 'dark'; $('mode').textContent = l ? '☀' : '☾'; };
+const q = new URLSearchParams(location.search);
+if (q.get('mode') === 'light') { $('tk').dataset.tk = 'light'; $('mode').textContent = '☀'; }
+show(q.get('s') || 'vivo'); paint();
+if (q.get('d')) ask(q.get('d'));
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { f++; paint(); }, 360);
+</script>
+</body>
+</html>

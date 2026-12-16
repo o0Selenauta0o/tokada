@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   Paleta de Tokada.
+
+   En Tailwind v4 ya no hay `tailwind.config.js`: los colores de la
+   marca se declaran aquí con `@theme` y Tailwind fabrica solo las
+   clases (`bg-surface`, `text-ink`, `border-line`, `bg-bar/70`...).
+
+   La regla: NINGÚN componente escribe un color a mano. El día que
+   entre la paleta neón (violeta → rosa → ámbar), se cambian estos
+   siete valores y se enciende la app entera sin tocar un componente.
+
+   Por ahora es una escala fría, oscura y sin neón todavía: sirve
+   para juzgar estructura y espaciado sin que el color distraiga.
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  /* Fondo de la página: azul-morado muy oscuro. */
+  --color-surface: #0d0b14;
+  /* Tarjetas, cajas y chips: un escalón por encima del fondo. */
+  --color-raised: #171325;
+  /* Barra de arriba y footer: un escalón por debajo. */
+  --color-bar: #0a0812;
+  /* Texto principal. No es blanco puro: el blanco puro sobre fondo
+     oscuro vibra y cansa la vista. */
+  --color-ink: #f4f2f8;
+  /* Fechas, precios tachados, texto de apoyo. */
+  --color-ink-muted: #a9a2bd;
+  /* Bordes y separadores. */
+  --color-line: #2a2440;
+  /* El color que grita: botón primario, pestaña activa, badge "Live".
+     AQUÍ ENTRARÁ EL NEÓN. */
+  --color-accent: #ffffff;
+}
+
+/* `inline` porque el valor apunta a otra variable —la que crea
+   `next/font` en el <html>—. Sin `inline`, Tailwind guardaría el
+   nombre de la variable sin resolver y la fuente no se aplicaría. */
+@theme inline {
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Los carruseles se deslizan, pero la barra de scroll del navegador
+   se ve fatal encima de las tarjetas. Esto la esconde sin perder el
+   deslizamiento (con dedo, con rueda o con teclado). */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+}

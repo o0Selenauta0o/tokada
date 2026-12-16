@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokada — R1 Registro de artista (maqueta)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#091533;--page:linear-gradient(180deg,#091533 0%,#110f33 24%,#170f33 50%,#120c2c 76%,#0b0820 100%);--ink:#fdf3e4;--ink-2:#c9c6ee;--ink-3:#9a9bd6;--line:rgba(136,152,217,.22);--surface:rgba(98,95,180,.16);--surface-solid:#142055;--surface-line:rgba(136,152,217,.3);--cat-on:#1d2763;--chip:rgba(98,95,180,.28);--accent:#de568c;--accent-ink:#ec86a9;--live-ink:#fad553;--btn-fill:#091533;--btn-ink:#fdf3e4;--btn-glow:rgba(236,134,169,.45);--btn-ring:0 0 0 0 transparent;--btn-hi1:#7764ac;--btn-hi2:#de568c;--nav-bg:rgba(12,11,38,.74);--field:rgba(9,21,51,.55);--hl:linear-gradient(90deg,#fad553,#f97c65 45%,#ec86a9);--hero-glow:radial-gradient(ellipse 75% 34% at 50% 62%,rgba(222,86,140,.4),transparent 72%),radial-gradient(ellipse 40% 20% at 50% 63%,rgba(250,213,83,.3),transparent 72%),radial-gradient(ellipse 62% 32% at 50% 64%,rgba(123,83,158,.34),transparent 76%),radial-gradient(ellipse 55% 30% at 12% 0%,rgba(87,38,92,.45),transparent 70%),radial-gradient(ellipse 45% 26% at 92% 8%,rgba(26,16,51,.9),transparent 70%);--hand-1:#0b2b5e;--hand-2:#2a2468;--hand-3:#1f418b;--band:linear-gradient(180deg,rgba(87,38,92,0),rgba(87,38,92,.38) 30%,rgba(98,95,180,.2));--hex-op:.22;--hex-tile:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48.5' height='84' viewBox='0 0 48.5 84'%3E%3Cpath fill='none' stroke='%23ec86a9' stroke-width='1' d='M0,-28L24.25,-14L24.25,14L0,28L-24.25,14L-24.25,-14ZM48.5,-28L72.75,-14L72.75,14L48.5,28L24.25,14L24.25,-14ZM24.25,14L48.5,28L48.5,56L24.25,70L0,56L0,28ZM0,56L24.25,70L24.25,98L0,112L-24.25,98L-24.25,70ZM48.5,56L72.75,70L72.75,98L48.5,112L24.25,98L24.25,70Z'/%3E%3C/svg%3E");--floor-tile:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48.5' height='84' viewBox='0 0 48.5 84'%3E%3Cpath fill='none' stroke='%238898d9' stroke-opacity='.38' stroke-width='1.2' d='M0,-28L24.25,-14L24.25,14L0,28L-24.25,14L-24.25,-14ZM48.5,-28L72.75,-14L72.75,14L48.5,28L24.25,14L24.25,-14ZM24.25,14L48.5,28L48.5,56L24.25,70L0,56L0,28ZM0,56L24.25,70L24.25,98L0,112L-24.25,98L-24.25,70ZM48.5,56L72.75,70L72.75,98L48.5,112L24.25,98L24.25,70Z'/%3E%3C/svg%3E")}
+:root:has([data-tk="light"]){--bg:#fbe3ea;--page:linear-gradient(180deg,#fae5bc 0%,#fbdde3 20%,#f8d3e0 60%,#efd3ec 100%);--ink:#091533;--ink-2:#2f3a73;--ink-3:#4b4fa1;--line:rgba(9,21,51,.14);--surface:rgba(236,134,169,.16);--surface-solid:#f8d2df;--surface-line:rgba(123,83,158,.32);--cat-on:#fdeaf0;--chip:rgba(123,83,158,.14);--accent:#d73878;--accent-ink:#b02a66;--live-ink:#7c2e3b;--btn-fill:#de568c;--btn-ink:#091533;--btn-glow:rgba(215,56,120,.4);--btn-ring:0 0 0 1.5px #091533;--btn-hi1:#f6b6cd;--btn-hi2:#fad553;--nav-bg:rgba(251,227,234,.8);--field:rgba(253,240,244,.75);--hl:linear-gradient(90deg,#d73878,#7b539e);--hero-glow:radial-gradient(ellipse 75% 34% at 50% 62%,rgba(255,250,232,.85),rgba(255,250,232,0) 72%),radial-gradient(ellipse 55% 26% at 50% 63%,rgba(249,124,101,.2),rgba(249,124,101,0) 72%),radial-gradient(ellipse 50% 30% at 85% 0%,rgba(232,156,215,.45),transparent 70%);--hand-1:#9577b6;--hand-2:#b876b0;--hand-3:#7b5690;--band:linear-gradient(180deg,rgba(236,134,169,0),rgba(236,134,169,.26) 35%,rgba(232,156,215,.22));--hex-op:.3}
+/* Paleta «Vino» (humano, 2026-11-20; elegida el 2026-11-21, D-053): el telón de terciopelo y el dorado del teatro,
+   sólo en modo oscuro. En claro, el artista ve la misma paleta que el público. Lo de la marca no cambia. */
+:root:has(#tk[data-pal="vino"][data-tk="dark"]){--bg:#1a0812;--page:linear-gradient(180deg,#1f0915 0%,#280b1c 28%,#2c0c20 55%,#1e0815 80%,#130510 100%);--ink:#fdf1e8;--ink-2:#ecc9d4;--ink-3:#c99aae;--line:rgba(236,160,185,.18);--surface:rgba(160,46,92,.14);--surface-solid:#3a1029;--surface-line:rgba(236,160,185,.28);--chip:rgba(160,46,92,.26);--accent-ink:#f293b5;--btn-fill:#1a0812;--btn-hi1:#8c3f6c;--nav-bg:rgba(26,8,18,.78);--field:rgba(26,8,18,.5);--hex-op:.16;--hex-tile:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48.5' height='84' viewBox='0 0 48.5 84'%3E%3Cpath fill='none' stroke='%23fad553' stroke-width='1' d='M0,-28L24.25,-14L24.25,14L0,28L-24.25,14L-24.25,-14ZM48.5,-28L72.75,-14L72.75,14L48.5,28L24.25,14L24.25,-14ZM24.25,14L48.5,28L48.5,56L24.25,70L0,56L0,28ZM0,56L24.25,70L24.25,98L0,112L-24.25,98L-24.25,70ZM48.5,56L72.75,70L72.75,98L48.5,112L24.25,98L24.25,70Z'/%3E%3C/svg%3E");
+  --curtain-1:#6e1838;--curtain-2:#3d0b1f;--curtain-hi:rgba(242,147,181,.35);--spot:radial-gradient(ellipse 38% 70% at 50% 0%,rgba(250,213,83,.26),transparent 70%),radial-gradient(ellipse 70% 60% at 50% 100%,rgba(222,86,140,.22),transparent 70%);--card-edge:linear-gradient(130deg,rgba(250,213,83,.85),rgba(242,147,181,.55) 40%,rgba(158,31,79,.6));--card-glow:0 20px 60px rgba(0,0,0,.35),0 0 34px rgba(250,213,83,.14),0 0 110px rgba(158,31,79,.38);--lock:repeating-linear-gradient(135deg,rgba(236,160,185,.22) 0 6px,transparent 6px 12px)}
+/* Maqueta de Claude (D-029). Tokens, encabezado, botón y tarjeta encendida copiados de A2; la paleta vino, de R0 (D-053). */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--page);background-attachment:fixed;color:var(--ink);font-family:'Bricolage Grotesque',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:hover{color:var(--accent-ink)}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.hexside{position:fixed;top:0;bottom:0;width:clamp(40px,9vw,190px);pointer-events:none;z-index:0;background-image:var(--hex-tile);background-size:72.75px 126px;opacity:var(--hex-op)}
+.hexside.l{left:0;-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent)}
+.hexside.r{right:0;-webkit-mask-image:linear-gradient(270deg,#000,transparent);mask-image:linear-gradient(270deg,#000,transparent)}
+main,header,footer{position:relative;z-index:1}
+
+/* Encabezado: una sola línea; en celular se esconden los enlaces (el problema de la v3) */
+header{position:sticky;top:0;z-index:60;background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:22px;height:64px;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:.04em}
+.brand svg{width:26px;height:28px}
+.links{display:flex;gap:20px;font-weight:600;font-size:15px;color:var(--ink-2)}
+.nav .sp{flex:1}
+.icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+@media (max-width:860px){.links{display:none}}
+/* Celular: las ligas van en un menú de hamburguesa (humano, 2026-12-01) */
+.burger{display:none;font-size:18px}
+.links .mz{display:none}
+@media (max-width:860px){.burger{display:grid}
+  .links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px 20px 14px;background:var(--surface-solid);border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.28);font-size:17px}
+  .links.open a{padding:13px 0;color:var(--ink)}.links.open a+a{border-top:1px dashed var(--line)}
+  #tk[data-tk="light"] .links.open{padding-top:20px}
+  .links.open .mz{display:block;padding:10px 0 4px;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--ink-3)}}
+
+
+/* Botón de la v3 (Boton.dc.html), como clase */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:16px;border:2px solid transparent;background:linear-gradient(var(--btn-fill),var(--btn-fill)) padding-box,linear-gradient(120deg,#fad553 0%,#ec86a9 35%,#9577b6 68%,#8898d9 100%) border-box;box-shadow:var(--btn-ring),0 0 18px var(--btn-glow);color:var(--btn-ink);font:700 16px/1 'Bricolage Grotesque',sans-serif;white-space:nowrap;cursor:pointer;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--btn-ring),0 0 32px var(--btn-glow);color:var(--btn-ink)}
+.btn::before{content:"";position:absolute;left:5%;top:8%;width:30%;height:42%;border-radius:45% 60% 55% 40%;background:radial-gradient(ellipse at 30% 30%,var(--btn-hi1),transparent 72%);filter:blur(1px);pointer-events:none}
+.btn::after{content:"";position:absolute;left:9%;right:9%;bottom:7%;height:16%;border-radius:999px;background:linear-gradient(90deg,transparent,var(--btn-hi2) 18%,var(--btn-hi2) 82%,transparent);opacity:.75;filter:blur(1.5px);pointer-events:none}
+.btn span{position:relative}
+.btn.lg{padding:18px 28px;font-size:18px;border-radius:18px}
+.btn.block{display:flex;width:100%}
+.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.ghost{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:14px;border:1.5px solid var(--surface-line);color:var(--ink);font-weight:600;background:transparent;cursor:pointer}
+.ghost:hover{border-color:var(--accent-ink)}
+
+.demo{position:relative;margin:14px auto 0;width:max-content;z-index:5;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px);padding:8px;border-radius:14px;background:rgba(9,21,51,.92);border:1px dashed #8898d9;color:#fdf3e4;font:600 11px/1 'JetBrains Mono',monospace}
+.demo button{font:inherit;padding:7px 9px;border-radius:8px;border:1px solid rgba(136,152,217,.4);background:transparent;color:inherit;cursor:pointer}
+.demo button.on{background:#de568c;border-color:#de568c}
+/* Tarjeta encendida (humano, 2026-11-20): el borde degradado y el brillo del botón, en la tarjeta donde pasa la acción. */
+:root{--card-edge:linear-gradient(130deg,rgba(250,213,83,.8),rgba(236,134,169,.6) 32%,rgba(149,119,182,.45) 62%,rgba(136,152,217,.35));--card-glow:0 20px 60px rgba(0,0,0,.3),0 0 34px rgba(222,86,140,.22),0 0 110px rgba(123,83,158,.34)}
+:root:has([data-tk="light"]){--card-edge:linear-gradient(130deg,#fad553,#ec86a9 32%,#9577b6 62%,#8898d9);--card-glow:0 18px 50px rgba(123,83,158,.2),0 0 40px rgba(255,250,232,.95),0 0 100px rgba(236,134,169,.35)}
+.lit{border:1.5px solid transparent!important;background:linear-gradient(var(--surface-solid),var(--surface-solid)) padding-box,var(--card-edge) border-box!important;box-shadow:var(--card-glow)!important}
+.reg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:36px;align-items:center;padding:24px 0 70px;max-width:1040px;margin:0 auto}
+.card{padding:30px;border-radius:24px;background:var(--surface-solid);border:1px solid var(--surface-line);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{height:4px;flex:1;border-radius:4px;background:var(--line)}
+.steps i.on{background:var(--hl)}
+.kicker{font-size:12px;color:var(--accent-ink);margin:0 0 8px;display:block}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:0 0 8px}
+.sub{color:var(--ink-2);font-size:15px;line-height:1.5;margin:0 0 22px}
+.sub b{color:var(--ink)}
+label{display:block;font-size:13px;font-weight:700;margin:0 0 6px}
+.in{width:100%;height:52px;border-radius:14px;border:1.5px solid var(--surface-line);background:var(--field);color:var(--ink);font:500 16px 'Bricolage Grotesque',sans-serif;padding:0 16px;outline:none}
+.in:focus{border-color:var(--accent-ink);box-shadow:0 0 0 3px var(--btn-glow)}
+.hint{font-size:13px;color:var(--ink-3);margin:8px 0 18px;line-height:1.45}
+.link{color:var(--accent-ink);font-weight:600}
+.field{margin-bottom:18px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--ink-2);margin:0 0 12px;cursor:pointer;font-weight:500}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:#de568c;flex:none}
+.check b{color:var(--ink)}
+.rules{list-style:none;margin:0 0 18px;padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--surface-line)}
+.rules li{display:flex;gap:10px;padding:5px 0;font-size:14px;line-height:1.45;color:var(--ink-2)}
+.rules li b{color:var(--ink)}
+/* Lo que no se puede olvidar, subrayado en rojo (humano, 2026-11-27) */
+:root{--must:#ff5c72}:root:has(#tk[data-tk="light"]){--must:#c8102e}
+.must{text-decoration:underline;text-decoration-color:var(--must);text-decoration-thickness:2.5px;text-underline-offset:4px}
+.must-b{color:var(--must)!important}
+.rules li::before{content:"";flex:none;width:10px;height:11px;margin-top:5px;background:var(--hl);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.fine{font-size:12.5px;color:var(--ink-3);margin:14px 0 0;text-align:center;line-height:1.5}
+.stripe{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--surface-line);margin-bottom:12px}
+.stripe .ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--chip);font-size:20px}
+.stripe b{display:block;font-size:15px;margin-bottom:3px}
+.stripe p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.45}
+.status{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;margin:0 0 18px;border:1.5px solid var(--surface-line);background:var(--surface)}
+.status .dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--live-ink);box-shadow:0 0 12px var(--live-ink);animation:pulse 1.6s ease-in-out infinite}
+.status.warn{border-color:var(--accent-ink)}.status.warn .dot{background:var(--accent-ink);box-shadow:0 0 12px var(--accent-ink)}
+.status b{display:block;font-size:15px}.status small b{display:inline;font-size:inherit}.status small{color:var(--ink-2);font-size:13.5px;line-height:1.45}
+@keyframes pulse{50%{opacity:.35}}
+.actions{display:flex;flex-direction:column;gap:10px}
+.actions .ghost{justify-content:center}
+.done{text-align:center}
+.bow{position:relative;height:170px;display:grid;place-items:end center;margin:-6px 0 8px}
+.bow img{width:182px;height:154px;image-rendering:pixelated;position:relative}
+.bow::before{content:"";position:absolute;left:15%;right:15%;bottom:-4px;height:46px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(250,213,83,.35),transparent 70%)}
+.next{text-align:left;margin:18px 0;padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--surface-line)}
+.next .mono{font-size:12px;color:var(--accent-ink)}
+.next b{display:block;font-size:17px;margin:6px 0 4px}
+.next p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.45}
+/* El lado derecho: el escenario que lo espera y la lista de lo que falta */
+.side{text-align:center}
+.onstage{position:relative;height:250px;display:grid;place-items:end center;margin-bottom:14px;isolation:isolate}
+.onstage::before{content:"";position:absolute;left:8%;right:8%;bottom:0;height:80px;border-radius:50%;background:var(--floor-tile),radial-gradient(ellipse at center,rgba(250,213,83,.28),transparent 70%);background-size:48.5px 84px,auto;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 72%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 72%)}
+.onstage::after{content:"";position:absolute;left:30%;right:30%;top:-10px;bottom:20px;background:linear-gradient(180deg,rgba(250,213,83,.16),transparent 80%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);z-index:-1}
+.star{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:26px}
+.star img{width:156px;height:132px;image-rendering:pixelated}
+.tagname{padding:6px 12px;border-radius:999px;background:var(--chip);border:1px solid var(--surface-line);font:700 13px 'Bricolage Grotesque';backdrop-filter:blur(6px);max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tagname i{font-style:normal;color:var(--live-ink)}
+.todo{list-style:none;margin:0 auto;padding:0;max-width:340px;text-align:left}
+.todo li{display:flex;gap:12px;align-items:center;padding:9px 0;color:var(--ink-3);font-size:14.5px;border-bottom:1px solid var(--line)}
+.todo li:last-child{border-bottom:0}
+.todo li span{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--surface-line);font:700 12px 'JetBrains Mono',monospace}
+.todo li.ok{color:var(--ink-2)}.todo li.ok span{background:var(--hl);border-color:transparent;color:#091533}
+.todo li.now{color:var(--ink);font-weight:700}.todo li.now span{border-color:var(--accent-ink);color:var(--accent-ink)}
+[hidden]{display:none!important}
+@media (max-width:860px){.reg{grid-template-columns:1fr;padding-top:10px}.side{order:-1}.side .todo{display:none}.onstage{height:200px}}
+@media (max-width:520px){.wrap{padding:0 16px}.card{padding:22px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Zona del artista en modo claro (humano, 2026-11-28, D-060). En oscuro la distingue la paleta vino; en claro, que
+   es la del público, la distinguen detalles del telón de R0: la orilla que cuelga bajo el encabezado, dos franjas
+   de telón a los lados (en lugar de los hexágonos) y la tarjeta con borde morado. Se copia igual a cada pantalla R. */
+.zone{font:600 12px/1 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--zone-ink,#fad553);border:1px solid currentColor;border-radius:999px;padding:5px 9px;margin-left:-8px}
+#tk[data-tk="light"]{--zone-ink:#8c5a9e;--card-edge:linear-gradient(130deg,#fad553,#b876b0 34%,#8c5a9e 66%,#ec86a9)}
+#tk[data-tk="light"] .zone{background:rgba(184,118,176,.14)}
+#tk[data-tk="light"] header::after{content:"";position:absolute;left:0;right:0;top:100%;height:15px;pointer-events:none;
+  background:linear-gradient(#d9a441,#d9a441) 0 0/100% 2px no-repeat,
+    radial-gradient(ellipse 19px 13px at 19px 2px,rgba(255,240,246,.5) 30%,transparent 32%) 0 0/38px 15px repeat-x,
+    radial-gradient(ellipse 19px 13px at 19px 2px,#b876b0 94%,transparent 96%) 0 0/38px 15px repeat-x;
+  filter:drop-shadow(0 3px 3px rgba(123,83,158,.25))}
+#tk[data-tk="light"] .hexside{opacity:1;width:clamp(12px,2.2vw,32px);-webkit-mask-image:none;mask-image:none;
+  background:repeating-linear-gradient(90deg,#8c5a9e 0,#b876b0 9px,rgba(255,240,246,.6) 13px,#b876b0 17px,#8c5a9e 26px);
+  box-shadow:0 0 18px rgba(123,83,158,.3)}
+@media (max-width:620px){#tk[data-tk="light"] .hexside{width:7px}.zone{display:none}}
+/* Revisión técnica del 2026-12-14 (D-082). Medida en 360, 390, 768, 1024 y 1280 px, en los dos temas y en cada estado. */
+/* Los controles del sistema (calendario, reloj, listas, casillas) siguen el tema: en oscuro, sus íconos casi no se veían. */
+:root{color-scheme:dark}
+:root:has([data-tk="light"]){color-scheme:light}
+/* Un <button> no hereda la letra de la página: los botones secundarios salían con la letra del sistema. */
+button{font-family:inherit}
+/* Quien navega con teclado ve dónde está parado (los campos de texto ya tienen su propio aviso). */
+:focus-visible:not(.in){outline:2px solid var(--live-ink,currentColor);outline-offset:3px}
+/* El encabezado no aplasta sus botones cuando falta espacio. */
+.icon-btn{flex:none}
+/* Celular: el botón grande parte su texto en dos renglones en vez de empujar la tarjeta fuera de la pantalla o recortarse. */
+@media (max-width:520px){.btn.lg{white-space:normal;text-align:center;line-height:1.15;text-wrap:balance}}
+</style>
+</head>
+<body>
+<div id="tk" data-tk="dark" data-pal="vino">
+<div class="hexside l"></div><div class="hexside r"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><svg viewBox="0 0 26 28"><defs><linearGradient id="tkg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fad553"/><stop offset=".5" stop-color="#ec86a9"/><stop offset="1" stop-color="#8777cf"/></linearGradient></defs><path d="M13 1.8 L24 8 L24 20 L13 26.2 L2 20 L2 8 Z" fill="none" stroke="url(#tkg1)" stroke-width="3" stroke-linejoin="round"/><path d="M13 9.2 L18 12 L18 16.8 L13 19.6 L8 16.8 L8 12 Z" fill="#de568c"/></svg>TOKADA</a>
+    <span class="zone">TRAS BAMBALINAS</span>
+    <nav class="links"><span class="mz">TRAS BAMBALINAS</span><a href="#">En vivo</a><a href="#">Próximos eventos</a><a href="#">Cómo funciona</a><a href="#">Para artistas</a></nav>
+    <span class="sp"></span>
+    <button class="icon-btn burger" aria-label="Menú" aria-expanded="false" onclick="const n=this.closest('.nav').querySelector('.links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'));this.textContent=n.classList.contains('open')?'✕':'☰'">☰</button>
+    <button class="icon-btn" id="mode" aria-label="Cambiar a modo claro">☾</button>
+  </div>
+</header>
+<!-- Control de la maqueta (no es parte del diseño) -->
+<div class="demo" role="group" aria-label="Control de la maqueta">
+  <span>MAQUETA ▸</span>
+  <button data-s="nombre">1 · Tu nombre</button>
+  <button data-s="stripe">2 · Stripe</button>
+  <button data-s="revisando">Stripe revisando</button>
+  <button data-s="falta">Stripe pide algo</button>
+  <button data-s="listo">3 · ¡Listo!</button>
+</div>
+
+<!-- R1 Registro de artista y cobros (D-018, D-026, D-031, D-034, D-041; R-009, R-015, R-016, R-022).
+     Se llega desde R0 («Quiero presentarme») ya con la cuenta de A2: si no hay sesión, primero A2 y luego vuelve aquí. -->
+<main class="wrap">
+  <div class="reg">
+    <section class="card lit" aria-live="polite">
+      <div class="steps" aria-hidden="true"><i id="st1"></i><i id="st2"></i><i id="st3"></i></div>
+
+      <!-- 1. El nombre, y las reglas dichas otra vez antes de aceptarlas -->
+      <div id="vName">
+        <span class="mono kicker">Tras bambalinas · paso 1 de 3</span>
+        <h1>¿Cómo te anuncia tu público?</h1>
+        <p class="sub">Registrarte como artista es <b>gratis</b>. Usas tu misma cuenta de Tokada: sólo le sumamos tu lado de artista.</p>
+        <div class="field"><label for="stage">Tu nombre de artista</label><input class="in" id="stage" maxlength="30" value="Lunar Drive" autocomplete="off"><p class="hint" style="margin-bottom:0">Es el que sale en tus eventos y arriba de tu avatar en el escenario. Puede ser tu nombre, el de tu banda o el de tu compañía.</p></div>
+        <ul class="rules">
+          <li><span><b>Sólo en vivo.</b> Nada pregrabado, nada ilegal y nada +18.</span></li>
+          <li><span><b class="must-b">Confirmar es obligatorio.</b> <span class="must">3 días antes de cada show tienes 24 horas para confirmar</span>, y ahí se apartan $250 en tu tarjeta. <span class="must">Olvidarlo cuenta como falta.</span></span></li>
+          <li><span><b>Se te paga al juntar $500</b>, desglosado. Tus primeros eventos los puedes anunciar hasta 10 días antes.</span></li>
+        </ul>
+        <label class="check"><input type="checkbox" id="ok1"><span>Leí <a class="link" href="r0-tras-bambalinas.html">cómo funciona para artistas</a> y acepto las <a class="link" href="#">reglas para artistas</a>.</span></label>
+        <a class="btn lg block" href="#" id="nameBtn" style="margin-top:8px"><span>Seguir: cómo te pagamos →</span></a>
+      </div>
+
+      <!-- 2. Stripe: ellos verifican y pagan; su formulario no se diseña (como la tarjeta de A4) -->
+      <div id="vStripe" hidden>
+        <span class="mono kicker">Tras bambalinas · paso 2 de 3</span>
+        <h1>¿Dónde te pagamos?</h1>
+        <p class="sub">Tus pagos pasan por <b>Stripe</b>, la empresa que cobra los boletos. Te lleva a su página y regresas aquí al terminar.</p>
+        <div class="stripe"><span class="ico">🪪</span><div><b>Ellos verifican quién eres, no nosotros</b><p>Stripe te pide tus datos y una identificación. Así nadie puede cobrar a tu nombre.</p></div></div>
+        <div class="stripe"><span class="ico">🏦</span><div><b>Tu cuenta del banco la guarda Stripe, no Tokada</b><p>Ahí te llega lo que ganas cada vez que juntas $500.</p></div></div>
+        <div id="stWait" class="status" hidden><span class="dot"></span><div><b>Stripe está revisando tus datos</b><small>Te avisamos por correo cuando termine. Mientras, puedes armar tu avatar y preparar tu primer evento; <b>lo publicas en cuanto Stripe termine</b>.</small></div></div>
+        <div id="stMiss" class="status warn" hidden><span class="dot"></span><div><b>Stripe necesita un dato más</b><small>Pasa a veces: una foto borrosa o un dato que no coincide. El botón te lleva directo a lo que falta.</small></div></div>
+        <div class="actions">
+          <a class="btn lg block" href="#" id="stripeBtn"><span id="stripeTxt">Conectar con Stripe →</span></a>
+          <button class="ghost" id="laterBtn" hidden>Seguir mientras revisan →</button>
+        </div>
+        <p class="fine" id="stripeFine">Para publicar tu evento, Stripe tiene que haber terminado de revisar tus datos: sin eso no hay a dónde mandarte tu dinero.</p>
+      </div>
+
+      <!-- 3. Listo: la reverencia (dibujo del humano) y lo que sigue, el avatar (D-031) -->
+      <div id="vDone" class="done" hidden>
+        <div class="bow"><img src="sprites/reverencia-1.png" alt="Alguien haciendo una reverencia entre confeti" id="bowImg"></div>
+        <h1>¡Te damos la bienvenida al escenario!</h1>
+        <p class="sub"><b id="doneName">Lunar Drive</b> ya es artista de Tokada.</p>
+        <div class="next"><span class="mono">Lo que sigue</span><b>Arma tu avatar</b><p>Es lo que tu público ve de ti en la sala, y de lo que más llama la atención. Dale tu estilo.</p></div>
+        <div class="actions">
+          <a class="btn lg block" href="a5-tu-avatar.html?s=artista"><span>Armar mi avatar →</span></a>
+          <a class="ghost" href="#">Mejor primero mi evento</a>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="onstage"><div class="star"><span class="tagname"><i>★</i> <span id="tag">Lunar Drive</span></span><img src="sprites/artista-1.png" alt="" id="artSprite"></div></div>
+      <ol class="todo">
+        <li class="ok"><span>✓</span>Tu cuenta de Tokada</li>
+        <li id="t1"><span>1</span>Tu nombre de artista</li>
+        <li id="t2"><span>2</span>Dónde te pagamos (Stripe)</li>
+        <li id="t3"><span>3</span>Tu avatar</li>
+        <li><span>4</span>Tu primer evento</li>
+      </ol>
+    </aside>
+  </div>
+</main>
+
+</div>
+
+<script>
+// R1: el alta del artista. Gratis (D-026); la identidad la verifica Stripe (D-018); después, el avatar (D-031).
+// D-059: mientras Stripe revisa se puede seguir (avatar y borrador), pero publicar espera a que Stripe termine,
+// porque sin cuenta verificada no hay a dónde mandar el dinero de los boletos; y se le dice.
+const $ = id => document.getElementById(id);
+let S = 'nombre';
+function render() {
+  const step = S === 'nombre' ? 1 : S === 'listo' ? 3 : 2;
+  ['st1', 'st2', 'st3'].forEach((id, i) => $(id).classList.toggle('on', i < step));
+  $('vName').hidden = step !== 1; $('vStripe').hidden = step !== 2; $('vDone').hidden = step !== 3;
+  $('stWait').hidden = S !== 'revisando'; $('stMiss').hidden = S !== 'falta';
+  $('stripeTxt').textContent = S === 'falta' ? 'Completar en Stripe →' : S === 'revisando' ? 'Ver mi estado en Stripe' : 'Conectar con Stripe →';
+  $('laterBtn').hidden = S !== 'revisando';
+  $('nameBtn').setAttribute('aria-disabled', !$('ok1').checked);
+  // La lista del lado: lo hecho con palomita, lo de ahora resaltado.
+  ['t1', 't2', 't3'].forEach((id, i) => { const n = i + 1, li = $(id); li.className = n < step ? 'ok' : n === step ? 'now' : ''; li.firstChild.textContent = n < step ? '✓' : n; });
+  document.querySelectorAll('.demo button').forEach(b => b.classList.toggle('on', b.dataset.s === S));
+}
+document.querySelectorAll('.demo button').forEach(b => b.onclick = () => { S = b.dataset.s; if (S !== 'nombre') $('ok1').checked = true; render(); });
+$('ok1').onchange = render;
+$('nameBtn').onclick = e => { e.preventDefault(); if ($('ok1').checked) { S = 'stripe'; render(); } };
+$('stripeBtn').onclick = e => { e.preventDefault(); S = S === 'stripe' ? 'revisando' : 'listo'; render(); }; // en la maqueta, «volver de Stripe»
+$('laterBtn').onclick = () => { S = 'listo'; render(); };
+$('stage').oninput = e => { const v = e.target.value.trim() || 'Tu nombre'; $('tag').textContent = v; $('doneName').textContent = v; };
+$('mode').onclick = () => { const t = $('tk'), l = t.dataset.tk === 'dark'; t.dataset.tk = l ? 'light' : 'dark'; $('mode').textContent = l ? '☀' : '☾'; };
+const q = new URLSearchParams(location.search); if (q.get('s')) { S = q.get('s'); if (S !== 'nombre') $('ok1').checked = true; } if (q.get('mode') === 'light') { $('tk').dataset.tk = 'light'; $('mode').textContent = '☀'; }
+render();
+// El artista en el escenario (dibujo del humano, el mismo de R0) y la reverencia, cuadro a cuadro.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let a = 0, r = 0; [2, 3].forEach(i => new Image().src = 'sprites/artista-' + i + '.png'); [2, 3, 4].forEach(i => new Image().src = 'sprites/reverencia-' + i + '.png');
+  setInterval(() => { a = (a + 1) % 3; $('artSprite').src = 'sprites/artista-' + (a + 1) + '.png'; }, 320);
+  setInterval(() => { r = (r + 1) % 4; $('bowImg').src = 'sprites/reverencia-' + (r + 1) + '.png'; }, 260);
+}
+
+</script>
+</body>
+</html>
