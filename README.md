@@ -19,7 +19,8 @@ a una sala de Tokada con su boleto.
 
 | | |
 |---|---|
-| `app/` | La portada en **Next.js 16** (App Router) + React 19 + TypeScript + Tailwind v4, con datos de ejemplo. |
+| `app/` | La primera portada, en **Next.js 16** (App Router) + React 19 + TypeScript + Tailwind v4, con datos de ejemplo: [/portada-en-codigo](https://tokada.vercel.app/portada-en-codigo). La galería de pantallas también es una página de Next (`app/maquetas/`). |
+| `public/landing/` | La portada vigente (diseño v3), que es lo que se ve en `/`. |
 | `app/data/pricing.ts` | El cálculo del precio del boleto, en funciones puras, sin base de datos. |
 | `public/maquetas/` | Las **14 maquetas interactivas** del recorrido completo: el del público (entrar, comprar, el avatar, la sala, el cierre) y el del artista (registrarse, crear el evento, transmitir, cobrar). Cada una es un HTML suelto con un control «MAQUETA ▸» para recorrer sus estados, en modo claro y oscuro, de 360 px a pantalla completa. |
 
@@ -30,7 +31,8 @@ La pieza más trabajada. Una sala 3D sencilla hecha con **three.js**, con avatar
 - **Cámara ortográfica** (sin perspectiva): así cada píxel del dibujo mide lo mismo en cualquier punto de la sala, y el
   pixel art sólo crece por números enteros (×2, ×3), sin deformarse. Cada dibujo se acomoda además sobre la rejilla de
   píxeles de la pantalla para que no «baile» al caminar.
-- **Se camina** con el teclado o tocando el piso; al chocar, el avatar resbala por la orilla en vez de atorarse. Hacia
+- **Se camina** con el teclado, tocando el piso o dejando el dedo apretado (el avatar sigue al dedo, como en un
+  videojuego, y un toque corto sobre alguien abre su menú); al chocar, el avatar resbala por la orilla en vez de atorarse. Hacia
   dónde mira se decide en el espacio de la pantalla, no en el de la sala: la cámara gira hasta 30° y, si no, voltearía
   al subir o bajar.
 - **Voz por cercanía**: un círculo marca hasta dónde oyes, y quien habla lleva un aro a sus pies y un altavoz junto al

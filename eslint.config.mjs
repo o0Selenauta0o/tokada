@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // La portada v3 trae su propio motor (support.js, de Claude Design): no es código de este repo.
+    "public/landing/**",
   ]),
 ]);
 

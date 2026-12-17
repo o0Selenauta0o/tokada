@@ -28,10 +28,10 @@ import {
  * ni a preguntar qué hora es. Eso los vuelve tontos, predecibles y fáciles de
  * reutilizar — que es exactamente lo que queremos de un componente.
  *
- * `PageProps<"/">` lo genera Next solo; `searchParams` es una Promise desde
+ * `PageProps<"/portada-en-codigo">` lo genera Next solo; `searchParams` es una Promise desde
  * Next 15, por eso lleva `await`.
  */
-export default async function HomePage({ searchParams }: PageProps<"/">) {
+export default async function HomePage({ searchParams }: PageProps<"/portada-en-codigo">) {
   const params = await searchParams;
   const category = parseCategory(params.categoria);
 

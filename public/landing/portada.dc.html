@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#091533;--page:linear-gradient(180deg,#091533 0%,#110f33 24%,#170f33 50%,#120c2c 76%,#0b0820 100%);--ink:#fdf3e4;--ink-2:#c9c6ee;--ink-3:#9a9bd6;--line:rgba(136,152,217,.22);--surface:rgba(98,95,180,.16);--surface-solid:#142055;--surface-line:rgba(136,152,217,.3);--cat-on:#1d2763;--chip:rgba(98,95,180,.28);--accent:#de568c;--accent-ink:#ec86a9;--live-ink:#fad553;--btn-fill:#091533;--btn-ink:#fdf3e4;--btn-glow:rgba(236,134,169,.45);--btn-ring:0 0 0 0 transparent;--btn-hi1:#7764ac;--btn-hi2:#de568c;--nav-bg:rgba(12,11,38,.74);--field:rgba(9,21,51,.55);--hl:linear-gradient(90deg,#fad553,#f97c65 45%,#ec86a9);--hero-glow:radial-gradient(ellipse 75% 34% at 50% 62%,rgba(222,86,140,.4),transparent 72%),radial-gradient(ellipse 40% 20% at 50% 63%,rgba(250,213,83,.3),transparent 72%),radial-gradient(ellipse 62% 32% at 50% 64%,rgba(123,83,158,.34),transparent 76%),radial-gradient(ellipse 55% 30% at 12% 0%,rgba(87,38,92,.45),transparent 70%),radial-gradient(ellipse 45% 26% at 92% 8%,rgba(26,16,51,.9),transparent 70%);--hand-1:#0b2b5e;--hand-2:#2a2468;--hand-3:#1f418b;--band:linear-gradient(180deg,rgba(87,38,92,0),rgba(87,38,92,.38) 30%,rgba(98,95,180,.2));--hex-op:.22;--hex-tile:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48.5' height='84' viewBox='0 0 48.5 84'%3E%3Cpath fill='none' stroke='%23ec86a9' stroke-width='1' d='M0,-28L24.25,-14L24.25,14L0,28L-24.25,14L-24.25,-14ZM48.5,-28L72.75,-14L72.75,14L48.5,28L24.25,14L24.25,-14ZM24.25,14L48.5,28L48.5,56L24.25,70L0,56L0,28ZM0,56L24.25,70L24.25,98L0,112L-24.25,98L-24.25,70ZM48.5,56L72.75,70L72.75,98L48.5,112L24.25,98L24.25,70Z'/%3E%3C/svg%3E");--floor-tile:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48.5' height='84' viewBox='0 0 48.5 84'%3E%3Cpath fill='none' stroke='%238898d9' stroke-opacity='.38' stroke-width='1.2' d='M0,-28L24.25,-14L24.25,14L0,28L-24.25,14L-24.25,-14ZM48.5,-28L72.75,-14L72.75,14L48.5,28L24.25,14L24.25,-14ZM24.25,14L48.5,28L48.5,56L24.25,70L0,56L0,28ZM0,56L24.25,70L24.25,98L0,112L-24.25,98L-24.25,70ZM48.5,56L72.75,70L72.75,98L48.5,112L24.25,98L24.25,70Z'/%3E%3C/svg%3E")}
+:root:has([data-tk="light"]){--bg:#fbe3ea;--page:linear-gradient(180deg,#fae5bc 0%,#fbdde3 20%,#f8d3e0 60%,#efd3ec 100%);--ink:#091533;--ink-2:#2f3a73;--ink-3:#4b4fa1;--line:rgba(9,21,51,.14);--surface:rgba(236,134,169,.16);--surface-solid:#f8d2df;--surface-line:rgba(123,83,158,.32);--cat-on:#fdeaf0;--chip:rgba(123,83,158,.14);--accent:#d73878;--accent-ink:#b02a66;--live-ink:#7c2e3b;--btn-fill:#de568c;--btn-ink:#091533;--btn-glow:rgba(215,56,120,.4);--btn-ring:0 0 0 1.5px #091533;--btn-hi1:#f6b6cd;--btn-hi2:#fad553;--nav-bg:rgba(251,227,234,.8);--field:rgba(253,240,244,.75);--hl:linear-gradient(90deg,#d73878,#7b539e);--hero-glow:radial-gradient(ellipse 75% 34% at 50% 62%,rgba(255,250,232,.85),rgba(255,250,232,0) 72%),radial-gradient(ellipse 55% 26% at 50% 63%,rgba(249,124,101,.2),rgba(249,124,101,0) 72%),radial-gradient(ellipse 50% 30% at 85% 0%,rgba(232,156,215,.45),transparent 70%);--hand-1:#9577b6;--hand-2:#b876b0;--hand-3:#7b5690;--band:linear-gradient(180deg,rgba(236,134,169,0),rgba(236,134,169,.26) 35%,rgba(232,156,215,.22));--hex-op:.3}
+[data-tk-panel="sunset"]{--ink:#091533;--ink-2:#1f2a5c;--ink-3:#2e2766;--line:rgba(9,21,51,.2);--chip:rgba(9,21,51,.12);--btn-fill:#091533;--btn-ink:#fdf3e4;--btn-glow:rgba(9,21,51,.35);--btn-ring:0 0 0 0 transparent;--btn-hi1:#7764ac;--btn-hi2:#de568c}
+[data-tk-panel="night"]{--ink:#fdf3e4;--ink-2:#c9c6ee;--ink-3:#9a9bd6;--line:rgba(136,152,217,.22)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Bricolage Grotesque',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:hover{color:var(--accent-ink)}
+input[type=range]{accent-color:#de568c;width:100%;height:28px;cursor:pointer}
+input::placeholder{color:var(--ink-3)}
+@keyframes tk-marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes tk-pulse{0%,100%{box-shadow:0 0 0 0 rgba(250,213,83,.6)}50%{box-shadow:0 0 0 7px rgba(250,213,83,0)}}
+@keyframes tk-hint{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+</style>
+</helmet>
+<div data-tk="{{ mode }}" style="min-height:100vh;background:var(--page);color:var(--ink);position:relative;overflow-x:clip">
+
+  <sc-if value="{{ showSideHex }}" hint-placeholder-val="{{ true }}">
+    <div style="position:fixed;left:0;top:0;bottom:0;width:clamp(40px,9vw,190px);pointer-events:none;z-index:0;background-image:var(--hex-tile);background-size:72.75px 126px;opacity:var(--hex-op);filter:blur(.6px);-webkit-mask-image:linear-gradient(90deg,#000,transparent),linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000,transparent),linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent);mask-composite:intersect"></div>
+    <div style="position:fixed;right:0;top:0;bottom:0;width:clamp(40px,9vw,190px);pointer-events:none;z-index:0;background-image:var(--hex-tile);background-size:72.75px 126px;background-position:right top;opacity:var(--hex-op);filter:blur(.6px);-webkit-mask-image:linear-gradient(270deg,#000,transparent),linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(270deg,#000,transparent),linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent);mask-composite:intersect"></div>
+  </sc-if>
+
+  <div style="position:sticky;top:0;z-index:60;background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)">
+    <div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px clamp(6px,2vw,20px);padding:12px clamp(12px,4vw,32px);box-sizing:border-box">
+      <sc-if value="{{ showBurger }}" hint-placeholder-val="{{ false }}">
+        <span onClick="{{ toggleMenu }}" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span>
+      </sc-if>
+      <a href="#top" style="flex:none;display:flex;align-items:center;gap:8px;font:800 clamp(17px,4.4vw,22px)/1 'Bricolage Grotesque';letter-spacing:.05em;color:var(--ink)"><svg width="26" height="28" style="width:clamp(20px,5vw,26px);height:auto" viewBox="0 0 26 28"><defs><linearGradient id="tkg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fad553"></stop><stop offset=".5" stop-color="#ec86a9"></stop><stop offset="1" stop-color="#8777cf"></stop></linearGradient></defs><path d="M13 1.8 L24 8 L24 20 L13 26.2 L2 20 L2 8 Z" fill="none" stroke="url(#tkg1)" stroke-width="3" stroke-linejoin="round"></path><path d="M13 9.2 L18 12 L18 16.8 L13 19.6 L8 16.8 L8 12 Z" fill="#de568c"></path></svg>TOKADA</a>
+      <sc-if value="{{ showLinks }}" hint-placeholder-val="{{ true }}">
+        <div style="flex:none;display:flex;gap:22px;font:500 15px/1 'Bricolage Grotesque';color:var(--ink-2);white-space:nowrap">
+          <a href="#eventos">En vivo</a><a href="#eventos">Próximos eventos</a><a href="#como">Cómo funciona</a><a href="#artistas">Para artistas</a>
+        </div>
+      </sc-if>
+      <div style="{{ searchWrapStyle }}">
+        <div style="display:flex;align-items:center;gap:10px;padding:0 14px;height:42px;border-radius:12px;background:var(--field);border:1px solid var(--surface-line);box-sizing:border-box">
+          <svg width="16" height="16" viewBox="0 0 16 16" style="flex:none;color:var(--ink-3)"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+          <input value="{{ q }}" onChange="{{ onQ }}" placeholder="Busca artista, género o evento" aria-label="Buscar" style="flex:1;min-width:0;border:0;outline:none;background:transparent;color:var(--ink);font:500 15px/1 'Bricolage Grotesque'">
+        </div>
+        <sc-if value="{{ showResults }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;left:0;right:0;top:48px;z-index:70;padding:8px;border-radius:14px;background:var(--surface-solid);border:1px solid var(--surface-line);box-shadow:0 20px 50px rgba(5,10,30,.35);display:flex;flex-direction:column">
+            <sc-for list="{{ results }}" as="r" hint-placeholder-count="0">
+              <div onClick="{{ r.onClick }}" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 10px;border-radius:8px;cursor:pointer" style-hover="background:var(--chip)">
+                <span style="font:600 14px/1.25 'Bricolage Grotesque';color:var(--ink)">{{ r.title }}</span>
+                <span style="flex:none;font:600 10px/1 'JetBrains Mono';color:{{ r.tagColor }}">{{ r.tag }}</span>
+              </div>
+            </sc-for>
+            <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}"><span style="padding:10px;font:400 14px/1.3 'Bricolage Grotesque';color:var(--ink-2)">Nada con «{{ q }}» por ahora.</span></sc-if>
+          </div>
+        </sc-if>
+      </div>
+      <div style="margin-left:auto;flex:none;display:flex;align-items:center;gap:clamp(4px,1.5vw,8px)">
+        <sc-if value="{{ showSearchIcon }}" hint-placeholder-val="{{ false }}">
+          <span onClick="{{ toggleSearch }}" aria-label="Buscar" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)"><svg width="18" height="18" viewBox="0 0 16 16"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span>
+        </sc-if>
+        <sc-if value="{{ showLogin }}" hint-placeholder-val="{{ true }}"><a href="/maquetas/a2-entrar.html" style="padding:10px 12px;font:600 15px/1 'Bricolage Grotesque';white-space:nowrap">Iniciar sesión</a></sc-if>
+        <dc-import name="Boton" label="{{ navBtn }}" href="/maquetas/a2-entrar.html" size="sm" hint-size="150px,38px"></dc-import>
+        <span onClick="{{ toggleMode }}" title="Cambiar a modo claro u oscuro" style="width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);background:var(--chip);clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)" style-hover="background:var(--surface-line)">
+          <sc-if value="{{ isDark }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M14.5 11.2A6.5 6.5 0 0 1 6.8 3.5a6.5 6.5 0 1 0 7.7 7.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path></svg></sc-if>
+          <sc-if value="{{ isLight }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.7 3.7l1.4 1.4M12.9 12.9l1.4 1.4M3.7 14.3l1.4-1.4M12.9 5.1l1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></sc-if>
+        </span>
+      </div>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ toggleMenu }}" style="display:flex;flex-direction:column;padding:8px clamp(16px,4vw,32px) 18px;gap:4px;border-top:1px solid var(--line);font:600 18px/1 'Bricolage Grotesque'">
+        <a href="#eventos" style="padding:12px 0">En vivo</a><a href="#eventos" style="padding:12px 0">Próximos eventos</a><a href="#como" style="padding:12px 0">Cómo funciona</a><a href="#artistas" style="padding:12px 0">Para artistas</a><a href="#" style="padding:12px 0">Iniciar sesión</a>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="position:absolute;left:0;right:0;top:0;height:calc(clamp(620px,88vh,860px) + 560px);background:var(--hero-glow);pointer-events:none;z-index:0"></div>
+  <div id="top" style="position:relative;overflow:hidden;min-height:clamp(620px,88vh,860px);display:flex;align-items:center;justify-content:center;z-index:1">
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <symbol id="hand-open" viewBox="0 0 100 220"><g fill="currentColor"><rect x="30" y="140" width="40" height="90" rx="16"></rect><rect x="20" y="86" width="60" height="70" rx="24"></rect><rect x="21" y="44" width="13" height="58" rx="6.5"></rect><rect x="36" y="22" width="13" height="74" rx="6.5"></rect><rect x="51" y="14" width="13" height="80" rx="6.5"></rect><rect x="66" y="26" width="13" height="70" rx="6.5"></rect><rect x="78" y="84" width="14" height="50" rx="7" transform="rotate(32 85 130)"></rect></g></symbol>
+        <symbol id="hand-rock" viewBox="0 0 100 220"><g fill="currentColor"><rect x="30" y="140" width="40" height="90" rx="16"></rect><rect x="20" y="86" width="60" height="70" rx="24"></rect><rect x="21" y="36" width="13" height="66" rx="6.5"></rect><rect x="36" y="76" width="13" height="24" rx="6.5"></rect><rect x="51" y="74" width="13" height="24" rx="6.5"></rect><rect x="66" y="24" width="13" height="72" rx="6.5"></rect><rect x="30" y="100" width="44" height="14" rx="7"></rect></g></symbol>
+        <symbol id="hand-peace" viewBox="0 0 100 220"><g fill="currentColor"><rect x="30" y="140" width="40" height="90" rx="16"></rect><rect x="20" y="86" width="60" height="70" rx="24"></rect><rect x="21" y="78" width="13" height="24" rx="6.5"></rect><rect x="36" y="74" width="13" height="26" rx="6.5"></rect><rect x="50" y="16" width="13" height="80" rx="6.5" transform="rotate(-9 56 94)"></rect><rect x="65" y="22" width="13" height="74" rx="6.5" transform="rotate(11 71 94)"></rect><rect x="28" y="100" width="44" height="14" rx="7"></rect></g></symbol>
+      </defs>
+    </svg>
+    <div style="position:absolute;inset:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)">
+    <sc-for list="{{ hands }}" as="h" hint-placeholder-count="0">
+      <svg viewBox="0 0 100 220" style="{{ h.style }}"><use href="{{ h.sym }}"></use></svg>
+    </sc-for>
+    </div>
+    <span style="position:absolute;top:18px;right:clamp(16px,4vw,32px);padding:6px 10px;border:1px dashed var(--surface-line);border-radius:6px;font:500 10px/1.3 'JetBrains Mono';color:var(--ink-3);z-index:2">ESPACIO RESERVADO · ILUSTRACIÓN DE MANOS</span>
+    <div style="position:relative;z-index:3;max-width:1040px;padding:72px clamp(16px,4vw,32px) clamp(110px,16vh,170px);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px">
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 18px;background:var(--chip);clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%);font:500 12px/1.2 'JetBrains Mono';color:var(--ink-2);letter-spacing:.04em">{{ liveDot }}<span>{{ liveRooms }} SALAS EN VIVO AHORA · {{ totalLive }} PERSONAS ADENTRO</span></div>
+      <sc-if value="{{ hlConcierto }}" hint-placeholder-val="{{ true }}">
+        <h1 style="margin:0;font:800 clamp(44px,8.4vw,116px)/.92 'Bricolage Grotesque';letter-spacing:-.045em;text-wrap:balance">El concierto es en vivo.<br><span style="background:var(--hl);-webkit-background-clip:text;background-clip:text;color:transparent">El público también.</span></h1>
+      </sc-if>
+      <sc-if value="{{ hlMomento }}" hint-placeholder-val="{{ false }}">
+        <h1 style="margin:0;font:800 clamp(44px,8.4vw,116px)/.92 'Bricolage Grotesque';letter-spacing:-.045em;text-wrap:balance">Vive el momento<br><span style="background:var(--hl);-webkit-background-clip:text;background-clip:text;color:transparent">con gente de tus gustos.</span></h1>
+      </sc-if>
+      <sc-if value="{{ hlMano }}" hint-placeholder-val="{{ false }}">
+        <h1 style="margin:0;font:800 clamp(44px,8.4vw,116px)/.92 'Bricolage Grotesque';letter-spacing:-.045em;text-wrap:balance">Levanta la mano,<br><span style="background:var(--hl);-webkit-background-clip:text;background-clip:text;color:transparent">ya empezó el show.</span></h1>
+      </sc-if>
+      <p style="margin:0;max-width:600px;font:400 clamp(17px,1.6vw,21px)/1.45 'Bricolage Grotesque';color:var(--ink-2);text-wrap:pretty">Entra con tu avatar a la sala del artista, camina entre la gente y platica con quien quieras. Lo que pasa esa noche, pasa una sola vez.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
+        <dc-import name="Boton" label="Crear mi avatar — gratis" href="/maquetas/a2-entrar.html" size="lg" hint-size="280px,58px"></dc-import>
+        <dc-import name="Boton" label="Probar la sala ↓" size="lg" variant="ghost" action="{{ tryRoom }}" hint-size="200px,58px"></dc-import>
+      </div>
+      <div style="display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:center;font:500 11px/1 'JetBrains Mono';color:var(--ink-3);letter-spacing:.03em">
+        <span style="display:flex;align-items:center;gap:7px"><span style="width:8px;height:9px;background:var(--accent);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)"></span>SIN DESCARGAR NADA</span>
+        <span style="display:flex;align-items:center;gap:7px"><span style="width:8px;height:9px;background:var(--accent);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)"></span>CREAR TU AVATAR ES GRATIS</span>
+        <span style="display:flex;align-items:center;gap:7px"><span style="width:8px;height:9px;background:var(--accent);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)"></span>PAGAS SOLO LA ENTRADA</span>
+      </div>
+    </div>
+    <div style="position:absolute;left:0;right:0;bottom:22px;z-index:4;display:flex;justify-content:center">
+      <div onClick="{{ toggleHow }}" role="button" tabIndex="0" style="width:min(640px,86vw);display:flex;flex-direction:column;align-items:center;gap:12px;cursor:pointer">
+        <span style="font:600 12px/1.3 'JetBrains Mono';color:var(--ink-2);letter-spacing:.05em">¿QUE CÓMO FUNCIONA TOKADA? PUES…</span>
+        <div style="width:100%;display:flex;align-items:center;gap:14px">
+          <div style="flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--accent))"></div>
+          <span style="{{ howArrowStyle }}"><svg width="18" height="18" viewBox="0 0 18 18" style="{{ howChevron }}"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+          <div style="flex:1;height:2px;background:linear-gradient(270deg,transparent,var(--accent))"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="como" style="position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,32px);box-sizing:border-box">
+    <div ref="{{ measureRef }}" style="width:100%;height:0"></div>
+    <div style="{{ howWrapStyle }}"><div style="min-height:0;overflow:hidden"><div style="{{ howInnerStyle }}">
+      <div id="volumen" style="display:flex;flex-direction:column;gap:18px;padding:28px 0 22px">
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 32px">
+          <h3 style="margin:0;font:800 clamp(28px,3.2vw,40px)/1 'Bricolage Grotesque';letter-spacing:-.03em;text-wrap:balance">Si quieres hablar con alguien, te acercas.</h3>
+          <p style="margin:0;max-width:540px;font:400 16px/1.45 'Bricolage Grotesque';color:var(--ink-2);text-wrap:pretty">El volumen de cada persona depende de qué tan lejos esté de ti. Nadie puede gritarle a toda la sala: para que te oigan, tienes que estar cerca. Así los troles se quedan hablando solos.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:stretch">
+          <div style="flex:1 1 200px;padding:20px;background:var(--surface-solid);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);display:flex;flex-direction:column;gap:10px"><span style="font:600 11px/1 'JetBrains Mono';color:var(--accent-ink)">SILENCIAR</span><span style="font:700 19px/1.2 'Bricolage Grotesque'">Un toque sobre su avatar y deja de sonar para ti.</span><span style="font:400 14px/1.45 'Bricolage Grotesque';color:var(--ink-2)">Puedes deshacerlo cuando quieras desde tu celular.</span></div>
+          <div style="flex:2.6 1 420px;padding:clamp(12px,2.4vw,18px) clamp(14px,2.4vw,22px);background:var(--surface-solid);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px 20px">
+              <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><span style="font:800 clamp(34px,5vw,64px)/.9 'Bricolage Grotesque';letter-spacing:-.04em;background:var(--hl);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px">{{ distVol }}%</span><span style="font:600 11px/1.3 'JetBrains Mono';color:var(--ink-2)">MUEVE A MARA<br>DISTANCIA {{ distLabel }} M</span></div>
+              <span style="max-width:260px;font:500 clamp(13px,1.4vw,15px)/1.35 'Bricolage Grotesque';color:var(--ink-2)">{{ distText }}</span>
+            </div>
+            <div style="position:relative;height:100px;border-bottom:2px solid var(--ink);margin-bottom:18px">
+              <div style="position:absolute;left:0;bottom:0"><dc-import name="Avatar" hint-size="64px,95px" label="Tú" you="{{ true }}" sprite="player"></dc-import></div>
+              <div style="position:absolute;left:12.5%;right:25%;bottom:0;height:100%;border-left:1px dashed var(--ink-3);border-right:1px dashed var(--ink-3);pointer-events:none"></div>
+              <span style="position:absolute;right:25%;bottom:-20px;transform:translateX(50%);font:500 10px/1 'JetBrains Mono';color:var(--ink-2);white-space:nowrap">6 M · YA NO SE OYE</span>
+              <span style="position:absolute;left:12.5%;bottom:-20px;transform:translateX(-50%);font:500 10px/1 'JetBrains Mono';color:var(--ink-2)">1 M</span>
+              <div style="{{ maraTrackStyle }}"><dc-import name="Avatar" hint-size="64px,95px" label="Mara" sprite="p8"></dc-import></div>
+            </div>
+            <input type="range" min="0.5" max="8" step="0.1" value="{{ dist }}" onChange="{{ onDist }}" aria-label="Distancia a Mara">
+          </div>
+          <div style="flex:1 1 200px;padding:20px;background:var(--surface-solid);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);display:flex;flex-direction:column;gap:10px"><span style="font:600 11px/1 'JetBrains Mono';color:var(--accent-ink)">PEDIR PERMISO</span><span style="font:700 19px/1.2 'Bricolage Grotesque'">Nadie te habla en privado sin que aceptes.</span><span style="font:400 14px/1.45 'Bricolage Grotesque';color:var(--ink-2)">Las solicitudes llegan a tu celular y tú decides.</span></div>
+        </div>
+      </div>
+      <div style="position:relative;border-radius:28px;overflow:hidden;background:#0c1640;border:1px solid rgba(136,152,217,.3);color:#fdf3e4">
+        <div style="{{ roomWrapStyle }}">
+          <div tabIndex="0" onClick="{{ onFloorClick }}" onKeyDown="{{ onKey }}" onPointerMove="{{ onDragMove }}" onPointerUp="{{ onDragEnd }}" onPointerCancel="{{ onDragEnd }}" style="{{ stageStyle }}">
+            <div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 45% 45% at 44% 30%,rgba(222,86,140,.28),transparent 70%),radial-gradient(ellipse 40% 40% at 45% 78%,rgba(135,119,207,.25),transparent 70%),radial-gradient(ellipse 30% 25% at 50% 12%,rgba(250,213,83,.14),transparent 70%)"></div>
+            <div style="position:absolute;left:400px;top:0;width:320px;height:150px;overflow:hidden;background:repeating-linear-gradient(135deg,#1a2461 0 10px,#141d52 10px 20px);border:1px solid rgba(136,152,217,.3);display:flex;align-items:flex-start;justify-content:space-between;padding:12px;box-sizing:border-box;pointer-events:none;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)">
+              <span style="font:500 11px/1.2 'JetBrains Mono';color:#9a9bd6">[ video en vivo del artista ]</span>
+              <span style="padding:4px 10px;background:#fad553;color:#091533;font:700 11px/1 'JetBrains Mono';clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,6px 100%,0 50%)">EN VIVO</span>
+            </div>
+            <div style="position:absolute;left:260px;top:100px;width:600px;height:600px;transform:rotateX(60deg) rotateZ(-45deg);transform-style:preserve-3d;background-color:#111a4a;background-image:var(--floor-tile);background-size:48.5px 84px;box-shadow:0 0 0 2px rgba(136,152,217,.2),0 0 80px rgba(222,86,140,.15);cursor:crosshair">
+              <sc-for list="{{ litHex }}" as="hx" hint-placeholder-count="0"><div style="{{ hx.style }}"></div></sc-for>
+              <div style="{{ ring1 }}"></div>
+              <div style="{{ ring2 }}"></div>
+              <div style="position:absolute;left:380px;top:220px;width:220px;height:36px;transform-origin:top;transform:rotateX(90deg);background:#2a2468"></div>
+              <div style="position:absolute;left:380px;top:0;width:36px;height:220px;transform-origin:left;transform:rotateY(-90deg);background:#1f1a55"></div>
+              <div style="position:absolute;left:380px;top:0;width:220px;height:220px;transform:translateZ(36px);background:#3a3184;background-image:radial-gradient(circle at 50% 50%,rgba(236,134,169,.55),transparent 65%)"></div>
+              <div style="position:absolute;left:470px;top:440px;width:90px;height:60px;transform:translateZ(1px);border-radius:10px;background:rgba(135,119,207,.3);border:2px solid rgba(135,119,207,.75)"></div>
+            </div>
+            <span style="position:absolute;left:770px;top:478px;font:600 10px/1 'JetBrains Mono';color:#c9c0f5;pointer-events:none;z-index:300">PISTA · BAILA</span>
+
+            <div style="position:absolute;left:560px;top:234px;transform:translate(-50%,-100%);z-index:235;pointer-events:none"><dc-import name="Avatar" hint-size="117px,122px" sprite="artist" px="{{ spx }}" label="Lunar Drive" tag-bg="#fad553" tag-fg="#091533"></dc-import></div>
+
+            <sc-for list="{{ people }}" as="p" hint-placeholder-count="0">
+              <div onClick="{{ p.onClick }}" onPointerDown="{{ p.onDown }}" title="{{ p.title }}" style="{{ p.wrapStyle }}">
+                <dc-import name="Avatar" hint-size="64px,95px" sprite="{{ p.sprite }}" px="{{ spx }}" label="{{ p.label }}" muted="{{ p.muted }}" flip="{{ p.flip }}" held="{{ p.held }}" you="{{ p.you }}"></dc-import>
+              </div>
+            </sc-for>
+            <sc-for list="{{ bubbles }}" as="b" hint-placeholder-count="0"><div style="{{ b.style }}">{{ b.line }}</div></sc-for>
+
+            <sc-if value="{{ showStageCaption }}" hint-placeholder-val="{{ true }}">
+              <div style="position:absolute;left:740px;top:24px;width:230px;z-index:600;display:flex;flex-direction:column;gap:8px;pointer-events:none">
+                <span style="font:600 12px/1 'JetBrains Mono';color:#ec86a9">EL ESCENARIO</span>
+                <span style="font:400 15px/1.4 'Bricolage Grotesque';color:#c9c6ee">Lunar Drive se oye igual en toda la sala, estés donde estés.</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{ showHint }}" hint-placeholder-val="{{ true }}">
+              <div style="position:absolute;left:460px;top:604px;z-index:940;pointer-events:none;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:rgba(253,243,228,.1);border:1px solid rgba(253,243,228,.22);font:500 13px/1 'JetBrains Mono';color:#fdf3e4;animation:tk-hint 1.8s ease-in-out infinite">ARRÁSTRATE, TOCA EL PISO O USA LAS FLECHAS</div>
+            </sc-if>
+
+            <sc-if value="{{ showPhone }}" hint-placeholder-val="{{ true }}">
+              <div onClick="{{ stop }}" style="position:absolute;left:996px;top:56px;width:264px;height:548px;z-index:960;transform:rotate(3deg);border-radius:40px;background:#060e26;padding:10px;box-sizing:border-box;box-shadow:0 40px 80px rgba(3,8,24,.55),0 0 0 1.5px rgba(136,152,217,.3),0 0 40px rgba(222,86,140,.2);cursor:default">
+                <div style="width:100%;height:100%;border-radius:31px;background:#fbe9ef;color:#091533;overflow:hidden;display:flex;flex-direction:column">
+                  <div style="display:flex;justify-content:space-between;padding:14px 20px 6px;font:600 11px/1 'JetBrains Mono';white-space:nowrap"><span>{{ clock }}</span><span>Sala · {{ inRoom }}/50</span></div>
+                  <div style="display:flex;align-items:center;gap:10px;padding:10px 16px">
+                    <div style="width:38px;height:42px;background:#8777cf;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)"></div>
+                    <div style="display:flex;flex-direction:column;gap:3px"><span style="font:700 15px/1 'Bricolage Grotesque'">Vale (tú)</span><span style="font:400 12px/1 'Bricolage Grotesque';color:#4b4fa1">Rock, cumbia y gatos</span></div>
+                  </div>
+                  <sc-if value="{{ reqPending }}" hint-placeholder-val="{{ true }}">
+                    <div style="margin:6px 12px;padding:14px;border-radius:18px;background:#091533;color:#fdf3e4;display:flex;flex-direction:column;gap:10px">
+                      <span style="font:600 10px/1 'JetBrains Mono';color:#ec86a9">SOLICITUD DE VOZ</span>
+                      <span style="font:600 15px/1.25 'Bricolage Grotesque'">{{ reqName }} quiere platicar contigo</span>
+                      <span style="font:400 12px/1.3 'Bricolage Grotesque';color:#c9c6ee">Está a {{ reqDist }} m · {{ reqCommon }}</span>
+                      <div style="display:flex;gap:6px"><span onClick="{{ acceptReq }}" style="flex:1;text-align:center;padding:10px 0;border-radius:10px;background:#de568c;color:#091533;font:700 13px/1 'Bricolage Grotesque';cursor:pointer">Aceptar</span><span onClick="{{ declineReq }}" style="flex:1;text-align:center;padding:10px 0;border-radius:10px;border:1px solid rgba(253,243,228,.3);font:600 13px/1 'Bricolage Grotesque';cursor:pointer">Ahora no</span></div>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ reqNone }}" hint-placeholder-val="{{ false }}">
+                    <div style="margin:6px 12px;padding:14px;border-radius:18px;border:1.5px dashed #d9a8c0;display:flex;flex-direction:column;gap:6px">
+                      <span style="font:600 10px/1 'JetBrains Mono';color:#4b4fa1">SOLICITUDES</span>
+                      <span style="font:500 14px/1.3 'Bricolage Grotesque';color:#2f3a73">Sin solicitudes nuevas. Te avisamos aquí.</span>
+                    </div>
+                  </sc-if>
+                  <div style="padding:10px 16px 4px;font:600 10px/1 'JetBrains Mono';color:#4b4fa1">CERCA DE TI · VOLUMEN</div>
+                  <div style="display:flex;flex-direction:column;padding:0 12px">
+                    <sc-for list="{{ nearby }}" as="n" hint-placeholder-count="4">
+                      <div style="display:grid;grid-template-columns:48px minmax(0,1fr) 34px auto;align-items:center;gap:7px;padding:7px 4px;font:600 13px/1 'Bricolage Grotesque'">
+                        <span style="{{ n.nameStyle }}">{{ n.label }}</span>
+                        <span style="height:6px;border-radius:3px;background:#f0c9d8;overflow:hidden;display:block"><span style="{{ n.barStyle }}"></span></span>
+                        <span style="font:500 10px/1 'JetBrains Mono';color:#4b4fa1">{{ n.distLabel }}</span>
+                        <span onClick="{{ n.onToggle }}" style="{{ n.btnStyle }}">{{ n.btnLabel }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div style="margin-top:auto;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #f0c9d8;padding:12px 6px 16px;text-align:center;font:600 11px/1 'Bricolage Grotesque';color:#4b4fa1">
+                    <span style="color:#091533">Sala</span><span>Perfil</span>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+        <sc-if value="{{ showGuide }}" hint-placeholder-val="{{ true }}">
+          <div onClick="{{ stop }}" style="{{ guideStyle }}">
+            <div style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center"><span style="font:600 11px/1 'JetBrains Mono';color:#ec86a9">PRUÉBALO AQUÍ</span><span style="font:500 11px/1 'JetBrains Mono';color:#9a9bd6">{{ stepsDone }}/3</span></div>
+            <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+              <div style="{{ s.rowStyle }}">
+                <span style="{{ s.dotStyle }}">{{ s.mark }}</span>
+                <div style="display:flex;flex-direction:column;gap:4px"><span style="font:700 15px/1.2 'Bricolage Grotesque'">{{ s.title }}</span><span style="font:400 13px/1.35 'Bricolage Grotesque';color:#c9c6ee">{{ s.desc }}</span></div>
+              </div>
+            </sc-for>
+            <sc-if value="{{ allDone }}" hint-placeholder-val="{{ false }}">
+              <div style="grid-column:1/-1;display:flex;flex-direction:column;gap:10px;padding-top:10px;border-top:1px solid rgba(136,152,217,.25)">
+                <span style="font:700 16px/1.25 'Bricolage Grotesque'">Listo. Ya sabes usar una sala.</span>
+                <span onClick="{{ resetDemo }}" style="text-align:center;font:500 12px/1 'JetBrains Mono';color:#9a9bd6;cursor:pointer">REPETIR</span>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+      </div>
+      <div style="margin-top:22px;display:flex;gap:14px;flex-wrap:wrap">
+        <dc-import name="Boton" label="Cómo funciona para el público" size="md" href="#como-funciona-publico" hint-size="280px,48px"></dc-import>
+        <dc-import name="Boton" label="Cómo funciona para artistas" size="md" variant="ghost" href="/maquetas/r0-tras-bambalinas.html" hint-size="270px,48px"></dc-import>
+      </div>
+    </div></div></div>
+  </div>
+
+  <div style="position:relative;z-index:1;margin-top:{{ marqTop }};border-top:1px solid;border-bottom:1px solid;border-image:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent) 1;overflow:hidden;padding:15px 0">{{ marquee }}</div>
+
+  <div id="eventos" style="position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:80px clamp(16px,4vw,32px) 0;box-sizing:border-box">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <span style="font:600 12px/1 'JetBrains Mono';color:var(--accent-ink);letter-spacing:.06em">¿QUÉ SE TE ANTOJA HOY?</span>
+        <h2 style="margin:0;font:800 clamp(34px,4.4vw,52px)/1 'Bricolage Grotesque';letter-spacing:-.03em">Elige tu tipo de noche</h2>
+      </div>
+    </div>
+    <div style="margin-top:28px;display:flex;align-items:center;gap:clamp(2px,1vw,12px)">
+      <span onClick="{{ catPrev }}" aria-label="Anterior" style="flex:none;width:clamp(22px,4vw,48px);height:clamp(52px,11vw,84px);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-2);transition:color .2s,transform .2s" style-hover="color:var(--accent-ink);transform:translateX(-3px)"><svg width="24" height="58" viewBox="0 0 24 58" style="width:clamp(14px,3.4vw,24px);height:auto"><path d="M20 4L4 29l16 25" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+    <div ref="{{ catRef }}" onScroll="{{ onCatScroll }}" style="flex:1;min-width:0;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:22px 0;margin:-18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)">
+      <sc-for list="{{ cats }}" as="c" hint-placeholder-count="5">
+        <div style="{{ c.glow }}"><div onClick="{{ c.onClick }}" style="{{ c.outer }}">
+          <div style="{{ c.inner }}">
+            <span style="font:700 clamp(16px,4vw,21px)/1 'Bricolage Grotesque';color:var(--ink)">{{ c.label }}</span>
+            <span style="font:400 clamp(11px,3vw,13px)/1.2 'Bricolage Grotesque';color:var(--ink-2)">{{ c.sub }}</span>
+            <span style="{{ c.countStyle }}">{{ c.count }}</span>
+          </div>
+        </div></div>
+      </sc-for>
+    </div>
+      <span onClick="{{ catNext }}" aria-label="Siguiente" style="flex:none;width:clamp(22px,4vw,48px);height:clamp(52px,11vw,84px);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-2);transition:color .2s,transform .2s" style-hover="color:var(--accent-ink);transform:translateX(3px)"><svg width="24" height="58" viewBox="0 0 24 58" style="width:clamp(14px,3.4vw,24px);height:auto"><path d="M4 4l16 25L4 54" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+    </div>
+    <sc-if value="{{ showGenres }}" hint-placeholder-val="{{ true }}">
+      <div style="margin-top:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span style="font:600 11px/1 'JetBrains Mono';color:var(--ink-3);margin-right:6px;letter-spacing:.06em">GÉNEROS</span>
+        <sc-for list="{{ genres }}" as="g" hint-placeholder-count="8">
+          <span onClick="{{ g.onClick }}" style="{{ g.style }}">{{ g.label }}</span>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <div style="margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:40px 36px;align-items:start">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+          <h3 style="margin:0;font:800 32px/1 'Bricolage Grotesque';letter-spacing:-.02em">Lo más esperado</h3>
+          <span style="font:500 11px/1 'JetBrains Mono';color:var(--ink-3)">PRECIO FIJO · 50 LUGARES POR SALA</span>
+        </div>
+        <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ true }}">
+          <div style="padding:20px 22px;background:var(--surface);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+            <div style="display:flex;flex-direction:column;gap:8px;min-width:0;flex:1 1 200px">
+              <span style="font:600 11px/1 'JetBrains Mono';color:var(--live-ink);letter-spacing:.05em">EL PRÓXIMO EMPIEZA EN</span>
+              <span style="font:700 18px/1.2 'Bricolage Grotesque'">{{ nextTitle }}</span>
+            </div>
+            <div style="display:flex;gap:8px">
+              <sc-for list="{{ countdown }}" as="cd" hint-placeholder-count="4">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:6px;min-width:56px;padding:11px 6px;background:var(--chip);clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)"><span style="font:700 26px/1 'JetBrains Mono'">{{ cd.v }}</span><span style="font:500 9px/1 'JetBrains Mono';color:var(--ink-3)">{{ cd.u }}</span></div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ upcoming }}" as="e" hint-placeholder-count="4">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;padding:16px 0;border-bottom:1px solid var(--line)">
+              <div style="flex:none;width:58px;height:66px;background:repeating-linear-gradient(135deg,var(--surface-solid) 0 8px,var(--chip) 8px 16px);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)"></div>
+              <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:6px">
+                <span style="font:700 18px/1.2 'Bricolage Grotesque'">{{ e.title }}</span>
+                <span style="font:500 11px/1 'JetBrains Mono';color:var(--ink-3)">{{ e.when }} · {{ e.genreLabel }}</span>
+                <span style="{{ e.leftStyle }}">{{ e.leftLabel }}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:14px;margin-left:auto">
+                <span style="font:700 20px/1 'Bricolage Grotesque'">{{ e.priceLabel }}</span>
+                <dc-import name="Boton" label="{{ e.btn }}" size="sm" variant="{{ e.variant }}" action="{{ e.onClick }}" hint-size="140px,38px"></dc-import>
+              </div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ noUpcoming }}" hint-placeholder-val="{{ false }}"><span style="padding:24px 0;font:400 16px/1.4 'Bricolage Grotesque';color:var(--ink-2)">Todavía no hay eventos próximos con este filtro.</span></sc-if>
+          <div style="margin-top:18px"><dc-import name="Boton" label="{{ exploreLabel }}" size="md" block="{{ true }}" href="#explorar" hint-size="100%,48px"></dc-import></div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+          <h3 style="margin:0;font:800 32px/1 'Bricolage Grotesque';letter-spacing:-.02em;display:flex;align-items:center;gap:12px">En vivo ahora {{ liveDot }}</h3>
+          <span style="font:500 11px/1 'JetBrains Mono';color:var(--ink-3)">SOLO EN VIVO · NO HAY REPETICIONES</span>
+        </div>
+        <sc-if value="{{ hasLive }}" hint-placeholder-val="{{ true }}">
+          <div style="background:var(--surface);clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px);padding:14px;display:flex;flex-direction:column;gap:18px">
+            <div style="position:relative;aspect-ratio:16/10;background:repeating-linear-gradient(135deg,var(--surface-solid) 0 10px,var(--chip) 10px 20px);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);display:flex;align-items:center;justify-content:center">
+              <span style="font:500 11px/1 'JetBrains Mono';color:var(--ink-3)">[ video en vivo del artista ]</span>
+              <span style="position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:7px;padding:6px 14px;background:#fad553;color:#091533;font:700 11px/1 'JetBrains Mono';clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%)"><span style="width:6px;height:6px;border-radius:50%;background:#091533"></span>EN VIVO</span>
+              <span style="position:absolute;top:14px;right:14px;padding:6px 10px;border-radius:6px;background:rgba(9,21,51,.8);color:#fdf3e4;font:600 11px/1 'JetBrains Mono'">{{ lv.count }}/50</span>
+              <span onClick="{{ livePrev }}" aria-label="Sala anterior" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:40px;height:46px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(9,21,51,.75);color:#fdf3e4;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M9 2L4 7l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+              <span onClick="{{ liveNext }}" aria-label="Sala siguiente" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);width:40px;height:46px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(9,21,51,.75);color:#fdf3e4;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+              <div style="position:absolute;left:14px;right:14px;bottom:14px;height:5px;border-radius:3px;background:rgba(9,21,51,.5);overflow:hidden"><div style="{{ lv.fillStyle }}"></div></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;padding:0 6px 6px">
+              <div style="display:flex;flex-direction:column;gap:8px;min-width:0;flex:1 1 220px">
+                <span style="font:800 28px/1.05 'Bricolage Grotesque';letter-spacing:-.02em">{{ lv.name }}</span>
+                <span style="font:400 15px/1.3 'Bricolage Grotesque';color:var(--ink-2)">{{ lv.desc }}</span>
+                <span style="font:500 12px/1.4 'JetBrains Mono';color:var(--ink-3)">EMPEZÓ A LAS {{ lv.start }} · TERMINA A LAS {{ lv.end }}</span>
+                <span style="{{ lv.leftStyle }}">{{ lv.leftLabel }}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px;flex:0 1 auto">
+                <sc-if value="{{ lv.open }}" hint-placeholder-val="{{ true }}">
+                  <span style="font:500 13px/1.2 'Bricolage Grotesque';color:var(--ink-2)">Alcanza tu lugar por</span>
+                  <span style="display:flex;align-items:baseline;gap:10px"><span style="font:800 40px/1 'Bricolage Grotesque';letter-spacing:-.03em;color:var(--live-ink)">{{ lv.priceNow }}</span><span style="font:500 12px/1 'JetBrains Mono';color:var(--ink-3)">(precio actual)</span></span>
+                  <span style="font:500 11px/1 'JetBrains Mono';color:var(--ink-3)">EMPEZÓ EN <span style="text-decoration:line-through">{{ lv.base }}</span> · BAJA MIENTRAS AVANZA</span>
+                  <div style="margin-top:6px"><dc-import name="Boton" label="Entrar a la sala" href="/maquetas/a7-la-sala.html" size="md" action="{{ enterLive }}" hint-size="170px,46px"></dc-import></div>
+                </sc-if>
+                <sc-if value="{{ lv.full }}" hint-placeholder-val="{{ false }}">
+                  <span style="font:700 22px/1.1 'Bricolage Grotesque'">Sala llena</span>
+                  <span onClick="{{ liveNext }}" style="font:600 12px/1 'JetBrains Mono';color:var(--accent-ink);cursor:pointer">VER OTRA SALA →</span>
+                </sc-if>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:center">
+            <sc-for list="{{ liveDots }}" as="d" hint-placeholder-count="3"><span onClick="{{ d.onClick }}" style="{{ d.style }}"></span></sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ noLive }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:40px 28px;background:var(--surface);clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px);display:flex;flex-direction:column;gap:8px">
+            <span style="font:700 22px/1.2 'Bricolage Grotesque'">Ahorita no hay nada en vivo con este filtro.</span>
+            <span style="font:400 16px/1.4 'Bricolage Grotesque';color:var(--ink-2)">Mira lo más esperado y compra tu boleto antes de que empiece.</span>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+
+  <div id="proximos" style="position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:90px clamp(16px,4vw,32px) 0;box-sizing:border-box">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <span style="font:600 12px/1 'JetBrains Mono';color:var(--accent-ink);letter-spacing:.06em">ESTA SEMANA Y LA QUE SIGUE</span>
+        <h2 style="margin:0;font:800 clamp(30px,3.8vw,44px)/1 'Bricolage Grotesque';letter-spacing:-.03em">Próximos eventos</h2>
+      </div>
+      <a href="#explorar" style="font:600 13px/1 'JetBrains Mono';color:var(--accent-ink);letter-spacing:.04em">VER TODOS →</a>
+    </div>
+    <div style="margin-top:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px">
+      <sc-for list="{{ common }}" as="e" hint-placeholder-count="9">
+        <div style="display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--surface-line);border-radius:16px;overflow:hidden;transition:transform .2s,border-color .2s" style-hover="transform:translateY(-3px);border-color:var(--accent)">
+          <div style="position:relative;aspect-ratio:16/8;background:repeating-linear-gradient(135deg,var(--surface-solid) 0 10px,var(--chip) 10px 20px);display:flex;align-items:center;justify-content:center">
+            <span style="font:500 10px/1 'JetBrains Mono';color:var(--ink-3)">[ imagen del evento ]</span>
+            <span style="position:absolute;top:12px;left:12px;padding:6px 10px;border-radius:8px;background:rgba(9,21,51,.85);color:#fdf3e4;font:600 11px/1 'JetBrains Mono'">{{ e.when }}</span>
+            <span style="position:absolute;top:12px;right:12px;padding:6px 10px;border-radius:8px;background:var(--chip);backdrop-filter:blur(6px);color:var(--ink);font:600 10px/1 'JetBrains Mono'">{{ e.catLabel }}</span>
+          </div>
+          <div style="padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1">
+            <span style="font:700 18px/1.2 'Bricolage Grotesque';text-wrap:pretty">{{ e.title }}</span>
+            <span style="font:500 11px/1 'JetBrains Mono';color:var(--ink-3)">{{ e.genreLabel }} · {{ e.time }}</span>
+            <span style="{{ e.leftStyle }}">{{ e.leftLabel }}</span>
+            <div style="margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <span style="font:700 20px/1 'Bricolage Grotesque'">{{ e.priceLabel }}</span>
+              <dc-import name="Boton" label="{{ e.btn }}" size="sm" variant="{{ e.variant }}" action="{{ e.onClick }}" hint-size="140px,38px"></dc-import>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div id="artistas" style="position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:80px clamp(16px,4vw,32px) 0;box-sizing:border-box">
+    <div data-tk-panel="sunset" style="padding:clamp(24px,3.5vw,44px);background:linear-gradient(115deg,#fad553 0%,#f97c65 28%,#ec86a9 55%,#b876b0 80%,#8777cf 100%);color:#091533;clip-path:polygon(36px 0,100% 0,100% calc(100% - 36px),calc(100% - 36px) 100%,0 100%,0 36px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 40px;align-items:center">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <span style="font:600 13px/1 'JetBrains Mono';letter-spacing:.06em">PARA ARTISTAS</span>
+        <h2 style="margin:0;font:800 clamp(34px,4.4vw,56px)/.95 'Bricolage Grotesque';letter-spacing:-.04em;text-wrap:balance">¿Tocas, actúas, bailas o haces reír?</h2>
+        <p style="margin:0;font:400 17px/1.45 'Bricolage Grotesque';text-wrap:pretty">Publica tu evento y cobra por entrar. Tú pones la hora, la duración y el precio; nosotros ponemos la sala y el público. Solo en vivo: lo que pasa esa noche, pasó esa noche.</p>
+        <div style="display:flex;flex-direction:column;gap:9px;font:600 16px/1.35 'Bricolage Grotesque'">
+          <span style="display:flex;gap:12px;align-items:baseline"><span style="flex:none;width:12px;height:14px;background:#091533;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)"></span>Cada evento tiene una sala de 50 lugares.</span>
+          <span style="display:flex;gap:12px;align-items:baseline"><span style="flex:none;width:12px;height:14px;background:#091533;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)"></span>Te quedas con el 80 % de cada boleto, después de impuestos y comisiones.</span>
+          <span style="display:flex;gap:12px;align-items:baseline"><span style="flex:none;width:12px;height:14px;background:#091533;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)"></span>El precio baja mientras el evento avanza: quien llega tarde paga menos.</span>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">
+          <dc-import name="Boton" label="Publicar mi evento →" href="/maquetas/r1-registro-de-artista.html" size="md" hint-size="210px,48px"></dc-import>
+          <dc-import name="Boton" label="Cómo funciona para artistas" size="md" variant="ghost" href="/maquetas/r0-tras-bambalinas.html" hint-size="260px,48px"></dc-import>
+        </div>
+      </div>
+      <div data-tk-panel="night" style="padding:24px;background:#091533;color:#fdf3e4;clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px);display:flex;flex-direction:column;gap:16px">
+        <span style="font:600 12px/1 'JetBrains Mono';color:#ec86a9">CALCULA LO QUE GANAS</span>
+        <div style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;font:600 15px/1 'Bricolage Grotesque'"><span>Precio del boleto</span><span style="font-family:'JetBrains Mono'">${{ price }}</span></div><input type="range" min="50" max="500" step="10" value="{{ price }}" onChange="{{ onPrice }}" aria-label="Precio"></div>
+        <div style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;font:600 15px/1 'Bricolage Grotesque'"><span>Personas en la sala</span><span style="font-family:'JetBrains Mono'">{{ seats }} de 50</span></div><input type="range" min="5" max="50" step="1" value="{{ seats }}" onChange="{{ onSeats }}" aria-label="Personas"></div>
+        <div style="display:flex;flex-direction:column;gap:7px;padding:12px 14px;border-radius:10px;background:rgba(136,152,217,.1);font:500 14px/1.25 'Bricolage Grotesque';color:#c9c6ee">
+          <div style="display:flex;justify-content:space-between;gap:12px"><span>Boleto</span><span style="font-family:'JetBrains Mono'">${{ price }}</span></div>
+          <div style="display:flex;justify-content:space-between;gap:12px"><span>IVA incluido (16 %)</span><span style="font-family:'JetBrains Mono'">−{{ ivaL }}</span></div>
+          <div style="display:flex;justify-content:space-between;gap:12px"><span>Comisión del cobro (aprox.)</span><span style="font-family:'JetBrains Mono'">−{{ feeL }}</span></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding-top:7px;border-top:1px solid rgba(136,152,217,.25);color:#fdf3e4;font-weight:700"><span>Tu 80 % de lo que queda</span><span style="font-family:'JetBrains Mono'">{{ perTicket }}</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <span style="font:500 14px/1 'Bricolage Grotesque';color:#c9c6ee">Ganas en una noche</span>
+          <span style="font:800 46px/1 'Bricolage Grotesque';letter-spacing:-.03em;color:#fad553">{{ earn }}</span>
+          <span style="font:400 11px/1.5 'JetBrains Mono';color:#9a9bd6">{{ seats }} PERSONAS × {{ perTicket }} POR BOLETO. ESTIMADO CON PRECIO COMPLETO; QUIEN LLEGA TARDE PAGA MENOS. LA COMISIÓN EXACTA DEPENDE DEL MÉTODO DE PAGO.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:relative;z-index:1;max-width:960px;margin:0 auto;padding:110px clamp(16px,4vw,32px) 40px;box-sizing:border-box">
+    <h2 style="margin:0 0 32px;font:800 clamp(34px,4.4vw,48px)/1 'Bricolage Grotesque';letter-spacing:-.03em">Preguntas que nos hacen</h2>
+    <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6">
+      <div style="border-top:1px solid var(--line)">
+        <div onClick="{{ f.onClick }}" style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer;font:600 clamp(18px,2vw,22px)/1.25 'Bricolage Grotesque'" style-hover="color:var(--accent-ink)"><span>{{ f.q }}</span><span style="{{ f.iconStyle }}">+</span></div>
+        <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:0 56px 24px 0;font:400 18px/1.55 'Bricolage Grotesque';color:var(--ink-2);text-wrap:pretty">{{ f.a }}</p></sc-if>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:80px clamp(16px,4vw,32px) 110px;box-sizing:border-box;text-align:center;display:flex;flex-direction:column;align-items:center;gap:30px">
+    <h2 style="margin:0;font:800 clamp(46px,8vw,110px)/.92 'Bricolage Grotesque';letter-spacing:-.045em;text-wrap:balance">Esta noche hay <span style="background:var(--hl);-webkit-background-clip:text;background-clip:text;color:transparent">{{ freeSeats }} lugares</span> libres.</h2>
+    <dc-import name="Boton" label="Crear mi avatar y entrar" href="/maquetas/a2-entrar.html" size="lg" hint-size="280px,58px"></dc-import>
+  </div>
+
+  <div style="position:relative;z-index:1;border-top:1px solid var(--line)">
+    <div style="max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:36px clamp(16px,4vw,32px);box-sizing:border-box;font:400 14px/1.3 'Bricolage Grotesque';color:var(--ink-2)">
+      <span style="display:flex;align-items:center;gap:8px;font:800 18px/1 'Bricolage Grotesque';letter-spacing:.05em;color:var(--ink)"><svg width="18" height="20" viewBox="0 0 26 28"><path d="M13 1.8 L24 8 L24 20 L13 26.2 L2 20 L2 8 Z" fill="none" stroke="#de568c" stroke-width="3" stroke-linejoin="round"></path></svg>TOKADA</span>
+      <div style="display:flex;gap:10px 24px;flex-wrap:wrap"><a href="#como-funciona-publico">Cómo funciona para el público</a><a href="/maquetas/r0-tras-bambalinas.html">Cómo funciona para artistas</a><a href="#">Términos</a><a href="#">Privacidad</a></div>
+      <span>© 2026 · Solo en vivo</span>
+    </div>
+  </div>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:999;display:flex;align-items:center;gap:14px;padding:12px 14px 12px 20px;border-radius:14px;background:#fdf3e4;color:#091533;font:600 15px/1.2 'Bricolage Grotesque';box-shadow:0 14px 40px rgba(5,10,30,.4),0 0 0 1.5px #ec86a9;max-width:calc(100vw - 32px);box-sizing:border-box">
+      <span>{{ toastText }}</span>
+      <sc-if value="{{ toastUndo }}" hint-placeholder-val="{{ false }}"><span onClick="{{ undo }}" style="flex:none;padding:8px 14px;border-radius:10px;background:#091533;color:#fdf3e4;font:700 13px/1 'Bricolage Grotesque';cursor:pointer">Deshacer</span></sc-if>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;mode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Tema&quot;},&quot;headline&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;concierto&quot;,&quot;momento&quot;,&quot;mano&quot;],&quot;default&quot;:&quot;concierto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Hero&quot;},&quot;howOpenDefault&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sala demo&quot;},&quot;showGuide&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sala demo&quot;},&quot;liveCounters&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sala demo&quot;}}">
+const PK = '#de568c', Y = '#fad553', V = '#8777cf', B = '#8898d9', CO = '#f97c65', M = '#b876b0';
+const PEOPLE = [
+  { id: 'tere', sprite: 'p1', label: 'Tere, 67', u: 230, v: 200, color: B, skin: '#f1c9a5', hair: '#e4ded3', acc: 'bun', speaking: true, line: 'Mi nieta me trajo. ¡Qué bonito!' },
+  { id: 'dani', sprite: 'p2', label: 'Dani', u: 470, v: 330, color: '#4b4fa1', skin: '#a86f4c', hair: '#2a1d17', acc: 'none', speaking: true, line: 'ESTO ESTÁ ABURRIDOOOO' },
+  { id: 'mara', sprite: 'p8', label: 'Mara', u: 360, v: 300, color: CO, skin: '#e8b892', hair: '#c9772e', acc: 'bun', speaking: true, line: '¿Ya oíste el disco nuevo?' },
+  { id: 'ro', sprite: 'p4', label: 'Ro', u: 420, v: 470, color: Y, skin: '#6b4530', hair: '#1b1b1b', acc: 'cap', speaking: false },
+  { id: 'ines', sprite: 'p5', label: 'Inés', u: 330, v: 420, color: M, skin: '#6b4530', hair: '#2a1d17', acc: 'none', speaking: true, line: 'Esta parte es mi favorita' },
+  { id: 'kenji', sprite: 'p6', label: 'Kenji', u: 120, v: 250, color: V, skin: '#f6d7c0', hair: '#1b1b1b', acc: 'cap', speaking: true, line: '¿Alguien más de Monterrey?' },
+  { id: 'leo', sprite: 'p7', label: 'Leo', u: 200, v: 470, color: B, skin: '#d9a27a', hair: '#2a1d17', acc: 'none', speaking: false },
+  { id: 'sol', sprite: 'p9', label: 'Sol', u: 250, v: 545, color: PK, skin: '#a86f4c', hair: '#5a3a22', acc: 'bun', speaking: true, line: 'Vámonos a la pista' },
+  { id: 'pau', sprite: 'p3', label: 'Pau', u: 60, v: 390, color: Y, skin: '#f1c9a5', hair: '#c9772e', acc: 'none', speaking: false },
+];
+const REQS = [{ id: 'mara', common: 'También le gusta el rock alternativo' }, { id: 'tere', common: 'También sigue a Lunar Drive' }];
+const UP = [
+  { id: 'u1', title: 'Bajo el Puente — 10 años de cumbia', cat: 'Conciertos', genre: 'Cumbia', inH: 5.5, price: 250, left: 3 },
+  { id: 'u2', title: 'La Butaca — Monólogos de medianoche', cat: 'Comedia', genre: 'Stand-up', inH: 27, price: 150, left: 18 },
+  { id: 'u10', title: 'Cardumen — Rock de garage', cat: 'Conciertos', genre: 'Rock', inH: 31, price: 160, left: 12 },
+  { id: 'u3', title: 'Andrea Lumbre — Sesión en la azotea', cat: 'Sesiones', genre: 'Acústico', inH: 50, price: 120, left: 22 },
+  { id: 'u11', title: 'Nube Rosa — Pop de habitación', cat: 'Conciertos', genre: 'Pop', inH: 70, price: 140, left: 35 },
+  { id: 'u4', title: 'Marisol Vega — Noche de banda', cat: 'Conciertos', genre: 'Regional mexicano', inH: 76, price: 300, left: 50 },
+  { id: 'u5', title: 'Ruido Blanco — Indie en vivo', cat: 'Conciertos', genre: 'Indie', inH: 98, price: 180, left: 31 },
+  { id: 'u6', title: 'Colectivo Raíz — Danza contemporánea', cat: 'Danza', genre: 'Contemporánea', inH: 122, price: 180, left: 27 },
+  { id: 'u7', title: 'Vía Láctea Trío — Jazz a media luz', cat: 'Conciertos', genre: 'Jazz', inH: 148, price: 220, left: 9 },
+  { id: 'u8', title: 'Teatro Fugaz — Dos sillas y un perro', cat: 'Teatro', genre: 'Obra corta', inH: 190, price: 200, left: 41 },
+  { id: 'u12', title: 'Los Tlacuaches — Son jarocho', cat: 'Conciertos', genre: 'Regional mexicano', inH: 12, price: 130, left: 28 },
+  { id: 'u13', title: 'Micro Abierto — Comedia de barrio', cat: 'Comedia', genre: 'Stand-up', inH: 44, price: 90, left: 33 },
+  { id: 'u14', title: 'Luz de Bengala — Hip hop en vivo', cat: 'Conciertos', genre: 'Hip hop', inH: 58, price: 170, left: 19 },
+  { id: 'u15', title: 'Hilo Rojo — Sesión de piano', cat: 'Sesiones', genre: 'Acústico', inH: 86, price: 110, left: 40 },
+  { id: 'u16', title: 'Óxido — Metal sin frenos', cat: 'Conciertos', genre: 'Metal', inH: 110, price: 190, left: 24 },
+  { id: 'u17', title: 'Cuerpo Sur — Danza urbana', cat: 'Danza', genre: 'Urbana', inH: 170, price: 150, left: 37 },
+  { id: 'u9', title: 'KX-9 — Maratón electrónico', cat: 'Conciertos', genre: 'Electrónica', inH: 262, price: 350, left: 50 },
+];
+const LIVE = [
+  { id: 'l1', name: 'Lunar Drive', desc: 'Disco nuevo en vivo · Rock alternativo', cat: 'Conciertos', genre: 'Rock', agoM: 42, durM: 120, base: 280 },
+  { id: 'l2', name: 'Sofía Quintero', desc: 'Sesión acústica · Cantautora', cat: 'Sesiones', genre: 'Acústico', agoM: 75, durM: 100, base: 200, count: 46 },
+  { id: 'l3', name: 'Risa Corta', desc: 'Open mic de comedia', cat: 'Comedia', genre: 'Stand-up', agoM: 20, durM: 90, base: 120, count: 31 },
+  { id: 'l4', name: 'Prisma', desc: 'Set de cierre · Electrónica', cat: 'Conciertos', genre: 'Electrónica', agoM: 110, durM: 180, base: 300, count: 50 },
+];
+const CATS = [['Conciertos', 'Rock, cumbia, jazz y más'], ['Sesiones', 'Acústicas y en corto'], ['Teatro', 'Obras cortas'], ['Danza', 'Contemporánea y más'], ['Comedia', 'Stand-up y open mic']];
+const GENRES = ['Todos', 'Rock', 'Pop', 'Indie', 'Jazz', 'Cumbia', 'Electrónica', 'Hip hop', 'Regional mexicano', 'Metal', 'Reggaetón'];
+const FAQS = [
+  ['¿Tengo que descargar algo?', 'No. Tokada funciona en el navegador de tu computadora o celular. Entras, creas tu avatar y listo.'],
+  ['¿Cuántas personas caben en una sala?', '50. Cuando se llena, se llena: por eso el contador de lugares es real.'],
+  ['¿Qué hago si alguien me molesta?', 'Tócalo y elige «Silenciar»: deja de sonar para ti al instante. Si es algo grave, usa «Reportar» sin salir del concierto.'],
+  ['¿Puedo ver el concierto después?', 'No. En Tokada todo es en vivo y no hay repeticiones. Por eso vale la pena estar ahí.'],
+  ['¿Cuánto cuesta?', 'Crear tu avatar es gratis. Solo pagas la entrada del evento al que quieras ir, y si ya empezó, te sale más barata.'],
+  ['Soy artista, ¿cuánto me toca?', 'El 80 % de cada boleto, después de impuestos y comisiones. Tú pones la hora, la duración y el precio de entrada.'],
+];
+const HANDS = [
+  [6, -8, 130, 24, 'open', 1, true], [16, -15, 115, 12, 'rock', 2, true], [27, -19, 105, 5, 'peace', 3, false], [38, -22, 100, -2, 'open', 2, false],
+  [62, -22, 100, 3, 'rock', 1, false], [73, -19, 105, -6, 'open', 3, true], [84, -15, 115, -12, 'peace', 2, false], [94, -8, 130, -24, 'open', 1, false],
+  [-1, 30, 120, 58, 'rock', 3, true], [0, 56, 100, 72, 'peace', 2, true], [101, 30, 120, -58, 'open', 3, false], [100, 56, 100, -72, 'rock', 2, false],
+];
+const MARQ = ['Kenji entró a la sala de Lunar Drive', 'Sofía Quintero: «Gracias por estar aquí»', 'Quedan 4 lugares con Sofía Quintero', 'Risa Corta empezó su open mic', 'Prisma llenó su sala', 'Lunar Drive: «Esta va para los del fondo»', 'Tere entró a la sala de Lunar Drive', 'Quedan 3 lugares para Bajo el Puente'];
+const DAYS = ['DOM', 'LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB'], MON = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+const HEXP = r => `polygon(${r}px 0,calc(100% - ${r}px) 0,100% 50%,calc(100% - ${r}px) 100%,${r}px 100%,0 50%)`;
+const HEXV = 'polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)';
+const START = { u: 250, v: 330 };
+const HW = 48.5, HH = 42;
+const vol = d => d <= 1 ? 1 : d >= 6 ? 0 : 1 - (d - 1) / 5;
+const scr = (u, v) => ({ x: 560 + (u + v - 600) * 0.70710678, y: 400 + (v - u) * 0.35355339 });
+const money = n => '$' + Math.round(n).toLocaleString('es-MX');
+const pad = n => String(n).padStart(2, '0');
+const hm = t => { const d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const hexAt = (u, v) => {
+  let best = null, bd = 1e9; const k0 = Math.round(v / HH);
+  for (let k = k0 - 1; k <= k0 + 1; k++) { const off = (k & 1) ? HW / 2 : 0; const j0 = Math.round((u - off) / HW);
+    for (let j = j0 - 1; j <= j0 + 1; j++) { const cx = j * HW + off, cy = k * HH, d = (cx - u) ** 2 + (cy - v) ** 2; if (d < bd) { bd = d; best = { cx, cy, key: j + ':' + k }; } } }
+  return best;
+};
+
+class Component extends DCLogic {
+  t0 = Date.now();
+  urlMode = (() => { try { return new URLSearchParams(location.search).get('mode'); } catch (e) { return null; } })();
+  state = {
+    mode: null, vw: 1400, w: 1216, now: Date.now(), inRoom: 38,
+    you: { ...START }, muted: { dani: true }, moved: false, mutedSomeone: false, reqIdx: 0, toast: null,
+    dist: 2.5, cat: 'Conciertos', genre: 'Todos', bought: {}, allUp: false, liveIdx: 0,
+    faq: 0, price: 200, seats: 40, howOpen: !!this.props.howOpenDefault, q: '', searchOpen: false, menuOpen: false,
+  };
+  measureRef = React.createRef(); catRef = React.createRef();
+
+  componentDidMount() {
+    const fit = () => { const el = this.measureRef.current; this.setState({ vw: window.innerWidth, w: el ? el.clientWidth : Math.min(1216, window.innerWidth - 32) }); };
+    fit(); this.onWin = fit; setTimeout(() => { const el = this.catRef.current; if (el) el.scrollLeft = CATS.length * (this.cstep || 244); }, 80); window.addEventListener('resize', fit);
+    this.tick = setInterval(() => this.setState(s => ({ now: Date.now(), inRoom: (this.props.liveCounters ?? true) && Math.random() < .25 ? Math.max(30, Math.min(49, s.inRoom + (Math.random() < .6 ? 1 : -1))) : s.inRoom })), 1000);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onWin); clearInterval(this.tick); clearTimeout(this.tt); }
+
+  showToast(text, undo) { clearTimeout(this.tt); this.setState({ toast: { text, undo } }); this.tt = setTimeout(() => this.setState({ toast: null }), 3400); }
+  scrollToId(id) { setTimeout(() => { const el = document.getElementById(id); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' }); }, 60); }
+  moveTo(u, v) {
+    u = Math.max(25, Math.min(575, u)); v = Math.max(25, Math.min(575, v));
+    if (u > 365 && v < 235) { if (235 - v < u - 365) v = 235; else u = 365; }
+    this.setState({ you: { u, v }, moved: true });
+  }
+  toggleMute(id) {
+    const was = !!this.state.muted[id], p = PEOPLE.find(x => x.id === id);
+    this.setState(s => ({ muted: { ...s.muted, [id]: !was }, mutedSomeone: s.mutedSomeone || !was }));
+    this.showToast(was ? `Ya oyes a ${p.label.split(',')[0]} otra vez` : `Silenciaste a ${p.label.split(',')[0]}. No se entera.`, { id, prev: was });
+  }
+
+  renderVals() {
+    const s = this.state, P = this.props;
+    const mode = s.mode || this.urlMode || P.mode || 'dark';
+    const mobile = s.vw < 760, wide = s.vw >= 1240;
+    const cw = mobile ? 168 : 230; this.cstep = cw + 14;
+    const filt = e => (!s.cat || e.cat === s.cat) && (s.cat !== 'Conciertos' || s.genre === 'Todos' || e.genre === s.genre);
+
+    // viewer
+    const mid = !mobile && s.w < 1180;
+    const scale = mobile ? s.w / 540 : mid ? s.w / 1000 : Math.min(1, s.w / 1280);
+    const ys = scr(s.you.u, s.you.v);
+    const viewH = mobile ? Math.round(470 * scale) : mid ? Math.round(600 * scale) : Math.round(660 * scale);
+    const cam = scr((s.dragging ? s.camYou : s.you).u, (s.dragging ? s.camYou : s.you).v);
+    const clampN = (n, a, b) => Math.max(a, Math.min(b, n));
+    const offX = mid ? -140 * scale : mobile ? clampN(s.w / 2 - cam.x * scale, s.w - 1010 * scale, -110 * scale) : 0;
+    const offY = mobile ? clampN(viewH / 2 - (cam.y - 50) * scale, viewH - 660 * scale, 0) : 0;
+    const spk = Math.max(2, Math.round(3 * scale)), spx = spk / scale;
+    this.vs = scale; this.spx = spx;
+    const ease = 'left .7s cubic-bezier(.3,.7,.2,1), top .7s cubic-bezier(.3,.7,.2,1)';
+    const people = PEOPLE.map(p => {
+      const d = Math.hypot(p.u - s.you.u, p.v - s.you.v) / 50, muted = !!s.muted[p.id], vv = muted ? 0 : vol(d), { x, y } = scr(p.u, p.v);
+      return { ...p, d, vol: vv, muted, you: false, title: muted ? 'Toca para volver a oírlo' : 'Toca para silenciar', speakingNow: p.speaking && vv > 0,
+        bubbleShow: !!p.line && p.speaking && !muted && vv > 0.04,
+        wrapStyle: { position: 'absolute', left: x, top: y, transform: 'translate(-50%,-100%)', zIndex: Math.round(y), cursor: 'pointer' }, held: false, flip: ['kenji', 'mara', 'ines', 'ro'].includes(p.id), onDown: null,
+        onClick: e => { e.stopPropagation(); this.toggleMute(p.id); } };
+    });
+    people.push({ id: 'you', sprite: 'player', label: 'Tú', you: true, muted: false, held: !!s.dragging, title: 'Arrástrame',
+      wrapStyle: { position: 'absolute', left: ys.x, top: ys.y, transform: s.dragging ? 'translate(-50%,-100%) translateY(-6px)' : 'translate(-50%,-100%)', zIndex: s.dragging ? 950 : Math.round(ys.y), transition: s.dragging ? 'transform .12s' : ease + ', transform .12s, z-index 0s', cursor: s.dragging ? 'grabbing' : 'grab', touchAction: 'none' },
+      onClick: e => e.stopPropagation(),
+      onDown: e => { e.stopPropagation(); e.preventDefault(); try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {} this.setState({ dragging: true, camYou: { ...s.you } }); } });
+    const seen = {}, litHex = [];
+    people.forEach(p => { const h = p.you ? hexAt(s.you.u, s.you.v) : hexAt(p.u, p.v); if (seen[h.key] && !p.you) return; seen[h.key] = 1;
+      litHex.push({ style: { position: 'absolute', left: h.cx - HW / 2, top: h.cy - 28, width: HW, height: 56, clipPath: HEXV, pointerEvents: 'none', transition: p.you ? ease : 'none',
+        background: p.you ? 'radial-gradient(circle,rgba(250,213,83,.85),rgba(222,86,140,.45) 60%,rgba(222,86,140,.12))' : p.muted ? 'rgba(136,152,217,.12)' : 'radial-gradient(circle,rgba(253,243,228,.5),rgba(136,152,217,.16) 75%)' } }); });
+    const ring = (r, a) => ({ position: 'absolute', left: s.you.u - r, top: s.you.v - r, width: r * 2, height: r * 2, borderRadius: '50%', boxSizing: 'border-box', transition: ease, pointerEvents: 'none', border: `2px dashed rgba(236,134,169,${a})` });
+    const nearby = people.filter(p => !p.you).sort((a, b) => a.d - b.d).slice(0, 5).map(p => ({
+      label: p.label.split(',')[0], distLabel: p.d.toFixed(1) + 'm',
+      nameStyle: { color: p.muted ? '#8b86b8' : '#091533', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+      barStyle: { display: 'block', height: '100%', width: Math.round(p.vol * 100) + '%', background: p.vol > 0.6 ? '#d73878' : p.vol > 0.2 ? '#9577b6' : '#c9b6d9', borderRadius: 3, transition: 'width .5s' },
+      btnLabel: p.muted ? 'Activar' : 'Silenciar',
+      btnStyle: { padding: '5px 7px', borderRadius: 6, background: p.muted ? '#091533' : '#f3cbdb', color: p.muted ? '#fdf3e4' : '#091533', font: "600 10px/1 'Bricolage Grotesque'", cursor: 'pointer' },
+      onToggle: () => this.toggleMute(p.id) }));
+    const mara = people.find(p => p.id === 'mara');
+    const flags = [s.moved, mara.vol >= 0.75 && !mara.muted, s.mutedSomeone], cur = flags.findIndex(f => !f);
+    const steps = [['Camina', 'Arrastra tu avatar, toca el piso o usa las flechas.'], ['Acércate a Mara', 'Mientras más cerca, más fuerte la oyes.'], ['Silencia a alguien', 'Toca a cualquier avatar. Prueba con Kenji.']].map(([title, desc], i) => {
+      const done = flags[i], active = i === cur;
+      return { title, desc, mark: done ? '✓' : String(i + 1),
+        rowStyle: { display: 'grid', gridTemplateColumns: '28px 1fr', gap: 12, alignItems: 'start', opacity: done || active ? 1 : 0.45, transition: 'opacity .3s' },
+        dotStyle: { width: 26, height: 28, display: 'flex', alignItems: 'center', justifyContent: 'center', font: "700 12px/1 'JetBrains Mono'", clipPath: HEXV, background: done ? PK : active ? 'rgba(222,86,140,.35)' : 'rgba(136,152,217,.2)', color: done ? '#091533' : '#fdf3e4' } };
+    });
+    const tags = people.map(p => { const q = p.you ? ys : scr(p.u, p.v); return { id: p.id, x0: q.x - 46, x1: q.x + 46, y0: q.y - 110, y1: q.y - 84 }; });
+    tags.push({ id: 'guide', x0: 20, x1: 280, y0: 15, y1: mobile ? 0 : 340 }, { id: 'screen', x0: 395, x1: 725, y0: 0, y1: 155 });
+    const hit = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0, placed = [], bubbles = [];
+    people.filter(p => p.bubbleShow && p.vol > 0.15).sort((a, b) => b.vol - a.vol).forEach(p => {
+      if (bubbles.length >= 2) return;
+      const { x, y } = scr(p.u, p.v), w = p.line.length * 6.6 + 24, top = y - 140, h = 28;
+      for (const [x0, tf] of [[x - w / 2, 'translate(-50%,-100%)'], [x - 10, 'translate(-10px,-100%)'], [x - w + 10, 'translate(calc(-100% + 10px),-100%)']]) {
+        const r = { x0, x1: x0 + w, y0: top - h, y1: top + 4 };
+        if (tags.some(t => t.id !== p.id && hit(r, t)) || placed.some(b => hit(r, b))) continue;
+        placed.push(r);
+        bubbles.push({ line: p.line, style: { position: 'absolute', top, left: x, transform: tf, zIndex: 800, whiteSpace: 'nowrap', padding: '7px 11px', borderRadius: '12px 12px 12px 3px', background: '#fdf3e4', color: '#091533', font: "600 12px/1.2 'Bricolage Grotesque'", opacity: Math.max(0.15, p.vol), filter: p.vol < 0.35 ? 'blur(.6px)' : 'none', pointerEvents: 'none', boxShadow: '0 6px 16px rgba(3,8,24,.3)' } });
+        break;
+      }
+    });
+    const req = REQS[s.reqIdx], reqP = req && people.find(p => p.id === req.id);
+
+    // events
+    const now = s.now;
+    const live = LIVE.map(l => {
+      const start = Math.floor((this.t0 - l.agoM * 60e3) / 300e3) * 300e3, end = start + l.durM * 60e3;
+      const prog = Math.max(0, Math.min(1, (now - start) / (end - start))), count = l.id === 'l1' ? s.inRoom : l.count;
+      return { ...l, start, end, prog, count, priceNowN: Math.round(l.base * (1 - 0.6 * prog) / 5) * 5 };
+    });
+    const ups = UP.map(e => ({ ...e, at: Math.ceil((this.t0 + e.inH * 3600e3) / 1800e3) * 1800e3 })).sort((a, b) => a.at - b.at);
+    const upF = ups.filter(filt), liveF = live.filter(filt);
+    const upShown = upF.slice(0, 4).map(e => {
+      const d = new Date(e.at), got = !!s.bought[e.id];
+      return { ...e, when: `${DAYS[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]} · ${hm(e.at)}`, genreLabel: e.genre.toUpperCase(),
+        leftLabel: e.left >= 50 ? 'Quedan 50 lugares' : `Quedan ${e.left} lugares`,
+        leftStyle: { font: "600 13px/1 'Bricolage Grotesque'", color: e.left <= 10 ? 'var(--accent-ink)' : 'var(--ink-2)' },
+        priceLabel: money(e.price), btn: got ? '✓ Tienes boleto' : 'Comprar boleto', variant: got ? 'ghost' : 'solid',
+        onClick: () => { this.setState(st => ({ bought: { ...st.bought, [e.id]: !got } })); if (!got) this.showToast(`Listo, tienes boleto para ${e.title.split(' — ')[0]}.`); } };
+    });
+    const shownIds = upShown.map(e => e.id);
+    const common = ups.filter(e => !shownIds.includes(e.id)).slice(0, 9).map(e => {
+      const d = new Date(e.at), got = !!s.bought[e.id];
+      return { id: e.id, title: e.title, when: `${DAYS[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`, time: hm(e.at), catLabel: e.cat.toUpperCase(), genreLabel: e.genre.toUpperCase(),
+        leftLabel: `Quedan ${e.left} lugares`, leftStyle: { font: "600 13px/1 'Bricolage Grotesque'", color: e.left <= 10 ? 'var(--accent-ink)' : 'var(--ink-2)' },
+        priceLabel: money(e.price), btn: got ? '✓ Tienes boleto' : 'Comprar boleto', variant: got ? 'ghost' : 'solid',
+        onClick: () => { this.setState(st => ({ bought: { ...st.bought, [e.id]: !got } })); if (!got) this.showToast(`Listo, tienes boleto para ${e.title.split(' — ')[0]}.`); } };
+    });
+    const next = upF[0];
+    let diff = next ? Math.max(0, next.at - now) / 1000 : 0;
+    const li = liveF.length ? ((s.liveIdx % liveF.length) + liveF.length) % liveF.length : 0, L = liveF[li];
+    const lv = L ? { name: L.name, desc: L.desc, count: L.count, start: hm(L.start), end: hm(L.end), open: L.count < 50, full: L.count >= 50,
+      leftLabel: L.count >= 50 ? 'No quedan lugares' : `Quedan ${50 - L.count} lugares`,
+      leftStyle: { font: "600 14px/1 'Bricolage Grotesque'", color: 50 - L.count <= 10 ? 'var(--accent-ink)' : 'var(--ink-2)' },
+      priceNow: money(L.priceNowN), base: money(L.base),
+      fillStyle: { height: '100%', width: (L.count / 50 * 100) + '%', background: L.count >= 50 ? '#8898d9' : 'linear-gradient(90deg,#fad553,#de568c)', transition: 'width .6s' } } : {};
+    const totalLive = live.reduce((a, l) => a + l.count, 0);
+    const freeSeats = live.reduce((a, l) => a + Math.max(0, 50 - l.count), 0);
+
+    const cats = CATS.map(([c, sub]) => {
+      const on = s.cat === c, nl = live.filter(l => l.cat === c).length, nu = ups.filter(e => e.cat === c).length;
+      return { label: c, sub, count: `${nl ? nl + ' EN VIVO · ' : ''}${nu} PRÓXIMOS`,
+        onClick: () => this.setState({ cat: on ? null : c, genre: 'Todos', liveIdx: 0 }),
+        outer: { flex: 'none', width: cw, height: mobile ? 80 : 108, clipPath: HEXP(24), padding: 2, boxSizing: 'border-box', cursor: 'pointer', scrollSnapAlign: 'start', background: on ? 'linear-gradient(120deg,#fad553,#fad553 30%,#ec86a9 65%,#8777cf)' : 'var(--surface-line)', transition: 'background .2s' },
+        inner: { width: '100%', height: '100%', clipPath: HEXP(23), background: on ? 'var(--cat-on)' : 'var(--surface-solid)', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center', gap: mobile ? 4 : 6, padding: mobile ? '0 24px' : '0 34px', boxSizing: 'border-box' },
+        glow: { flex: 'none', filter: on ? 'drop-shadow(0 0 6px rgba(250,213,83,.95)) drop-shadow(0 0 16px rgba(250,213,83,.6))' : 'none', transition: 'filter .3s' },
+        countStyle: { font: "600 10px/1 'JetBrains Mono'", color: on ? 'var(--live-ink)' : 'var(--ink-3)', marginTop: 2 } };
+    });
+    const genres = GENRES.map(g => { const on = s.genre === g; return { label: g, onClick: () => this.setState({ genre: g, liveIdx: 0 }),
+      style: { padding: mobile ? '8px 14px' : '10px 20px', clipPath: HEXP(10), cursor: 'pointer', font: mobile ? "600 13px/1 'Bricolage Grotesque'" : "600 14px/1 'Bricolage Grotesque'", background: on ? PK : 'var(--chip)', color: on ? '#091533' : 'var(--ink)', transition: 'background .2s' } }; });
+
+    const q = s.q.trim().toLowerCase();
+    const results = !q ? [] : [...live.map(l => ({ title: l.name + ' — ' + l.desc.split(' · ')[0], tag: 'EN VIVO', tagColor: 'var(--live-ink)', e: l })), ...ups.map(e => { const d = new Date(e.at); return { title: e.title, tag: `${DAYS[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`, tagColor: 'var(--ink-3)', e }; })]
+      .filter(r => (r.title + ' ' + r.e.genre + ' ' + r.e.cat).toLowerCase().includes(q)).slice(0, 6)
+      .map(r => ({ ...r, onClick: () => { const isLive = r.tag === 'EN VIVO'; const lf = live.filter(l => l.cat === r.e.cat && (r.e.cat !== 'Conciertos' || l.genre === r.e.genre));
+        this.setState({ q: '', searchOpen: false, cat: r.e.cat, genre: r.e.cat === 'Conciertos' && GENRES.includes(r.e.genre) ? r.e.genre : 'Todos', liveIdx: isLive ? Math.max(0, lf.findIndex(l => l.id === r.e.id)) : 0 }); this.scrollToId('eventos'); } }));
+
+    const items = [...MARQ, ...MARQ].map((it, i) => React.createElement('span', { key: i, style: { display: 'inline-flex', alignItems: 'center', gap: 14, paddingRight: 40, font: "500 13px/1 'JetBrains Mono'", color: 'var(--ink-2)', whiteSpace: 'nowrap' } },
+      React.createElement('span', { style: { width: 8, height: 9, clipPath: HEXV, background: [Y, PK, V][i % 3] } }), it.toUpperCase()));
+    const marquee = React.createElement('div', { style: { display: 'flex', width: 'max-content', animation: (P.liveCounters ?? true) ? 'tk-marq 55s linear infinite' : 'none' } }, items);
+    const liveDot = React.createElement('span', { style: { display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: Y, animation: 'tk-pulse 1.6s infinite', flex: 'none' } });
+
+    const hands = HANDS.filter((h, i) => !mobile || (i !== 9 && i !== 11 && i !== 3 && i !== 4)).map(([l, b, w, rot, sym, c, flip]) => ({ sym: '#hand-' + sym,
+      style: { position: 'absolute', left: l + '%', bottom: (mobile && b > 0 ? b - 14 : b) + '%', width: `clamp(${Math.round(w * .5)}px, ${(w / 13).toFixed(1)}vw, ${w}px)`, transform: `translateX(-50%) rotate(${rot}deg)${flip ? ' scaleX(-1)' : ''}`, transformOrigin: '50% 100%', color: `var(--hand-${c})`, opacity: .92, pointerEvents: 'none', zIndex: 1 } }));
+
+    const hl = P.headline ?? 'concierto';
+    const dv = vol(s.dist);
+    const ivaN = s.price - s.price / 1.16, feeN = (s.price * 0.04 + 4) * 1.16, earnPer = (s.price - ivaN - feeN) * 0.8;
+    return {
+      mode, isDark: mode !== 'light', isLight: mode === 'light',
+      toggleMode: () => this.setState({ mode: mode === 'light' ? 'dark' : 'light' }),
+      showSideHex: !mobile, showLinks: wide, showBurger: !wide, showLogin: !mobile, showSearchIcon: false, navBtn: mobile ? 'Crear avatar' : 'Crear mi avatar',
+      menuOpen: s.menuOpen && !wide, toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
+      toggleSearch: () => this.setState({ searchOpen: !s.searchOpen }),
+      searchWrapStyle: mobile ? { display: s.searchOpen ? 'block' : 'none', order: 10, flexBasis: '100%', position: 'relative' } : { flex: '1 1 120px', minWidth: 0, maxWidth: 320, position: 'relative' },
+      q: s.q, onQ: e => this.setState({ q: e.target.value }), results, showResults: !!q, noResults: !!q && !results.length,
+      hands, liveDot, liveRooms: live.length, totalLive,
+      hlConcierto: hl === 'concierto', hlMomento: hl === 'momento', hlMano: hl === 'mano',
+      tryRoom: () => { this.setState({ howOpen: true }); this.scrollToId('como'); },
+      enterLive: () => { this.setState({ howOpen: true }); this.scrollToId('como'); this.showToast('Así se ve una sala por dentro. Pruébala.'); },
+      marquee,
+      catRef: this.catRef, catPrev: () => this.catRef.current && this.catRef.current.scrollBy({ left: -this.cstep, behavior: 'smooth' }), catNext: () => this.catRef.current && this.catRef.current.scrollBy({ left: this.cstep, behavior: 'smooth' }),
+      onCatScroll: () => { clearTimeout(this.cst); this.cst = setTimeout(() => { const el = this.catRef.current; if (!el) return; const w = CATS.length * this.cstep; if (el.scrollLeft < w * 0.5) el.scrollLeft += w; else if (el.scrollLeft > w * 1.5) el.scrollLeft -= w; }, 140); },
+      cats: [...cats, ...cats, ...cats], genres, showGenres: s.cat === 'Conciertos',
+      upcoming: upShown, noUpcoming: !upF.length, common, exploreLabel: `Explorar todos los eventos (${ups.length}) →`, moreUpLabel: s.allUp ? 'VER MENOS ↑' : `VER TODOS (${upF.length}) ↓`, toggleAllUp: () => this.setState({ allUp: !s.allUp }),
+      hasNext: !!next, nextTitle: next ? next.title : '',
+      countdown: [{ v: pad(Math.floor(diff / 86400)), u: 'DÍAS' }, { v: pad(Math.floor(diff % 86400 / 3600)), u: 'HORAS' }, { v: pad(Math.floor(diff % 3600 / 60)), u: 'MIN' }, { v: pad(Math.floor(diff % 60)), u: 'SEG' }],
+      hasLive: !!L, noLive: !L, lv,
+      livePrev: () => this.setState({ liveIdx: li - 1 }), liveNext: () => this.setState({ liveIdx: li + 1 }),
+      liveDots: liveF.map((l, i) => ({ onClick: () => this.setState({ liveIdx: i }), style: { width: i === li ? 22 : 9, height: 9, cursor: 'pointer', clipPath: i === li ? HEXP(4) : HEXV, background: i === li ? PK : 'var(--surface-line)', transition: 'width .2s' } })),
+      measureRef: this.measureRef,
+      howOpen: s.howOpen, howClosed: !s.howOpen, toggleHow: () => { const o = !s.howOpen; this.setState({ howOpen: o }); if (o) this.scrollToId('como'); },
+      marqTop: s.howOpen ? '48px' : '0',
+      howWrapStyle: { display: 'grid', gridTemplateRows: s.howOpen ? '1fr' : '0fr', transition: 'grid-template-rows 1.2s cubic-bezier(.22,.8,.2,1)' },
+      howInnerStyle: { opacity: s.howOpen ? 1 : 0, transform: s.howOpen ? 'none' : 'translateY(-28px)', clipPath: s.howOpen ? 'inset(0 0 0 0)' : 'inset(0 14% 0 14%)', visibility: s.howOpen ? 'visible' : 'hidden', pointerEvents: s.howOpen ? 'auto' : 'none',
+        transition: s.howOpen ? 'opacity .9s ease .15s, transform 1.2s cubic-bezier(.22,.8,.2,1), clip-path 1.2s cubic-bezier(.22,.8,.2,1), visibility 0s' : 'opacity .5s ease, transform .9s ease, clip-path .9s ease, visibility 0s linear 1.2s' }, howChevron: { transform: s.howOpen ? 'rotate(180deg)' : 'none', transition: 'transform .25s' },
+      howArrowStyle: { flex: 'none', width: 48, height: 54, display: 'flex', alignItems: 'center', justifyContent: 'center', clipPath: HEXV, background: s.howOpen ? PK : 'var(--chip)', color: s.howOpen ? '#091533' : 'var(--ink)', transition: 'background .2s' },
+      roomWrapStyle: { width: '100%', height: viewH, position: 'relative', overflow: 'hidden', touchAction: s.dragging ? 'none' : 'pan-y' },
+      stageStyle: { position: 'absolute', left: offX, top: offY, width: 1280, height: 660, transform: `scale(${scale})`, transformOrigin: 'top left', outline: 'none', overflow: 'hidden', transition: 'left .6s cubic-bezier(.3,.7,.2,1), top .6s cubic-bezier(.3,.7,.2,1)' },
+      spx,
+      onDragMove: e => {
+        if (!this.state.dragging) return;
+        const r = e.currentTarget.getBoundingClientRect(), sx = (e.clientX - r.left) / scale, sy = (e.clientY - r.top) / scale + 12 * spx;
+        const a = (sx - 560) / 0.70710678, b = (sy - 400) / 0.35355339;
+        this.moveTo((a - b) / 2 + 300, (a + b) / 2 + 300);
+      },
+      onDragEnd: () => { if (this.state.dragging) { this.setState({ dragging: false }); this.dragEndAt = Date.now(); } },
+      onFloorClick: e => {
+        if (this.dragEndAt && Date.now() - this.dragEndAt < 250) return;
+        const r = e.currentTarget.getBoundingClientRect(), sx = (e.clientX - r.left) / scale, sy = (e.clientY - r.top) / scale;
+        const a = (sx - 560) / 0.70710678, b = (sy - 400) / 0.35355339, u = (a - b) / 2 + 300, v = (a + b) / 2 + 300;
+        if (u < -20 || u > 620 || v < -20 || v > 620) return;
+        e.currentTarget.focus({ preventScroll: true }); this.moveTo(u, v);
+      },
+      onKey: e => { const k = { ArrowUp: [-25, -25], ArrowDown: [25, 25], ArrowLeft: [-25, 25], ArrowRight: [25, -25] }[e.key]; if (!k) return; e.preventDefault(); this.moveTo(s.you.u + k[0], s.you.v + k[1]); },
+      stop: e => e.stopPropagation(),
+      litHex, ring1: ring(100, .65), ring2: ring(190, .3), people, bubbles,
+      showStageCaption: !mobile, showHint: !s.moved && !mobile && !s.dragging, showPhone: s.vw >= 1000,
+      showGuide: P.showGuide ?? true,
+      guideStyle: mobile || mid ? { margin: 12, padding: mid ? '14px 18px' : 18, borderRadius: 18, background: 'rgba(20,32,85,.9)', border: '1px solid rgba(136,152,217,.25)', display: mid ? 'grid' : 'flex', gridTemplateColumns: 'repeat(3,minmax(0,1fr))', flexDirection: 'column', gap: mid ? '10px 18px' : 14 }
+        : { position: 'absolute', left: 24, top: 22, width: 244, zIndex: 900, padding: 18, borderRadius: 18, background: 'rgba(9,21,51,.9)', border: '1px solid rgba(136,152,217,.25)', boxShadow: '0 20px 50px rgba(3,8,24,.45)', display: 'flex', flexDirection: 'column', gap: 14, cursor: 'default' },
+      steps, stepsDone: flags.filter(Boolean).length, allDone: cur === -1,
+      resetDemo: () => this.setState({ you: { ...START }, muted: { dani: true }, moved: false, mutedSomeone: false, reqIdx: 0 }),
+      clock: hm(now), inRoom: s.inRoom, nearby,
+      reqPending: !!req, reqNone: !req, reqName: reqP ? reqP.label.split(',')[0] : '', reqDist: reqP ? reqP.d.toFixed(1) : '', reqCommon: req ? req.common : '',
+      acceptReq: () => { const n = reqP.label.split(',')[0]; this.setState({ reqIdx: s.reqIdx + 1 }); this.showToast(`Aceptaste a ${n}. Ya pueden platicar.`); },
+      declineReq: () => { this.setState({ reqIdx: s.reqIdx + 1 }); this.showToast('Listo. No le avisamos que dijiste que no.'); },
+      toast: !!s.toast, toastText: s.toast ? s.toast.text : '', toastUndo: !!(s.toast && s.toast.undo),
+      undo: () => { const u = s.toast && s.toast.undo; if (!u) return; this.setState(st => ({ muted: { ...st.muted, [u.id]: u.prev }, toast: null })); },
+      dist: s.dist, distLabel: s.dist.toFixed(1), distVol: Math.round(dv * 100), maraSpeaks: dv > 0,
+      distText: dv >= .9 ? 'Como si estuviera a tu lado. Perfecto para platicar.' : dv >= .5 ? 'Se oye bien, sin tapar al artista.' : dv > 0 ? 'Un murmullo de fondo, como la mesa de al lado.' : 'Ya no la oyes. Para hablar, tiene que acercarse.',
+      maraTrackStyle: { position: 'absolute', bottom: 0, left: `calc(${Math.min(s.dist, 8) / 8 * 100}% - ${Math.min(s.dist, 8) / 8 * 64}px)`, opacity: Math.max(.35, dv), transition: 'opacity .3s' },
+      onDist: e => this.setState({ dist: parseFloat(e.target.value) }),
+      price: s.price, seats: s.seats, onPrice: e => this.setState({ price: +e.target.value }), onSeats: e => this.setState({ seats: +e.target.value }),
+      earn: money(earnPer * s.seats), perTicket: money(earnPer), ivaL: money(ivaN), feeL: money(feeN),
+      faqs: FAQS.map(([q, a], i) => ({ q, a, open: s.faq === i, onClick: () => this.setState({ faq: s.faq === i ? -1 : i }),
+        iconStyle: { flex: 'none', width: 36, height: 40, clipPath: HEXV, background: s.faq === i ? PK : 'var(--chip)', color: s.faq === i ? '#091533' : 'var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center', font: "400 22px/1 'Bricolage Grotesque'", transform: s.faq === i ? 'rotate(45deg)' : 'none', transition: 'transform .25s, background .2s' } })),
+      freeSeats,
+    };
+  }
+}
+</script>
+<nav aria-label="Escaparate" style="position:fixed;right:12px;bottom:12px;z-index:2147483647;display:flex;gap:6px"><a href="/maquetas" style="font:600 13px/1 system-ui,sans-serif;padding:7px 10px;border-radius:8px;border:1px solid rgba(136,152,217,.5);color:#fdf3e4;background:rgba(9,8,28,.88);text-decoration:none;white-space:nowrap">☰ Las 14 pantallas</a></nav></body>
+</html>

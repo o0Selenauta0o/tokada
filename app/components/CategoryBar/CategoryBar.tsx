@@ -28,7 +28,7 @@ export default function CategoryBar({ active }: { active: CategoryId }) {
           return (
             <li key={category.id}>
               <Link
-                href={`/?categoria=${category.id}`}
+                href={`/portada-en-codigo?categoria=${category.id}`}
                 aria-current={isActive ? "page" : undefined}
                 className={`block shrink-0 rounded-lg px-6 py-2.5 text-sm font-medium transition ${
                   isActive

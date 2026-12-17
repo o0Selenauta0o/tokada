@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="{{ boxStyle }}"><sc-if value="{{ hasLabel }}" hint-placeholder-val="{{ true }}"><span style="{{ tagStyle }}">{{ label }}</span></sc-if><img src="{{ src }}" alt="" draggable="false" style="{{ imgStyle }}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:140,&quot;height&quot;:180},&quot;sprite&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;p1&quot;,&quot;p2&quot;,&quot;p3&quot;,&quot;p4&quot;,&quot;p5&quot;,&quot;p6&quot;,&quot;player&quot;,&quot;artist&quot;],&quot;default&quot;:&quot;p1&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;label&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Mara&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;px&quot;:{&quot;editor&quot;:&quot;float&quot;,&quot;default&quot;:3,&quot;min&quot;:1,&quot;max&quot;:8,&quot;step&quot;:1,&quot;tsType&quot;:&quot;number&quot;},&quot;muted&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;held&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;you&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;dim&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;tagPx&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;number&quot;},&quot;tagBg&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#091533&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;tagFg&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#fdf3e4&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+const SPR = {
+  p1: { f: ['sprites/p1.png'], w: 19, h: 24 }, p2: { f: ['sprites/p2.png'], w: 19, h: 24 }, p3: { f: ['sprites/p3.png'], w: 19, h: 24 },
+  p4: { f: ['sprites/p4.png'], w: 19, h: 24 }, p5: { f: ['sprites/p5.png'], w: 19, h: 24 }, p6: { f: ['sprites/p6.png'], w: 19, h: 24 },
+  p7: { f: ['sprites/p7.png'], w: 19, h: 24 }, p8: { f: ['sprites/p8.png'], w: 19, h: 24 }, p9: { f: ['sprites/p9.png'], w: 19, h: 24 },
+  player: { f: ['sprites/player-1.png'], w: 19, h: 24 }, held: { f: ['sprites/player-2.png'], w: 19, h: 24 },
+  artist: { f: ['sprites/artista-1.png', 'sprites/artista-2.png', 'sprites/artista-3.png'], w: 39, h: 33, ms: 260 },
+  mute: { f: ['sprites/mute-1.png', 'sprites/mute-2.png'], w: 14, h: 19, ms: 480 },
+};
+const FACE_RIGHT = { p3: 1, p4: 1, p5: 1, p6: 1, p7: 1, p8: 1, p9: 1 };
+let preloaded = false;
+class Component extends DCLogic {
+  state = { t: 0 };
+  componentDidMount() {
+    if (!preloaded) { preloaded = true; Object.values(SPR).forEach(s => s.f.forEach(src => { const i = new Image(); i.src = src; })); }
+    this.mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    this.iv = setInterval(() => { const s = this.cur(); if (s.f.length > 1 && !(this.mq && this.mq.matches)) this.setState({ t: Date.now() }); }, 120);
+  }
+  componentWillUnmount() { clearInterval(this.iv); }
+  cur() { const P = this.props; const k = P.muted ? 'mute' : P.held ? 'held' : (P.sprite || 'p1'); return SPR[k] || SPR.p1; }
+  renderVals() {
+    const P = this.props, s = this.cur(), px = P.px || 3, you = !!P.you;
+    const reduce = this.mq && this.mq.matches;
+    const fi = s.f.length > 1 && !reduce ? Math.floor(Date.now() / s.ms) % s.f.length : 0;
+    const w = s.w * px, h = s.h * px;
+    return {
+      src: s.f[fi], label: P.label || '', hasLabel: !!P.label,
+      boxStyle: { display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', gap: 4 * (P.tagPx || 1), minWidth: 64 * (P.tagPx || 1), opacity: P.dim ? 0.6 : 1, transition: 'opacity .3s' },
+      imgStyle: { transform: P.muted && (P.flip ?? FACE_RIGHT[P.sprite]) ? 'scaleX(-1)' : 'none', opacity: P.muted ? 0.55 : 1, transition: 'opacity .3s', display: 'block', width: w, height: h, imageRendering: 'pixelated', userSelect: 'none', WebkitUserDrag: 'none', pointerEvents: 'none' },
+      tagStyle: { padding: `${4 * (P.tagPx || 1)}px ${8 * (P.tagPx || 1)}px`, borderRadius: 6 * (P.tagPx || 1), whiteSpace: 'nowrap', font: `600 ${11 * (P.tagPx || 1)}px/1 'Bricolage Grotesque',sans-serif`,
+        background: you ? (P.youBg || '#de568c') : (P.tagBg || 'rgba(9,21,51,.88)'), color: you ? (P.youFg || '#091533') : (P.tagFg || '#fdf3e4') },
+    };
+  }
+}
+</script>
+</body>
+</html>

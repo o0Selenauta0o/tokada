@@ -12,7 +12,7 @@ type Screen = { file: string; code: string; name: string; what: string };
 // arriba («MAQUETA ▸») para recorrer sus estados. Se enlazan con <a> y no con
 // <Link>: no son rutas de la app, son archivos estáticos.
 const AUDIENCE: Screen[] = [
-  { file: "a7-la-sala", code: "A7", name: "La sala", what: "La sala 3D con three.js: avatares en pixel art, voz por cercanía, chat, solicitudes para platicar y el artista en el escenario. Se camina con el teclado o tocando el piso." },
+  { file: "a7-la-sala", code: "A7", name: "La sala", what: "La sala 3D con three.js: avatares en pixel art, voz por cercanía, chat, solicitudes para platicar y el artista en el escenario. Se camina con el teclado, tocando el piso o dejando el dedo apretado." },
   { file: "a2-entrar", code: "A2", name: "Entrar", what: "Crear cuenta o iniciar sesión sin contraseña, con un código por correo." },
   { file: "a3-el-evento", code: "A3", name: "El evento", what: "El show: artista, fecha, lugares y el precio de hoy, con por qué bajó." },
   { file: "a4-pagar", code: "A4", name: "Pagar", what: "El resumen con IVA, el pago y el boleto." },
@@ -64,6 +64,25 @@ export default function ScreensPage() {
         para ver sus estados, y un modo claro y uno oscuro. Están hechas para verse en
         computadora y en celular.
       </p>
+      <section className="mt-10">
+        <h2 className="text-xl font-semibold text-ink">La portada</h2>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+          <li>
+            <a href="/" className="block h-full rounded-xl border border-line bg-raised p-4 transition hover:border-ink-muted">
+              <span className="font-mono text-xs text-ink-muted">v3</span>
+              <span className="mt-1 block font-semibold text-ink">La portada (diseño)</span>
+              <span className="mt-1 block text-sm text-ink-muted">La versión vigente: qué es Tokada, los shows de hoy y una sala de prueba.</span>
+            </a>
+          </li>
+          <li>
+            <a href="/portada-en-codigo" className="block h-full rounded-xl border border-line bg-raised p-4 transition hover:border-ink-muted">
+              <span className="font-mono text-xs text-ink-muted">Next.js</span>
+              <span className="mt-1 block font-semibold text-ink">La portada en código</span>
+              <span className="mt-1 block text-sm text-ink-muted">La primera versión, construida con Next.js 16, React 19 y Tailwind v4, con datos de ejemplo.</span>
+            </a>
+          </li>
+        </ul>
+      </section>
       <List title="El público" items={AUDIENCE} />
       <List title="El artista" items={ARTIST} />
     </main>
